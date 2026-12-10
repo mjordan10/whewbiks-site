@@ -1,94 +1,98 @@
 {
  "/2x2-solver/": {
-  "hash": "440f281506b81cef423c16660a26ffa527915760",
+  "hash": "e7d6f4a2ea6bbb4b4a82c16c718bf3586dedade7",
   "date": "2026-12-10"
  },
  "/beginners/": {
-  "hash": "521b18d718b5034e23bda92daba3deb35e18437e",
+  "hash": "1c572a4650ccf0961248e5e2045d704014854eed",
   "date": "2026-12-10"
  },
  "/blog/2-look-oll-for-beginners/": {
-  "hash": "77e4d62a8c82c663a07645dfe1e1dfcaafd9740f",
+  "hash": "e38c420c8ad2117fb64d83fd83d3eafe9201c376",
   "date": "2026-12-10"
  },
  "/blog/2-look-pll-last-layer-faster/": {
-  "hash": "08ab97492d43160ceb99ab096c04e26eae361cf9",
+  "hash": "cddd204db378e193e66f75122716872d03e999ae",
   "date": "2026-12-10"
  },
  "/blog/beginners/": {
-  "hash": "27340a26850ea3e37d790f4a33821534571da818",
+  "hash": "64f17842e902d958344d69de31029779d7cfef39",
   "date": "2026-12-10"
  },
  "/blog/easiest-way-to-solve-a-rubiks-cube-for-kids/": {
-  "hash": "2b4a460dc9b78e275c69bbd4753ee4bfbc319c46",
+  "hash": "79dadad030db08143bfa5972ec1a1a4183142ffa",
   "date": "2026-12-10"
  },
  "/blog/first-rubiks-cube-solve-what-to-expect/": {
-  "hash": "c32a47430d6fe56adf87a2b088139d3d92d65ee7",
+  "hash": "a92cb160b017992ab825d8ba73afde570550ea85",
   "date": "2026-12-10"
  },
  "/blog/": {
-  "hash": "046fed513ece9c3f5056c170492192f1cd237f15",
+  "hash": "2dbec566adaeb142ccaefc563901892ffe50edaa",
   "date": "2026-12-10"
  },
  "/blog/intermediate/": {
-  "hash": "b70cd789febd43a940f0716436641c85a18a9338",
+  "hash": "21cf681ba111f3db7a36a5e8c7b4a9644da476ca",
   "date": "2026-12-10"
  },
  "/blog/my-kid-scrambled-their-rubiks-cube/": {
-  "hash": "fe0e5492a2b9ea537d7e91e10198de34a0f9e762",
+  "hash": "6d97886f4c510d14ae2513c3a9cadb6cf616afdb",
   "date": "2026-12-10"
  },
  "/blog/parents/": {
-  "hash": "047f6a271aa1c3974b76e203d5a92b3c500f4c36",
+  "hash": "0ffab0deb2b03c80841ddcc983df5b907b8889a7",
   "date": "2026-12-10"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
-  "hash": "68a762765271ae9457175dd445b75705ebab44da",
+  "hash": "b1a036ba78b6d560931fac08d1eeff0589e1a284",
   "date": "2026-12-10"
  },
  "/blog/rubiks-cube-pieces-centers-edges-corners/": {
-  "hash": "1eb6e32ee61ed486cae21c98182ab4f4663badcf",
+  "hash": "d6855d7c59e188bd8aa1f6af84a54c9944da2950",
   "date": "2026-12-10"
  },
  "/blog/rubiks-cube-red-orange-white-yellow-mix-ups/": {
-  "hash": "ca3fabd7ac6070548ce723e2f477ea6853d83416",
+  "hash": "45ed3fc51830a0344fdf2d29e22c358b333a5fc3",
   "date": "2026-12-10"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
-  "hash": "d249d53144472c72b4802d651aebe9f2927d3abc",
+  "hash": "5343077f5a667dd32aa71069ce78e983c603efa0",
   "date": "2026-12-10"
  },
  "/blog/took-rubiks-cube-apart-put-back-together/": {
-  "hash": "69bf8b13a9ad3e3c6afdbec3919309ebbd532f5e",
+  "hash": "6c4cd33f534eb8f08149a97a4bc23c557f074b01",
   "date": "2026-12-10"
  },
  "/faq/": {
-  "hash": "ee63d49343495992b17323506915511ed0e9074d",
+  "hash": "e43ad59488f3ca984024c59a691591883f91919b",
   "date": "2026-12-10"
  },
  "/how-to-solve-a-rubiks-cube/": {
-  "hash": "f91821d257018da66f0329c8abfdb9290ef32337",
+  "hash": "f4d99f233b4510becdc369ddd3f9af57a4292fdb",
   "date": "2026-12-10"
  },
  "/": {
-  "hash": "b58bdb1a99b2bce73a9b2f878c721f692365047e",
+  "hash": "dc500f3c2d3d22ed6d62e19c003dbe73b854498f",
   "date": "2026-12-10"
  },
  "/reset-rubiks-cube/": {
-  "hash": "c88312c2ce8e687074bb08438fa36354d0f613cd",
+  "hash": "5e2b50a5c6c8243c744bb588c04ad7ebd75addab",
   "date": "2026-12-10"
  },
  "/rubiks-cube-for-kids/": {
-  "hash": "093d11ebcb6c216f0613203e468b2030d64c09a6",
+  "hash": "fa43b09a256331c7e01186b1a4cb563add94c2d8",
   "date": "2026-12-10"
  },
  "/rubiks-cube-for-parents/": {
-  "hash": "a3d48640915b0d09d6ed65329c0fe0d5eeec4534",
+  "hash": "41de75301fdcd66df67957edff58d0ccd01d4237",
   "date": "2026-12-10"
  },
  "/rubiks-cube-solver-no-algorithms/": {
-  "hash": "e168ca191f555fc7b691e89e65921aa61afa68db",
+  "hash": "8c5ab6b36ab584143bea5ef0945145ebc1efceaa",
+  "date": "2026-12-10"
+ },
+ "/solve-scrambled-rubiks-cube/": {
+  "hash": "f55926c2fc0f0b50146c30cb13291f35bc6f825b",
   "date": "2026-12-10"
  }
 }

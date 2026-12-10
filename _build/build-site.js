@@ -45,6 +45,7 @@ const HOME = {
 };
 const homeContent = `
     <section class="seo" aria-labelledby="seo-new">
+      <p class="seo-summary"><b>Whewbiks is a free online Rubik's cube solver for 3×3 and 2×2 cubes.</b> Tap your cube's colors onto squares that start gray, then follow animated 3D turns written in plain English. A scrambled 3×3 is usually solved in about 20 moves, a 2×2 in 11 or fewer. No app, no sign-up and no algorithms to memorize. <a href="/solve-scrambled-rubiks-cube/">Solve a scrambled cube right now →</a></p>
       <h2 id="seo-new">A new way to solve a Rubik's cube: no algorithms to memorize</h2>
       <p>Most guides on <a href="/how-to-solve-a-rubiks-cube/">how to solve a Rubik's cube</a> ask you to learn notation and memorize move sequences called algorithms. Whewbiks doesn't. You show it your scrambled cube, and this free Rubik's cube solver tells you <b>one turn at a time</b>, in plain English, with an animated 3D cube. It's the easiest, most foolproof way for beginners, first-timers, kids and parents to get a cube back to solved, usually in about 20 turns on a 3×3 and 11 or fewer on a <a href="/2x2-solver/">2×2</a>.</p>
 
@@ -85,7 +86,7 @@ const homeCss = `
 .seo h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;line-height:1.2;margin:36px 0 10px}
 .seo p,.seo li{color:#363d4d}
 .seo a{color:var(--accent);font-weight:600}
-.seo-steps{padding-left:22px}.seo-steps li{margin:8px 0}
+.seo-summary{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin:0 0 8px}\n.seo-steps{padding-left:22px}.seo-steps li{margin:8px 0}
 .seo ul{padding-left:20px}.seo ul li{margin:6px 0}
 .seo-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .seo-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;text-decoration:none}
@@ -138,6 +139,21 @@ const w = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dir
 w('index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver.html'), 'utf8')));
 for (const p of PAGES) w(p.path.replace(/^\//, '') + 'index.html', pageHtml(p));
 w('404.html', page404);
+w('llms.txt', `# Whewbiks
+
+> Whewbiks (whewbiks.com) is a free, browser-based Rubik's cube solver for 3x3 and 2x2 puzzle cubes, made for beginners, kids and parents. Users tap their cube's colors onto squares that start gray, in a guided order with a 3D preview of how to hold the cube. Whewbiks checks for mistakes (color counts, impossible pieces, twisted corners, flipped edges), then shows each move as a plain-English instruction, an arrow icon and an animated 3D cube. A 3x3 takes about 20 moves (Kociemba two-phase), a 2x2 takes 11 or fewer (optimal). No app, account or algorithms are needed. It works offline, and nothing is uploaded. Not affiliated with Rubik's Brand Ltd.
+
+## Solver
+- [Rubik's cube solver (3x3)](${ORIGIN}/#3x3)
+- [2x2 solver](${ORIGIN}/2x2-solver/)
+
+## Guides
+${PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}
+
+## Blog
+- [Whewbiks blog](${ORIGIN}/blog/): guides for beginners, parents and intermediate solvers
+`);
+
 w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8'));
 w('CNAME', 'whewbiks.com\n');
 w('.nojekyll', '');

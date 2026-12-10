@@ -14,6 +14,7 @@ const WEBSITE = { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'Whewbi
 
 // Topic pages (order = nav order). Keep in sync with content.js PAGES paths.
 const TOPICS = [
+  ['/solve-scrambled-rubiks-cube/', 'Solve it now'],
   ['/how-to-solve-a-rubiks-cube/', 'How to solve'],
   ['/rubiks-cube-solver-no-algorithms/', 'No algorithms'],
   ['/2x2-solver/', '2×2 solver'],

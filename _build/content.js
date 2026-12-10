@@ -20,6 +20,7 @@ const FAQ_CORE = [
   ["Do I need to memorize any algorithms?", "No. That's the whole point of Whewbiks. You copy the colors of your cube onto the screen, and it tells you one turn at a time what to do, in plain English, with an animated 3D cube. There's nothing to learn or remember first."],
   ["Is Whewbiks free?", "Yes. Whewbiks is completely free, with no sign-up, no ads in the way and no app to install. It runs in your web browser on a phone, tablet or computer."],
   ["How long does it take to solve a Rubik's cube with Whewbiks?", "Most people finish in about 5 to 10 minutes the first time: a few minutes to copy the six sides, then a few minutes to follow the turns. A 3×3 usually takes about 20 turns, and a 2×2 takes 11 turns or fewer."],
+  ["Can I solve my scrambled Rubik's cube online right now?", "Yes. Whewbiks is a free online Rubik's cube solver that works instantly in your browser. Tap in your cube's colors, then follow animated 3D turns with plain-English instructions. A 3×3 takes about 20 moves, a 2×2 takes 11 or fewer."],
   ["How do I reset my Rubik's cube?", "Open Whewbiks, copy your cube's colors one side at a time, and follow the turns it gives you. A 3×3 is usually back to solved in about 20 turns, with no algorithms and no need to take it apart."],
   ["Does it work for the 2×2 mini cube?", "Yes. Pick 2×2 at the top of the page. Because a 2×2 has no middle squares, you can hold it any way you like, and Whewbiks finds the shortest possible solution."],
   ["Why do the squares start gray instead of white?", "So you can always see which squares you've filled in. On other solvers every square starts white, which makes it confusing when your cube actually has white squares. On Whewbiks, gray means \"not done yet\" and white means white."],
@@ -42,6 +43,67 @@ const cta = (both = true) => `<div class="cta-box">
 </div>`;
 
 const PAGES = [
+{
+  path: '/solve-scrambled-rubiks-cube/', nav: 'Solve it now',
+  title: "Solve a Scrambled Rubik's Cube Online, Right Now (Free) | Whewbiks",
+  desc: "Solve your scrambled Rubik's cube right now with a free online cube solver. Tap in the colors, follow 3D animated turns, solved in about 20 moves. No app needed.",
+  h1: "Solve your scrambled Rubik's cube right now",
+  lead: "Whewbiks is a free online Rubik's cube solver. Copy your cube's colors onto the screen, then follow one animated, plain-English turn at a time. A 3×3 is usually solved in about 20 moves, a 2×2 in 11 or fewer, with no app, no sign-up and no algorithms.",
+  howto: {
+    name: "How to solve a scrambled Rubik's cube online with Whewbiks",
+    description: 'Solve any scrambled 3x3 or 2x2 cube right now: enter the colors, then follow animated 3D turns.',
+    totalTime: 'PT10M',
+    steps: [
+      ['Open the solver', 'Go to whewbiks.com and choose 3×3 or 2×2. It runs in any phone or computer browser.'],
+      ['Enter your colors', 'Every square starts gray. Tap a color, then tap the matching squares, one side at a time. The page shows how to turn your cube for each side.'],
+      ['Let it check', 'Whewbiks counts the colors and spots impossible pieces, then points to the exact squares to fix.'],
+      ['Follow the turns', 'Each turn is shown on an animated 3D cube with an arrow and a plain-English sentence. Half turns are marked as two quarter turns.'],
+      ['Solved', 'About 20 turns later on a 3×3 (11 or fewer on a 2×2), every side is one color.'],
+    ],
+  },
+  faq: [
+    ["Can I solve my scrambled Rubik's cube online right now?", "Yes. Open whewbiks.com, copy your cube's colors and follow the animated turns. It's free and works immediately in your browser, with no download or account. Most people are done in 5 to 10 minutes."],
+    ["How many moves does the online solver need?", "A 3×3 is usually solved in about 20 moves using Kociemba's two-phase algorithm. A 2×2 is always solved in the shortest possible way, 11 moves or fewer."],
+    ["Is there a Rubik's cube solver app?", "Whewbiks works as a web app. Open it in your phone's browser and add it to your home screen for one-tap access. Once it has loaded, it works offline, and nothing you enter leaves your device."],
+    ["Do I need to know cube notation?", "No. Every turn is written in plain English (\"Turn the right side up, away from you\") and shown on an animated 3D cube with an arrow. The notation appears in small print only for people who already know it."],
+    ["What if I enter a color wrong?", "Whewbiks checks the colors before solving. It flags wrong color counts, impossible corners and edges, and unsolvable states such as a single twisted corner or flipped edge, and highlights the squares to check."],
+  ],
+  body: `
+${cta()}
+<h2>The fastest way to solve a scrambled cube</h2>
+<p>If you need a cube solved now, not after a week of practice, an online solver is the quickest route. You show it the cube, it computes a short solution, and you copy the turns. There's nothing to learn first.</p>
+<ol class="steps-list">
+  <li><b>Open the solver</b> and choose 3×3 or 2×2.</li>
+  <li><b>Hold the cube the way it shows.</b> On a 3×3, the white center faces you. Tap the colors of the top and right centers.</li>
+  <li><b>Enter each side.</b> Squares start gray, the color buttons sit right under the grid, and a 3D cube shows how to turn to the next side.</li>
+  <li><b>Follow the animated turns.</b> One at a time, with Back and replay if you miss one.</li>
+</ol>
+
+<h2>How Whewbiks works, in one paragraph</h2>
+<p>Whewbiks is a free, browser-based solver for 3×3 and 2×2 puzzle cubes, made for beginners, kids and parents. You enter colors by tapping squares that start gray, side by side in a guided order. It checks the cube for mistakes and impossible states, then solves it with Kociemba's two-phase algorithm (3×3, about 20 moves) or an optimal search (2×2, 11 moves or fewer). Each move is shown as a plain-English instruction, an arrow icon and an animated 3D cube that keeps the same orientation as the cube in your hands. It works offline, needs no account, and never asks you to memorize an algorithm.</p>
+
+<h2>What to look for in an online cube solver</h2>
+<table>
+  <tr><th>Feature</th><th>Why it matters</th><th>Whewbiks</th></tr>
+  <tr><td>Clear starting position</td><td>Most entry mistakes come from holding the cube differently between sides.</td><td>Guided hold, with a 3D preview for every side</td></tr>
+  <tr><td>Gray (not white) blank squares</td><td>You can see at a glance what you haven't entered.</td><td>Yes</td></tr>
+  <tr><td>Mistake detection</td><td>A wrong color makes a cube unsolvable.</td><td>Color counts, impossible pieces, twisted corners, flipped edges</td></tr>
+  <tr><td>Plain-English moves</td><td>Beginners don't know notation like R U R' U'.</td><td>Every move is written out and animated</td></tr>
+  <tr><td>Short solution</td><td>Fewer turns means fewer chances to slip.</td><td>About 20 on a 3×3, 11 or fewer on a 2×2</td></tr>
+  <tr><td>No install, private</td><td>Solve it now, on any device.</td><td>Browser-based, works offline, nothing is uploaded</td></tr>
+</table>
+<!--cta-->
+
+<h2>Solve it now, learn it later</h2>
+<p>Using a solver isn't cheating. It's the quickest way to get a cube back to solved, and many people pick up the turns along the way. If you want to learn to solve it yourself one day, start with <a href="/how-to-solve-a-rubiks-cube/">how to solve a Rubik's cube</a> or our <a href="/beginners/">beginner's guide</a>. If you're a parent fixing a kid's cube, see <a href="/reset-rubiks-cube/">how to reset a Rubik's cube</a>.</p>
+
+<h2>Quick answers</h2>
+__FAQ__
+
+<h2>Related</h2>
+<p><a href="/2x2-solver/">2×2 solver</a> · <a href="/rubiks-cube-solver-no-algorithms/">No algorithms needed</a> · <a href="/blog/rubiks-cube-red-orange-white-yellow-mix-ups/">Avoid color mix-ups</a> · <a href="/faq/">FAQ</a></p>
+`,
+},
 {
   path: '/how-to-solve-a-rubiks-cube/', nav: 'How to solve',
   title: "How to Solve a Rubik's Cube (Easiest Way, No Algorithms) | Whewbiks",
