@@ -177,6 +177,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .strip button{border:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:4px 8px;border-radius:9px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);min-width:40px}
 .strip button.done{background:var(--accent-soft);box-shadow:none;color:var(--accent)}
 .strip button.now{background:var(--ink);color:#fff;box-shadow:none}
+.solved-count{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:#0a4d42;font-size:15px}
+.solved-count b{font-size:17px;font-variant-numeric:tabular-nums}
+.celebrate .solved-count{margin-top:6px}
 .loading{display:flex;gap:12px;align-items:center;font-weight:600}
 .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent-soft);border-top-color:var(--accent);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -255,6 +258,114 @@ footer a{color:inherit}
   .paint .scene{height:170px}
   .move-text{font-size:20px}
 }
+/* Camera scan */
+.scan-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px rgba(14,124,107,.25)}
+.scan-btn:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.scan{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.scan-view{position:relative;width:min(78vw,340px);aspect-ratio:1;border-radius:18px;overflow:hidden;background:#15171c}
+.scan-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-view.mirror video{transform:scaleX(-1)}
+.scan-grid{position:absolute;inset:10%;display:grid;gap:4%;pointer-events:none}
+.scan-grid i{position:relative;border:2.5px solid rgba(255,255,255,.9);border-radius:12%;box-shadow:0 0 0 1px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25)}
+.scan-grid i b{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:transparent;box-shadow:0 0 0 2.5px #fff, 0 1px 4px rgba(0,0,0,.5);transition:background .15s}
+.scan-grid i.glare{border-color:#FFD500}
+.scan-grid i.lock::after{content:"";position:absolute;right:6%;top:6%;width:16%;height:16%;border-radius:50%;background:#fff}
+.scan-wait{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:20px}
+.scan-tip{margin:0;font-size:14px;color:var(--muted);text-align:center;max-width:340px}
+.scan-tip.warn{color:var(--warn);font-weight:700}
+.scan-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, body.scanning #scan-start, body.scanning #next-side, body.scanning .paint-actions{display:none!important}
+.st.scanned::before{content:"";position:absolute;left:7px;bottom:7px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1.5px rgba(0,0,0,.25)}
+/* ---------- Phones and small tablets ---------- */
+.solve-actions .sm{display:none}
+@media (max-width: 860px){
+  .wrap{padding:0 12px}
+  .cube-switch button{padding:9px 16px}
+  /* Fixed action bar at the bottom, in thumb reach */
+  #hold-go, #next-side, #scan-go, .solve-actions{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0!important;border-radius:0}
+  #hold-go, #next-side, #scan-go{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:14px;padding:15px 20px;font-size:17px}
+  body[data-screen=hold]::after, body[data-screen=paint]::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,247,240,0),rgba(251,247,240,.96) 30%);z-index:19;pointer-events:none}
+  body[data-screen=hold] main, body[data-screen=solve] main{padding-bottom:84px}
+  body[data-screen=paint] main{padding-bottom:160px}
+  body[data-screen=paint]::after{height:calc(150px + env(safe-area-inset-bottom))}
+  /* Paint: colors and Next always in reach at the bottom */
+  .palette{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:21;width:auto!important;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 -2px 18px rgba(30,36,51,.14)}
+  #next-side{padding:13px 20px}
+  body.scanning main{padding-bottom:84px!important}
+  body.scanning::after{height:calc(76px + env(safe-area-inset-bottom))!important}
+  .scan-view{width:clamp(220px, calc(100svh - 440px), min(86vw, 340px))}
+  .scan-btn{max-width:none;padding:8px 14px;font-size:15px}
+  .scan-tip{font-size:13px}
+  .solve-actions{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.97);box-shadow:0 -1px 0 var(--line), 0 -8px 20px rgba(30,36,51,.06);gap:8px;flex-wrap:nowrap}
+  .solve-actions .btn{padding:14px 12px;white-space:nowrap}
+  .solve-actions .btn.primary{font-size:17px}
+  .solve-actions .lg{display:none}.solve-actions .sm{display:inline}
+
+  /* Hold: smaller preview */
+  .holdpick{gap:12px;padding-top:8px}
+  .holdpick .scene{height:180px}
+  .holdpick .preview-hint{display:none}
+  .holdpick h2{font-size:20px}
+  .swatch{width:56px;height:56px}
+
+  /* Paint: compact instructions with the cube beside them, grid right after */
+  .paint{gap:12px;padding-top:8px}
+  .instr{display:grid;grid-template-columns:1fr 112px;column-gap:10px;align-items:start;padding:14px 14px 12px}
+  .instr>*{grid-column:1/-1}
+  .instr h2{font-size:19px;margin:4px 0 6px}
+  .instr #instr-sub{grid-column:1;grid-row:3;font-size:14px}
+  .instr .hold{grid-column:1;grid-row:4;gap:6px;margin-top:8px}
+  .instr .hold>span{font-size:13px;padding:4px 10px}
+  .instr .scene{grid-column:2;grid-row:2/6;height:118px;align-self:center}
+  .instr h2{grid-column:1;grid-row:2}
+  .instr .preview-label{display:none}
+  .instr .center-tip, .instr .preview-hint{display:none}
+  .board{padding:14px 10px;gap:12px;border-radius:20px}
+  .board-head{font-size:13px;justify-content:center}
+  .board-head .tip, .instr .hold{display:none}
+  .grid{width:clamp(210px, calc(100svh - 480px), min(86vw, 340px));height:clamp(210px, calc(100svh - 480px), min(86vw, 340px));gap:6px;padding:8px}
+  .st .rm{top:3px;right:3px;width:26px;height:26px}
+  .chip{padding:7px 1px 5px}
+  .chip .sw{width:100%;max-width:40px;height:34px}
+  .paint-actions{justify-content:center}
+  .paint-actions .left{width:100%;justify-content:space-between}
+  .paint-actions .left .btn{flex:1;padding:11px 6px}
+  .workbench .thumbs{width:100%;max-width:520px;margin-top:0;background:var(--card);border-radius:18px;padding:8px;box-shadow:var(--shadow)}
+
+  /* Solve: the 3D cube stays at the top while the turn and buttons stay in view */
+  .solve{gap:10px;padding-top:6px}
+  .solve>div:last-child{display:flex;flex-direction:column}
+  .solve .scene-card{position:sticky;top:0;z-index:15;padding:4px;border-radius:0 0 var(--radius) var(--radius);margin:0 -12px;box-shadow:0 6px 16px rgba(30,36,51,.08)}
+  .solve .scene{height:min(250px, 36svh)}
+  .scene-hint{font-size:11px;padding:0 0 4px}
+  .turn-badge{top:8px;left:8px;padding:6px 10px;border-radius:12px}
+  .turn-badge b{font-size:14px}.turn-badge span{font-size:12px}
+  .turn-count{top:8px;right:8px;width:60px;height:60px}
+  .turn-count span{font-size:26px}
+  .move-card{order:1;margin-top:0;padding:16px}
+  .holdbar{order:2;margin-top:10px;padding:12px}
+  .holdbar p{font-size:14px}
+  .holdbar .mini-cube{width:44px;height:44px}
+  .strip-card{order:3;margin-top:14px}
+  .help{order:4}
+  .counter{padding-bottom:10px}
+  .counter-main{font-size:17px}.counter-main b{font-size:28px}
+  .move-row{gap:14px;margin-top:10px}
+  .move-icon{width:72px;height:72px}
+  .move-text{font-size:19px}
+  .move-sub{font-size:14px}
+  .strip button{min-width:44px;min-height:40px}
+}
+@media (max-width: 600px){
+  header.top{padding:10px 0 4px;flex-wrap:nowrap}
+  .logo{font-size:22px;gap:8px}
+  .logo-mark{width:30px;height:30px}
+  .steps{display:none}
+  .hero-scene{height:200px}
+}
+@media (max-width: 330px){
+  .logo span:last-child{display:none}
+}
 @media (prefers-reduced-motion: reduce){ .cube3d{transition:none} }
 </style>
 </head>
@@ -296,6 +407,7 @@ footer a{color:inherit}
           <button class="btn" id="resume" hidden>Continue where I left off</button>
           <button class="btn ghost" id="demo">Try it with a pretend cube</button>
         </div>
+        <p class="solved-count" hidden><span aria-hidden="true">🎉</span> <b></b> cubes solved with Whewbiks so far</p>
         <p class="note">Works offline. Nothing you enter leaves this page.</p>
       </div>
       <div class="scene hero-scene" id="cube-hero"></div>
@@ -354,6 +466,16 @@ footer a{color:inherit}
           <div class="board-head">
             <span class="tip">Tap a color below, then tap or drag across the squares.</span>
             <span class="left-note" id="left-note"></span>
+          </div>
+          <button class="btn scan-btn" id="scan-start" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Scan this side with your camera</span></button>
+          <div class="scan" id="scan" hidden>
+            <div class="scan-view" id="scan-view"><video id="scan-video" playsinline muted autoplay></video><div class="scan-grid" id="scan-grid"></div><div class="scan-wait" id="scan-wait">Opening your camera…</div></div>
+            <p class="scan-tip" id="scan-tip">Fill the frame with the side facing you, straight on. The dots show the colors we see.</p>
+            <div class="scan-actions">
+              <button class="btn small ghost" id="scan-stop">Tap colors instead</button>
+              <button class="btn small ghost" id="scan-flip" hidden>Switch camera</button>
+            </div>
+            <button class="btn primary" id="scan-go" disabled>Use these colors</button>
           </div>
           <div class="grid" id="grid"></div>
           <div class="palette" id="palette"></div>
@@ -2609,6 +2731,112 @@ const Solver2 = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = {Engine, Engine2, Solver2, makeEngine};
 
+// Camera color reading for the cube scanner. Pure functions only (no DOM), so they can be tested in node.
+// Everything runs on the device: frames are read from a canvas and never leave the page.
+const ColorScan = (() => {
+  'use strict';
+  const COLS = ['W','Y','R','O','B','G'];
+
+  // sRGB (0-255) -> CIE Lab (D65)
+  function lab(r, g, b){
+    const f = v => { v /= 255; return v <= 0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+    const R = f(r), G = f(g), B = f(b);
+    let x = (R*0.4124 + G*0.3576 + B*0.1805) / 0.95047;
+    let y = (R*0.2126 + G*0.7152 + B*0.0722);
+    let z = (R*0.0193 + G*0.1192 + B*0.9505) / 1.08883;
+    const h = t => t > 0.008856 ? Math.cbrt(t) : 7.787*t + 16/116;
+    x = h(x); y = h(y); z = h(z);
+    return [116*y - 16, 500*(x - y), 200*(y - z)];
+  }
+
+  // Typical camera readings of cube stickers under indoor light. These are only a starting point:
+  // the known center squares and the squares already read pull them toward this cube and this light.
+  const PRIOR_RGB = { W:[205,208,210], Y:[205,195,45], R:[175,30,40], O:[235,100,35], B:[25,75,175], G:[25,150,75] };
+  const PRIORS = {}; COLS.forEach(c => PRIORS[c] = lab(...PRIOR_RGB[c]));
+
+  // Lightness matters less than color: shadows and lamps change it a lot.
+  function dist(a, b){ const dl = (a[0]-b[0])*0.45, da = a[1]-b[1], db = a[2]-b[2]; return Math.sqrt(dl*dl + da*da + db*db); }
+
+  // Read one square: data is RGBA from getImageData, w is the image width, (x0,y0,size) the patch.
+  // Shiny glare (very bright, no color) and dark gaps are left out, unless they are most of the patch
+  // (a white sticker is bright and colorless all over). Returns the median color as Lab.
+  function samplePatch(data, w, x0, y0, size){
+    const keep = [], all = [];
+    let glare = 0, n = 0;
+    const step = Math.max(1, Math.floor(size / 12));
+    for(let y = Math.floor(y0); y < y0 + size; y += step) for(let x = Math.floor(x0); x < x0 + size; x += step){
+      const i = (y*w + x) * 4, r = data[i], g = data[i+1], b = data[i+2];
+      const mx = Math.max(r,g,b), mn = Math.min(r,g,b), v = mx/255, s = mx ? (mx-mn)/mx : 0;
+      n++; all.push([r,g,b]);
+      if(v > 0.93 && s < 0.10){ glare++; continue; }
+      if(v < 0.10) continue;
+      keep.push([r,g,b]);
+    }
+    const use = keep.length >= n*0.35 ? keep : all;
+    const med = k => { const a = use.map(p => p[k]).sort((p,q) => p-q); return a[a.length >> 1]; };
+    const rgb = [med(0), med(1), med(2)];
+    return { lab: lab(...rgb), rgb, glare: glare / n };
+  }
+
+  // refs: {color: Lab}. Returns colors sorted by distance.
+  function rank(l, refs){ return COLS.map(c => ({ c, d: dist(l, refs[c]) })).sort((a,b) => a.d - b.d); }
+  function nearest(l, refs){ return rank(l, refs)[0].c; }
+
+  // Reference colors for this cube: priors, pulled toward known anchors (center squares, weight 3 each)
+  // and toward the squares already assigned to each color.
+  function refsFrom(anchors, samples){
+    const refs = {};
+    COLS.forEach(c => {
+      const pts = [];
+      (anchors[c] || []).forEach(p => { pts.push(p, p, p); });
+      samples.forEach(s => { if(s.c === c) pts.push(s.lab); });
+      if(!pts.length){ refs[c] = PRIORS[c].slice(); return; }
+      const m = [0,0,0]; pts.forEach(p => { m[0]+=p[0]; m[1]+=p[1]; m[2]+=p[2]; });
+      refs[c] = [m[0]/pts.length, m[1]/pts.length, m[2]/pts.length];
+    });
+    return refs;
+  }
+
+  // Final pass when every square has been read: each color appears a fixed number of times (caps), so
+  // assign colors with those limits, re-estimate the references, and repeat. This is what sorts out
+  // red vs. orange and white vs. yellow under warm or dim light.
+  // samples: [{rgb, c}], anchorsRgb: {color: [rgb, ...]}. Dim or bright light is evened out first: every
+  // cube has white squares, so the brightest readings across the whole cube are scaled to look white.
+  function balance(samples, anchorsRgb, caps){
+    const allRgb = samples.map(s => s.rgb).concat(...Object.values(anchorsRgb));
+    // The whitest readings (highest weakest channel) are white stickers: use them to even out both the
+    // brightness and the color of the light (a warm lamp makes white look yellowish).
+    const byMin = allRgb.slice().sort((a, b) => Math.min(...b) - Math.min(...a));
+    const top = byMin.slice(0, Math.max(1, Math.round(byMin.length * 0.08)));
+    const avg = [0,1,2].map(k => top.reduce((t, p) => t + p[k], 0) / top.length);
+    const gain = avg.map(v => Math.max(0.7, Math.min(3, 228 / Math.max(v, 1))));
+    const L = p => lab(...p.map((v, k) => Math.min(255, v * gain[k])));
+    const anchors = {}; Object.keys(anchorsRgb).forEach(c => anchors[c] = anchorsRgb[c].map(L));
+    let cur = samples.map(s => ({ lab: L(s.rgb), c: s.c }));
+    for(let it = 0; it < 6; it++){
+      const refs = refsFrom(anchors, it ? cur : []);
+      const pairs = [];
+      cur.forEach((s, i) => COLS.forEach(c => pairs.push({ i, c, d: dist(s.lab, refs[c]) })));
+      // Most confident first: rank by how much better this color is than the square's runner-up.
+      pairs.sort((a, b) => a.d - b.d);
+      const left = Object.assign({}, caps), out = new Array(cur.length).fill(null);
+      for(const p of pairs){ if(out[p.i] || !(left[p.c] > 0)) continue; out[p.i] = p.c; left[p.c]--; }
+      const next = cur.map((s, i) => ({ lab: s.lab, c: out[i] || nearest(s.lab, refs) }));
+      const same = next.every((s, i) => s.c === cur[i].c);
+      cur = next;
+      if(same && it) break;
+    }
+    return cur.map(s => s.c);
+  }
+
+  // Per-channel gain that makes a reading of a white sticker look white.
+  function whiteGain(rgb){ return rgb.map(v => Math.max(0.7, Math.min(3, 228 / Math.max(v, 1)))); }
+  const labG = (rgb, g) => lab(...rgb.map((v, k) => Math.min(255, v * (g ? g[k] : 1))));
+
+  return { COLS, lab, whiteGain, labG, dist, PRIORS, samplePatch, rank, nearest, refsFrom, balance };
+})();
+if(typeof module !== 'undefined') module.exports = ColorScan;
+
 </script>
 <script>
 (() => {
@@ -2873,6 +3101,8 @@ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add(
 let screen = 'start';
 function show(name){
   screen = name;
+  document.body.dataset.screen = name;
+  if(name !== 'paint' && typeof Scan !== 'undefined') Scan.stop();
   for(const s of ['start','hold','paint','solve']) $('#screen-'+s).hidden = s !== name;
   const order = ['start','paint','solve'];
   $$('#steps li').forEach(li => { const i = order.indexOf(li.dataset.step), j = order.indexOf(name === 'hold' ? 'paint' : name); li.classList.toggle('on', i===j); li.classList.toggle('done', i<j); });
@@ -2930,6 +3160,7 @@ function renderPaint(){
     b.classList.toggle('q', !c);
     b.classList.toggle('center', k===CK());
     b.classList.toggle('bad', bad.has(cells[k]));
+    b.classList.toggle('scanned', !!(Scan.data[cells[k]] && c && k !== CK()));
     b.setAttribute('aria-label', k===CK() ? `Center: ${COLORS[c].name} (fixed)` : `Square ${k+1}: ${c ? COLORS[c].name : 'not set yet'}`);
   });
   // counts
@@ -2966,7 +3197,7 @@ function paintAt(k){
   const idx = PAINT_ORDER[sideIdx].cells[k];
   const v = brush === 'X' ? null : brush;
   if(colors[idx] === v) return;
-  colors[idx] = v; bad.delete(idx);
+  colors[idx] = v; bad.delete(idx); delete Scan.data[idx];
   renderPaint(); save();
   const el = grid.children[k]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
 }
@@ -2994,7 +3225,7 @@ thumbs.addEventListener('click', e => { const t = e.target.closest('.thumb'); if
 $('#prev-side').onclick = () => goSide(sideIdx-1);
 $('#next-side').onclick = () => { if(sideIdx < 5) { hideMsg(); goSide(sideIdx+1); } else checkAndSolve(); };
 $('#undo').onclick = () => { if(undoStack.length){ colors = undoStack.pop(); renderPaint(); save(); } else toast('Nothing to undo'); };
-$('#clear-side').onclick = () => { snapshot(); const o = PAINT_ORDER[sideIdx].cells; for(let k=0;k<E.NN;k++) if(k!==CK()) colors[o[k]] = null; renderPaint(); save(); };
+$('#clear-side').onclick = () => { snapshot(); const o = PAINT_ORDER[sideIdx].cells; for(let k=0;k<E.NN;k++) if(k!==CK()){ colors[o[k]] = null; delete Scan.data[o[k]]; } renderPaint(); save(); };
 document.addEventListener('keydown', e => {
   if(e.target.closest && e.target.closest('input,textarea')) return;
   if(screen === 'paint'){
@@ -3123,6 +3354,7 @@ function icon(m){
 }
 
 async function startSolve(letters){
+  counted = false;
   show('solve');
   // keep the cube turned the way it was on the last color-entry step
   solveCube.fixed = true; solveCube.cube.style.transition = 'none';
@@ -3182,8 +3414,8 @@ function renderMove(animate){
     <div class="progress"><i style="width:${(mIdx/moves.length*100).toFixed(1)}%"></i></div>
     <div class="solve-actions">
       <button class="btn" id="m-back" ${mIdx===0?'disabled style="opacity:.4"':''}>← Back</button>
-      <button class="btn" id="m-again">↻ Show me again</button>
-      <button class="btn primary grow" id="m-next">Done, next turn →</button>
+      <button class="btn" id="m-again" aria-label="Show me again">↻ <span class="lg">Show me again</span><span class="sm">Again</span></button>
+      <button class="btn primary grow" id="m-next">${mIdx === moves.length-1 ? 'Done, last turn ✓' : '<span class="lg">Done, next turn →</span><span class="sm">Next turn →</span>'}</button>
     </div>
     `;
   const sc = $('#strip-card'); sc.hidden = false;
@@ -3225,6 +3457,7 @@ function renderDone(already){
   card.innerHTML = `<div class="celebrate">
     <div style="font-size:48px">🎉</div>
     <h2>Whew! All solved.</h2>
+    <p class="solved-count" hidden>Yours is one of <b></b> cubes solved with Whewbiks</p>
     <p>${already ? 'Good news: the colors you entered are already a solved cube. Nothing to do!' : `That took ${moves.length} turns. Every side should now be one solid color.`}</p>
     <div class="solve-actions" style="justify-content:center">
       ${moves.length ? '<button class="btn" id="d-back">← Review last turn</button>' : ''}
@@ -3232,7 +3465,7 @@ function renderDone(already){
     </div></div>`;
   if($('#d-back')) $('#d-back').onclick = () => { mIdx = moves.length-1; renderMove(true); };
   $('#d-new').onclick = () => { colors = blank(); undoStack = []; bad = new Set(); startHold(); };
-  if(!already) confetti();
+  if(!already){ confetti(); if(!isDemo && !counted){ counted = true; SolvedCounter.hit(); } }
 }
 function confetti(){
   const box = document.createElement('div'); box.className = 'confetti';
@@ -3254,8 +3487,9 @@ function startPaint(fresh){
 }
 $('#go').onclick = () => startHold();
 $$('[data-pick]').forEach(b => b.onclick = () => { setType(+b.dataset.pick); heroLoop(); });
-$('#resume').onclick = () => { const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); };
+$('#resume').onclick = () => { isDemo = false; const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); };
 $('#demo').onclick = () => {
+  isDemo = true; Scan.reset();
   const all = ['U','R','F','D','L','B'].flatMap(f => [f, f+"'", f+'2']);
   // the pretend 2x2 starts with white facing you, like the 3x3
   let solved = N === 3 ? solvedColors() : Array.from({length:E.SIZE}, (_,i) => ({U:'B',R:'R',F:'W',D:'G',L:'O',B:'Y'})[E.FACES[Math.floor(i/E.NN)]]);
@@ -3303,12 +3537,177 @@ $('#screen-hold').addEventListener('click', e => {
   pick[b.closest('.pick').dataset.slot] = b.dataset.c; renderHold();
 });
 function startHold(){
+  isDemo = false; Scan.reset();
   if(N === 2){ buildOrder(); startPaint(true); return; } // a 2x2 has no middle squares, so there's nothing to pick
   pick = {f:'W', t:null, r:null}; show('hold'); renderHold();
 }
 function goPaintFromHold(){ hold = {f:pick.f, t:pick.t}; buildOrder(); startPaint(true); }
 $('#hold-go').onclick = goPaintFromHold;
 $('#hold-std').onclick = () => { pick = {f:'W', t:'B', r:'R'}; renderHold(); };
+
+// ---------- Camera scan ----------
+// Reads each side's colors from the phone or webcam camera. Frames are read on this device only and are
+// never uploaded or stored. Works for any N×N cube: the overlay grid and the cells follow N.
+// Tapping stays available for every square, and any square can be fixed by hand after a scan.
+const Scan = (() => {
+  const view = $('#scan-view'), video = $('#scan-video'), sgrid = $('#scan-grid'), tip = $('#scan-tip');
+  const cv = document.createElement('canvas'), SZ = 192; cv.width = cv.height = SZ;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext !== false;
+  let stream = null, timer = null, facing = 'environment', mirror = false, hist = [], live = null;
+  // What we read for each scanned square (by facelet index): its camera color. Centers on a 3×3 are anchors.
+  const data = {}, anchors = {};
+  let gain = null;
+
+  function buildOverlay(){
+    sgrid.style.gridTemplateColumns = sgrid.style.gridTemplateRows = `repeat(${N},1fr)`;
+    sgrid.innerHTML = Array.from({length: E.NN}, (_, k) => `<i class="${k === CK() ? 'lock' : ''}"><b></b></i>`).join('');
+  }
+  async function start(){
+    if(!can){ toast('Your browser can’t open the camera here. Tap the colors instead.'); return; }
+    document.body.classList.add('scanning');
+    $('#scan').hidden = false; $('#scan-wait').hidden = false; $('#scan-wait').textContent = 'Opening your camera…';
+    $('#scan-go').disabled = true; buildOverlay(); hist = []; live = null;
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    }catch(e){
+      stop();
+      msg('warn', e && e.name === 'NotAllowedError'
+        ? '<b>We couldn’t use your camera.</b>Your browser blocked it. You can allow the camera for this site in your browser settings and try again, or just tap the colors.'
+        : '<b>We couldn’t find a camera.</b>No problem: tap a color, then tap the squares.');
+      return;
+    }
+    if(!document.body.classList.contains('scanning')){ stream.getTracks().forEach(t => t.stop()); stream = null; return; }
+    const st = stream.getVideoTracks()[0].getSettings ? stream.getVideoTracks()[0].getSettings() : {};
+    mirror = st.facingMode ? st.facingMode === 'user' : !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    view.classList.toggle('mirror', mirror);
+    video.srcObject = stream;
+    try{ await video.play(); }catch(e){}
+    $('#scan-wait').hidden = true;
+    navigator.mediaDevices.enumerateDevices && navigator.mediaDevices.enumerateDevices().then(d => { $('#scan-flip').hidden = d.filter(x => x.kind === 'videoinput').length < 2; }).catch(() => {});
+    clearInterval(timer); timer = setInterval(tick, 110);
+  }
+  function stop(){
+    clearInterval(timer); timer = null;
+    if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+    video.srcObject = null;
+    document.body.classList.remove('scanning');
+    $('#scan').hidden = true;
+  }
+  function reset(){ for(const k in data) delete data[k]; for(const k in anchors) delete anchors[k]; gain = null; }
+
+  // Reference colors for this cube so far.
+  function refs(){
+    const a = {}, smp = [];
+    Object.keys(anchors).forEach(c => a[c] = anchors[c].map(p => ColorScan.labG(p, gain)));
+    for(const k in data) if(colors[k] && !isAnchor(+k)) smp.push({ lab: ColorScan.labG(data[k], gain), c: colors[k] });
+    return ColorScan.refsFrom(a, smp);
+  }
+  const isAnchor = idx => N === 3 && PAINT_ORDER.some(s => s.cells[CK()] === idx);
+
+  function tick(){
+    if(!video.videoWidth) return;
+    const vw = video.videoWidth, vh = video.videoHeight, m = Math.min(vw, vh);
+    ctx.drawImage(video, (vw - m) / 2, (vh - m) / 2, m, m, 0, 0, SZ, SZ);
+    const img = ctx.getImageData(0, 0, SZ, SZ).data;
+    // The overlay sits at 10% inset with 4% gaps (in units of the inner box). Read the middle 45% of each square.
+    const inner = SZ * 0.8, gap = inner * 0.04 / (N > 1 ? 1 : 1), cell = (inner - gap * (N - 1)) / N, patch = cell * 0.45;
+    const frame = [];
+    for(let r = 0; r < N; r++) for(let c = 0; c < N; c++){
+      const x = SZ * 0.1 + c * (cell + gap) + (cell - patch) / 2, y = SZ * 0.1 + r * (cell + gap) + (cell - patch) / 2;
+      frame.push(ColorScan.samplePatch(img, SZ, x, y, patch));
+    }
+    hist.push(frame); if(hist.length > 5) hist.shift();
+    // Average the last few frames so a shaky hand doesn't matter.
+    live = frame.map((_, k) => {
+      const rgb = [0,1,2].map(ch => hist.reduce((t, f) => t + f[k].rgb[ch], 0) / hist.length);
+      return { rgb, glare: hist.reduce((t, f) => t + f[k].glare, 0) / hist.length };
+    });
+    const R = refs(), side = PAINT_ORDER[sideIdx];
+    const cells = $$('i', sgrid);
+    let glare = 0;
+    live.forEach((s, k) => {
+      // the camera image is the side as you see it; a mirrored preview shows column c at N-1-c
+      const shown = cells[mirror ? Math.floor(k / N) * N + (N - 1 - k % N) : k];
+      const guess = k === CK() ? side.front : ColorScan.nearest(ColorScan.labG(s.rgb, gain), R);
+      s.c = guess;
+      $('b', shown).style.background = COLORS[guess].hex;
+      const g = s.glare > 0.3 && guess !== 'W';
+      shown.classList.toggle('glare', g); if(g) glare++;
+    });
+    if(glare){ tip.textContent = 'Shiny glare on a square (yellow outline). Tilt the cube a little or move away from the light.'; tip.classList.add('warn'); }
+    else { tip.textContent = 'Fill the frame with the side facing you, straight on. When the dots match your cube, tap “Use these colors.”'; tip.classList.remove('warn'); }
+    $('#scan-go').disabled = false;
+  }
+
+  function capture(){
+    if(!live) return;
+    const side = PAINT_ORDER[sideIdx], cells = side.cells;
+    snapshot();
+    if(N === 3){
+      const cIdx = cells[CK()], cc = side.front, rgb = live[CK()].rgb;
+      (anchors[cc] = anchors[cc] || []).push(rgb); data[cIdx] = rgb;
+      if(cc === 'W') gain = ColorScan.whiteGain(rgb);
+    }
+    const R = refs();
+    live.forEach((s, k) => {
+      if(k === CK()) return;
+      colors[cells[k]] = ColorScan.nearest(ColorScan.labG(s.rgb, gain), R);
+      data[cells[k]] = s.rgb.slice(); bad.delete(cells[k]);
+    });
+    hideMsg(); renderPaint(); save();
+    $$('.st', grid).forEach(el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
+    const done = PAINT_ORDER.every(s => s.cells.every(i => colors[i]));
+    if(done && allScanned()){ finish(); return; }
+    if(sideIdx < 5){
+      toast(`Side ${sideIdx + 1} saved`);
+      hist = []; live = null; $('#scan-go').disabled = true;
+      setTimeout(() => { if(document.body.classList.contains('scanning')) goSide(sideIdx + 1); }, 350);
+    } else { stop(); toast('Saved. Check the squares, then find your solution.'); }
+  }
+  const allScanned = () => PAINT_ORDER.every(s => s.cells.every((i, k) => k === CK() || data[i]));
+
+  // All six sides read: use the fact that every color appears exactly N×N times to fix doubtful squares.
+  function finish(){
+    stop();
+    const idx = [];
+    PAINT_ORDER.forEach(s => s.cells.forEach((i, k) => { if(k !== CK()) idx.push(i); }));
+    const caps = {}; ColorScan.COLS.forEach(c => caps[c] = E.NN - (N === 3 ? 1 : 0));
+    const fixed = ColorScan.balance(idx.map(i => ({ rgb: data[i], c: colors[i] })), anchors, caps);
+    let changed = 0;
+    idx.forEach((i, n) => { if(colors[i] !== fixed[n]){ colors[i] = fixed[n]; changed++; } });
+    renderPaint(); save();
+    msg('info', `<b>All 6 sides scanned.</b>${changed ? `We double-checked the colors across the whole cube and fixed ${changed} square${changed > 1 ? 's' : ''}. ` : ''}Flip through the sides below to check them against your cube. Tap any square to fix it, then find your solution.<br><button class="btn primary small" id="scan-solve">Find my solution →</button>`);
+    $('#scan-solve').onclick = checkAndSolve;
+  }
+
+  $('#scan-start').hidden = !can;
+  $('#scan-start').onclick = start;
+  $('#scan-stop').onclick = stop;
+  $('#scan-go').onclick = capture;
+  $('#scan-flip').onclick = () => { facing = facing === 'environment' ? 'user' : 'environment'; stop(); start(); };
+  document.addEventListener('visibilitychange', () => { if(document.hidden && stream) stop(); });
+  return { data, start, stop, reset, get active(){ return !!stream; } };
+})();
+
+// ---------- Cubes-solved counter ----------
+// Counts real finished solves (not the pretend cube) on whewbiks.com only. It sends no cube data, just +1.
+// The number stays hidden until it reaches SHOW_AT. Free counter service: abacus.jasoncameron.dev (no cookies).
+let isDemo = false, counted = false;
+const SolvedCounter = (() => {
+  const API = 'https://abacus.jasoncameron.dev', KEY = 'whewbiks-com/cubes-solved', SHOW_AT = 10000;
+  const live = /(^|\.)whewbiks\.com$/.test(location.hostname);
+  function render(v){
+    if(typeof v !== 'number' || v < SHOW_AT) return;
+    $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString('en-US'); });
+  }
+  function call(path){
+    if(!live || !window.fetch) return;
+    fetch(API + path + KEY, {credentials:'omit', referrerPolicy:'no-referrer'}).then(r => r.ok ? r.json() : null).then(d => d && render(d.value)).catch(() => {});
+  }
+  return { load: () => call('/get/'), hit: () => call('/hit/') };
+})();
+SolvedCounter.load();
 
 // ---------- Which cube? ----------
 function setType(n){
@@ -3321,10 +3720,9 @@ function setType(n){
   $$('.only3').forEach(el => el.hidden = n !== 3);
   $$('.only2').forEach(el => el.hidden = n !== 2);
   $$('.cube-name').forEach(el => el.textContent = n + '×' + n);
-  if(location.hash !== '#' + n + 'x' + n) try{ history.replaceState(null, '', '#' + n + 'x' + n); }catch(e){ location.hash = n + 'x' + n; }
   if(changed || !PAINT_ORDER.length){
     clearTimeout(playTimer);
-    colors = blank(); undoStack = []; bad = new Set(); sideIdx = 0;
+    colors = blank(); undoStack = []; bad = new Set(); sideIdx = 0; Scan.reset();
     if(paintCube.n !== n) paintCube.build(n);
     if(solveCube.n !== n) solveCube.build(n);
     buildGrid(); buildOrder(); setBrush(brush);
@@ -3336,12 +3734,22 @@ $$('[data-n]').forEach(b => b.onclick = () => {
   if(n === N && screen === 'start') return;
   setType(n); show('start');
 });
-window.addEventListener('hashchange', () => { const n = location.hash === '#2x2' ? 2 : location.hash === '#3x3' ? 3 : N; if(n !== N){ setType(n); show('start'); } });
+// The 3x3 is always the default. Only an explicit #2x2 link (or the switch) shows the 2x2, and the hash is
+// cleared right away so a shared, bookmarked or autocompleted address never lands on the 2x2.
+function hashType(){ return location.hash === '#2x2' ? 2 : location.hash === '#3x3' ? 3 : 0; }
+function clearHash(){ if(location.hash) try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+window.addEventListener('hashchange', () => { const n = hashType(); clearHash(); if(n && n !== N){ setType(n); show('start'); } });
+
+// Phones: put the side thumbnails under the color grid so the grid sits higher on the screen.
+const mqPhone = matchMedia('(max-width: 860px)');
+function placeThumbs(){ const t = $('#thumbs'); (mqPhone.matches ? $('.workbench') : $('.instr')).appendChild(t); }
+(mqPhone.addEventListener ? mqPhone.addEventListener('change', placeThumbs) : mqPhone.addListener(placeThumbs)); placeThumbs();
 
 window.__whew = { order: () => PAINT_ORDER, userMove: m => userMove(m), type: () => N };
 // boot
 (() => {
-  setType(location.hash === '#2x2' ? 2 : 3);
+  setType(hashType() === 2 ? 2 : 3);
+  clearHash();
   show('start');
   Solver.start();
 })();
