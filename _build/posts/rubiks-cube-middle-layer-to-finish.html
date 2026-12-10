@@ -1,0 +1,65 @@
+<!--
+{"title": "Rubik's Cube Middle Layer to Finish: Solve the Last Layer",
+ "desc": "Finished the first two layers? The quickest way from the middle layer to a solved Rubik's cube: 4 short steps, 4 algorithms, with clear pictures in words.",
+ "h1": "From the middle layer to finished: how to solve the last layer of a Rubik's cube",
+ "lead": "You've solved the first two layers and now the yellow side is a mess. This is where most learners get stuck. Here's the shortest reliable path to a solved cube: four steps and four short algorithms.",
+ "date": "2026-12-10", "audience": "intermediate",
+ "keywords": ["how to solve the last layer of a rubik's cube", "rubik's cube middle layer to finish", "rubik's cube yellow cross", "rubik's cube last layer beginner"],
+ "related": ["2-look-oll-for-beginners", "2-look-pll-last-layer-faster"],
+ "topics": ["/beginners/", "/how-to-solve-a-rubiks-cube/"]}
+-->
+<div class="note"><b>Optional learning.</b> You never need algorithms to solve a cube with Whewbiks. This guide is for people who want to finish it from memory.</div>
+
+<h2>Before you start</h2>
+<p>Hold the cube with the <b>solved layers on the bottom</b> and <b>yellow on top</b>. Keep yellow on top for the whole guide. All moves use standard notation:</p>
+<ul>
+  <li><span class="alg">R</span> turns the right side up, away from you. <span class="alg">R'</span> turns it down, toward you.</li>
+  <li><span class="alg">U</span> turns the top layer to the left. <span class="alg">U'</span> turns it to the right.</li>
+  <li><span class="alg">F</span> turns the front face clockwise. <span class="alg">L</span> turns the left side down, toward you. <span class="alg">D</span> turns the bottom layer to the right.</li>
+  <li>A <span class="alg">2</span> means a half turn, like <span class="alg">U2</span>.</li>
+</ul>
+<p>Every sequence below was checked on a cube simulator to make sure it leaves your first two layers intact by the end.</p>
+
+<h2>Step 1: make a yellow cross</h2>
+<p>Ignore the corners for now. Look only at the four yellow <b>edges</b> on top (the middle square of each top row). You'll see one of four patterns: a dot (no yellow edges up), an L, a line, or already a cross.</p>
+<p>The algorithm: <span class="alg">F R U R' U' F'</span></p>
+<ol class="steps-list">
+  <li><b>Dot:</b> do the algorithm once. You'll get an L.</li>
+  <li><b>L:</b> turn the top layer until the L points to the back and the left (like a clock at 9 and 12), then do the algorithm. You'll get a line.</li>
+  <li><b>Line:</b> turn the top so the line runs left to right, then do the algorithm. You now have a yellow cross.</li>
+</ol>
+
+<h2>Step 2: match the cross edges to the sides</h2>
+<p>Now turn the top layer until as many cross edges as possible line up with their side centers. You'll get either two adjacent matches or two opposite matches (or all four, in which case skip ahead).</p>
+<p>The algorithm: <span class="alg">R U R' U R U2 R' U</span>. It swaps the <b>front</b> and <b>left</b> top edges.</p>
+<ol class="steps-list">
+  <li><b>Two adjacent edges match:</b> hold the cube so the matching edges are at the back and on the right. Do the algorithm once. All four now match.</li>
+  <li><b>Two opposite edges match:</b> do the algorithm once from any angle, then turn the top until two adjacent edges match and use the case above.</li>
+</ol>
+<!--cta-->
+
+<h2>Step 3: put the corners in the right places</h2>
+<p>A corner is "in the right place" if its three colors match the three centers around it, even if it's twisted. Check each top corner.</p>
+<p>The algorithm: <span class="alg">U R U' L' U R' U' L</span>. It cycles three corners and leaves the <b>front-right-top</b> corner where it is.</p>
+<ol class="steps-list">
+  <li><b>One corner is in place:</b> hold the cube so that corner is at the front-right-top. Do the algorithm once or twice until all four are in place.</li>
+  <li><b>No corner is in place:</b> do the algorithm once from any angle. Now one will be in place, so use the case above.</li>
+  <li><b>All four in place:</b> go straight to step 4.</li>
+</ol>
+
+<h2>Step 4: twist the corners</h2>
+<p>This step looks scary because the bottom of the cube gets scrambled halfway through. Trust it. It comes back.</p>
+<p>The algorithm: <span class="alg">R' D' R D</span>, repeated.</p>
+<ol class="steps-list">
+  <li>Hold the cube with yellow on top and an unsolved corner at the <b>front-right-top</b>.</li>
+  <li>Repeat <span class="alg">R' D' R D</span> until that corner's yellow faces up. That's 2 or 4 times.</li>
+  <li>Turn <b>only the top layer</b> (<span class="alg">U</span>) to bring the next unsolved corner to the front-right-top. Don't turn the whole cube.</li>
+  <li>Repeat until every corner shows yellow on top. Then turn the top layer to line it up. The bottom fixes itself.</li>
+</ol>
+<div class="note"><b>The number one mistake:</b> turning the whole cube in step 4 instead of just the top layer. If you do that, the bottom layers won't come back together. If it happens, enter your cube into the <a href="/#3x3">solver</a> to rescue it.</div>
+
+<h2>How long will this take to learn?</h2>
+<p>Most people can do the last layer from memory after a few evenings. Practice each step on its own, and use the solver to reset the cube between attempts. A typical last layer with this method takes 40 to 70 turns.</p>
+
+<h2>Ready to go faster?</h2>
+<p>This four-step approach uses few algorithms but a lot of turns. The next level is the "2-look" last layer: one step to make the whole top yellow, and one to put every piece in place. Start with <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a> (yellow top in two steps), then <a href="/blog/2-look-pll-last-layer-faster/">2-look PLL</a> (finish in two steps). Together they roughly halve your last-layer time.</p>

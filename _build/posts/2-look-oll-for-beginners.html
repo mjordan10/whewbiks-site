@@ -1,0 +1,82 @@
+<!--
+{"title": "2-Look OLL for Beginners: The 9 Algorithms Worth Learning",
+ "desc": "2-look OLL for beginners: make the whole top of your Rubik's cube yellow in two steps. Every case, how to recognize it, and simulator-checked algorithms.",
+ "h1": "2-look OLL for beginners: a yellow top in two steps",
+ "lead": "OLL means \"orient the last layer\": making the entire top face yellow. The 2-look version does it in two short steps with a handful of algorithms, and it's the biggest speed jump after the beginner method.",
+ "date": "2026-12-10", "audience": "intermediate",
+ "keywords": ["2 look oll for beginners", "2 look oll algorithms", "rubik's cube oll", "how to make the top yellow rubik's cube", "sune algorithm"],
+ "related": ["rubiks-cube-middle-layer-to-finish", "2-look-pll-last-layer-faster"],
+ "topics": ["/beginners/"]}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube with no algorithms at all. This is for people who want to get faster on their own.</div>
+
+<h2>What you need first</h2>
+<ul>
+  <li>The first two layers solved (the "F2L").</li>
+  <li>Yellow on top, held there the whole time.</li>
+  <li>Basic notation: <span class="alg">R U R' U'</span> and so on. If that's new to you, start with <a href="/blog/rubiks-cube-middle-layer-to-finish/">the beginner's last layer</a>.</li>
+</ul>
+<p>Two new moves appear below:</p>
+<ul>
+  <li><span class="alg">r</span> is a <b>wide</b> right turn: turn the right side <i>and</i> the middle layer together, up and away from you.</li>
+  <li><span class="alg">D</span> turns the bottom layer to the right.</li>
+</ul>
+<p>Every algorithm here was checked on a cube simulator: it keeps the first two layers solved and fixes exactly the case described.</p>
+
+<h2>Look 1: make the yellow cross (2 algorithms)</h2>
+<p>Look only at the top <b>edges</b>.</p>
+<table>
+  <tr><th>Case</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>Line</td><td>Line runs left to right</td><td><span class="alg">F R U R' U' F'</span></td></tr>
+  <tr><td>L-shape</td><td>The L points to the back and the left</td><td><span class="alg">F U R U' R' F'</span></td></tr>
+  <tr><td>Dot</td><td>Any angle</td><td><span class="alg">F R U R' U' F'</span>, then turn the top so the L points back-left, then <span class="alg">F U R U' R' F'</span></td></tr>
+</table>
+<p>Notice the two algorithms are mirror images of each other in the middle: <span class="alg">R U R' U'</span> versus <span class="alg">U R U' R'</span>. Learn one and you nearly know the other.</p>
+<!--cta-->
+
+<h2>Look 2: make all the corners yellow (7 algorithms)</h2>
+<p>With the cross done, count how many <b>corners</b> already have yellow facing up: zero, one or two. Then look at where the other yellow stickers point.</p>
+
+<h2>One corner up: Sune or Antisune</h2>
+<table>
+  <tr><th>Case</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>Sune</td><td>The yellow-up corner at front-left. The front-right corner's yellow faces <b>you</b>.</td><td><span class="alg">R U R' U R U2 R'</span></td></tr>
+  <tr><td>Antisune</td><td>The yellow-up corner at back-right. The front-left corner's yellow faces <b>you</b>.</td><td><span class="alg">R U2 R' U' R U' R'</span></td></tr>
+</table>
+<p>Learn Sune first. It's short, it's the most common case, and it's used inside many other algorithms. Antisune is simply Sune backwards.</p>
+
+<h2>Zero corners up: H or Pi</h2>
+<table>
+  <tr><th>Case</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>H (double headlights)</td><td>Two yellow stickers face left and two face right</td><td><span class="alg">R U R' U R U' R' U R U2 R'</span></td></tr>
+  <tr><td>Pi</td><td>The two yellows on the left side face left (a "headlights" pair). On the right, one faces front and one faces back.</td><td><span class="alg">R U2 R2 U' R2 U' R2 U2 R</span></td></tr>
+</table>
+
+<h2>Two corners up: Headlights, T or Bowtie</h2>
+<table>
+  <tr><th>Case</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>Headlights (U)</td><td>The two yellow-up corners at the back. The front two have their yellows facing <b>you</b>.</td><td><span class="alg">R2 D R' U2 R D' R' U2 R'</span></td></tr>
+  <tr><td>T</td><td>The two yellow-up corners on the right. On the left, one yellow faces front and one faces back.</td><td><span class="alg">r U R' U' r' F R F'</span></td></tr>
+  <tr><td>Bowtie (L)</td><td>Yellow-up corners diagonal: back-right and front-left. The front-right corner's yellow faces <b>you</b>.</td><td><span class="alg">F' r U R' U' r' F R</span></td></tr>
+</table>
+
+<h2>Shortcut: get by with just Sune</h2>
+<p>If seven algorithms feels like a lot, start with Sune alone. Any corner case can be solved with Sune, at most three times. Before each Sune, turn the top layer like this:</p>
+<ul>
+  <li><b>One corner yellow-up:</b> put that corner at the front-left.</li>
+  <li><b>No corners up:</b> turn until the front-left corner's yellow faces left.</li>
+  <li><b>Two corners up:</b> turn until the front-left corner's yellow faces you.</li>
+</ul>
+<p>Do Sune, look again, and repeat. It's slower than the full set, but it works while you learn the rest one at a time. (We checked this rule for every case on a simulator.)</p>
+
+<h2>A practice plan</h2>
+<ol class="steps-list">
+  <li><b>Days 1 and 2:</b> the cross algorithms. You may already know <span class="alg">F R U R' U' F'</span>.</li>
+  <li><b>Days 3 and 4:</b> Sune and Antisune. Drill them until your hands do them without thinking.</li>
+  <li><b>Week 2:</b> add H, Pi and Headlights.</li>
+  <li><b>Week 3:</b> add T and Bowtie. The wide <span class="alg">r</span> takes a little practice.</li>
+</ol>
+<p>Use the <a href="/#3x3">Whewbiks solver</a> to reset between practice runs, so you spend your time on the last layer instead of re-scrambling and re-solving.</p>
+
+<h2>What comes next</h2>
+<p>Once the whole top is yellow, the pieces still need to move to their correct spots. That's PLL, and the 2-look version takes just two more looks. Continue with <a href="/blog/2-look-pll-last-layer-faster/">2-look PLL</a>.</p>

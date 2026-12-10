@@ -1,0 +1,55 @@
+<!--
+{"title": "Rubik's Cube Red vs Orange: How to Tell the Colors Apart",
+ "desc": "Red and orange (or white and yellow) look the same on your Rubik's cube? Simple tricks to read the colors right so your solver works the first time.",
+ "h1": "Red or orange? How to read your Rubik's cube colors without mistakes",
+ "lead": "The most common reason a cube solver says \"this can't be solved\" isn't a broken cube. It's red read as orange, or white read as yellow. Here's how to avoid it, and how to fix it fast when it happens.",
+ "date": "2026-12-10", "audience": "beginners",
+ "keywords": ["rubik's cube red and orange look the same", "rubik's cube solver says invalid", "rubik's cube colors wrong", "rubik's cube white and yellow"],
+ "related": ["first-rubiks-cube-solve-what-to-expect", "rubiks-cube-pieces-centers-edges-corners"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/faq/"]}
+-->
+<h2>Why these colors get mixed up</h2>
+<p>Cube makers pick six colors that are easy to tell apart in a well-lit room. But most of us copy a cube on the couch at night, under a warm yellow lamp. Warm light pushes red toward orange and white toward yellow. Shadows don't help either: a red square on the shaded side can look just like an orange one in the light.</p>
+<p>Some cubes make it harder. Budget cubes often use a red that's almost orange. Some stickerless cubes use a pinkish red or a very pale yellow. Old stickers fade unevenly.</p>
+<p>None of this means your cube is broken. It just means you need a better way to read it than "glance and guess."</p>
+
+<h2>Five tricks that fix most mix-ups</h2>
+<ol class="steps-list">
+  <li><b>Use daylight or a white light.</b> Sit near a window, or switch your phone's flashlight on and hold it to one side so it doesn't glare.</li>
+  <li><b>Compare with the center.</b> The center square of the red side is red, guaranteed, and the center of the orange side is orange. When you're unsure, hold the cube so you can see the doubtful square next to a center and compare.</li>
+  <li><b>Look straight on.</b> Colors shift when you look at a side at an angle. Tilt the cube so the side you're copying faces you squarely.</li>
+  <li><b>Use the counts.</b> Each color appears exactly 9 times on a 3×3 (4 on a 2×2). Whewbiks shows a live count under every color. If red says 10/9 and orange says 8/9, you know what to look for.</li>
+  <li><b>Use the piece rules.</b> Red and orange are on opposite sides of the cube, so no single piece can have both. The same goes for white and yellow, and for blue and green. An edge that looks "red and orange" is really red and something else, or orange and something else.</li>
+</ol>
+<!--cta-->
+
+<h2>How Whewbiks helps you catch mistakes</h2>
+<p>Gray starting squares and live counts catch most problems while you're still entering colors. Then, before it solves, Whewbiks runs a full check:</p>
+<ul>
+  <li><b>Color counts.</b> If any color isn't exactly 9, it tells you which ones are over or under, and gently points out the red and orange or white and yellow mix-up.</li>
+  <li><b>Impossible pieces.</b> If a corner or edge has colors that can't exist together (like white with yellow), or the same piece appears twice, it outlines those exact squares in red. The small side previews show which sides they're on.</li>
+  <li><b>Impossible arrangements.</b> Even with perfect counts, some arrangements can't come from a real cube. That usually means two colors on one piece were swapped, or a side was copied while holding the cube a different way.</li>
+</ul>
+
+<h2>When the counts are right but it still says "can't be solved"</h2>
+<p>This one confuses people, so here's what's going on. Every color can appear exactly 9 times and the cube can still be impossible. For example, if you swap the two stickers of one edge piece when copying (say, green-on-top instead of red-on-top), the counts don't change, but that edge is now flipped. No sequence of turns can flip a single edge, so the solver correctly says no.</p>
+<p>The fix is usually quick:</p>
+<ol class="steps-list">
+  <li>Go back to side 1 and hold the cube exactly as the page shows.</li>
+  <li>Check each side against the screen, looking at the corners and edges where two sides meet.</li>
+  <li>Pay extra attention to any side you entered while distracted, or after putting the cube down.</li>
+</ol>
+<p>If you're sure every square is right, someone may have taken the cube apart or moved stickers. Our guide on <a href="/blog/took-rubiks-cube-apart-put-back-together/">putting a cube back together</a> explains how to fix that.</p>
+
+<h2>White vs. yellow on stickerless cubes</h2>
+<p>Some stickerless cubes use a cream white and a soft yellow that look almost the same under warm light. Two tricks help. First, find the white center and the yellow center and keep them in view. Second, remember that white and yellow are opposite: if you can see the white center facing you, the yellow side is the one at the back, and no piece has both.</p>
+
+<h2>Quick reference</h2>
+<table>
+  <tr><th>Looks like</th><th>Could really be</th><th>Quick check</th></tr>
+  <tr><td>Orange</td><td>Red in warm light</td><td>Compare with the red center</td></tr>
+  <tr><td>Red</td><td>Orange in shadow</td><td>Move to daylight and check the counts</td></tr>
+  <tr><td>Yellow</td><td>Cream-white</td><td>Compare with the white center</td></tr>
+  <tr><td>Blue</td><td>Green in dim light (rare)</td><td>Blue and green are opposite, so no piece has both</td></tr>
+</table>
+<p>Get the colors right and the rest is easy. The solver handles everything after that, with no algorithms to memorize. New to all this? Start with <a href="/blog/first-rubiks-cube-solve-what-to-expect/">what to expect on your first solve</a>.</p>

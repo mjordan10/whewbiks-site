@@ -1,0 +1,126 @@
+// Shared helpers for building whewbiks.com (repo root = site root).
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const ORIGIN = 'https://whewbiks.com';
+const SOLVE3 = '/#3x3', SOLVE2 = '/#2x2';
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Whewbiks', url: ORIGIN + '/', logo: ORIGIN + '/icon-512.png' };
+const WEBSITE = { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'Whewbiks', url: ORIGIN + '/', publisher: { '@id': ORIGIN + '/#org' } };
+
+// Topic pages (order = nav order). Keep in sync with content.js PAGES paths.
+const TOPICS = [
+  ['/how-to-solve-a-rubiks-cube/', 'How to solve'],
+  ['/rubiks-cube-solver-no-algorithms/', 'No algorithms'],
+  ['/2x2-solver/', '2×2 solver'],
+  ['/reset-rubiks-cube/', 'Reset a cube'],
+  ['/rubiks-cube-for-kids/', 'For kids'],
+  ['/rubiks-cube-for-parents/', 'For parents'],
+  ['/beginners/', 'Beginners'],
+  ['/faq/', 'FAQ'],
+];
+const NAV = [['/', 'Solver'], ...TOPICS, ['/blog/', 'Blog']];
+
+function headCommon({ title, desc, url, type = 'website', image = ORIGIN + '/og-image.png' }) {
+  return `<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0E7C6B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Whewbiks blog" href="/blog/feed.xml">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="Whewbiks">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Whewbiks: the easiest Rubik's cube solver. No algorithms to memorize.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${image}">`;
+}
+
+const LOGO = `<span class="logo-mark" aria-hidden="true"><i style="background:#009B48"></i><i style="background:#fff"></i><i style="background:#C8102E"></i><i style="background:#FFD500"></i><i style="background:#009B48"></i><i style="background:#0051BA"></i><i style="background:#FF6A13"></i><i style="background:#fff"></i><i style="background:#009B48"></i></span>`;
+
+const footerHtml = () => `<footer class="site-foot">
+  <nav aria-label="More guides" class="foot-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/blog/feed.xml">RSS</a></nav>
+  <p>Whewbiks is a free, independent puzzle cube solver. 3×3 solutions use Kociemba's two-phase algorithm (cube.js, MIT license), usually about 20 turns. 2×2 solutions are the shortest possible, 11 turns or fewer.</p>
+  <p class="tm">Not affiliated with Rubik's Brand Ltd. Rubik's Cube® is a registered trademark of Rubik's Brand Ltd., used here only to describe the puzzle.</p>
+  <p>© ${today().slice(0, 4)} Whewbiks</p>
+</footer>`;
+
+// Wraps static-page content in the shared layout. active = path for aria-current; crumbs = [[name, url]...] after home.
+function layout({ title, desc, url, type, graph = [], active, crumbs = [], main, extraHead = '' }) {
+  const bc = { '@type': 'BreadcrumbList', itemListElement: [['Whewbiks', ORIGIN + '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
+  const full = [ORG, WEBSITE, ...graph, ...(crumbs.length ? [bc] : [])];
+  const crumbHtml = crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Whewbiks</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? ` › <span>${n}</span>` : ` › <a href="${u.replace(ORIGIN, '')}">${n}</a>`).join('')}</nav>` : '';
+  const isActive = h => h === active || (h === '/blog/' && active && active.startsWith('/blog/'));
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+${headCommon({ title, desc, url, type })}
+<link rel="stylesheet" href="/assets/site.css">
+${extraHead}${ld({ '@context': 'https://schema.org', '@graph': full })}
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/" aria-label="Whewbiks home">${LOGO}<span>whew<b>biks</b></span></a>
+  <a class="btn primary small" href="${SOLVE3}">Open the solver</a>
+</div>
+<nav class="wrap topnav" aria-label="Guides">${NAV.map(([h, t]) => `<a href="${h}"${isActive(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+</header>
+<main class="wrap article">
+  ${crumbHtml}
+  ${main}
+</main>
+<div class="wrap">${footerHtml()}</div>
+</body>
+</html>
+`;
+}
+
+// sitemap.xml from every index.html in the repo (except _build). lastmod only moves when a page's content changes
+// (hashes kept in _build/lastmod.json, ignoring the footer year).
+function writeSitemap() {
+  const crypto = require('crypto');
+  const store = path.join(__dirname, 'lastmod.json');
+  const prev = fs.existsSync(store) ? JSON.parse(fs.readFileSync(store, 'utf8')) : {};
+  const next = {}, urls = [];
+  const walk = dir => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name.startsWith('.') || e.name.startsWith('_') || e.name === 'assets' || e.name === 'node_modules') continue;
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name === 'index.html') {
+        const rel = '/' + path.relative(ROOT, dir).split(path.sep).filter(Boolean).join('/');
+        const u = rel === '/' ? '/' : rel + '/';
+        const body = fs.readFileSync(p, 'utf8').replace(/© \d{4} Whewbiks/g, '').replace(/"dateModified":"[^"]*"/g, '');
+        const h = crypto.createHash('sha1').update(body).digest('hex');
+        next[u] = prev[u] && prev[u].hash === h ? prev[u] : { hash: h, date: today() };
+        urls.push(u);
+      }
+    }
+  };
+  walk(ROOT);
+  urls.sort((a, b) => a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b));
+  const pri = u => u === '/' ? '1.0' : /^\/blog\/[^/]+\/$/.test(u) && !/^\/blog\/(beginners|parents|intermediate)\/$/.test(u) ? '0.7' : '0.8';
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${next[u].date}</lastmod><priority>${pri(u)}</priority></url>`).join('\n')}\n</urlset>\n`;
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
+  fs.writeFileSync(store, JSON.stringify(next, null, 1));
+  return urls;
+}
+
+module.exports = { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, today, esc, strip, ld, ORG, WEBSITE, TOPICS, NAV, headCommon, LOGO, footerHtml, layout, writeSitemap };

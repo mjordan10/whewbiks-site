@@ -1,0 +1,148 @@
+// Builds the non-blog part of whewbiks.com into the repo root: home page (solver + SEO), topic pages, 404,
+// robots, manifest, icons, CNAME. Then the sitemap. Run after changing the solver (_build/solver.html) or content.js.
+// Usage: node _build/build-site.js
+const L = require('./lib.js');
+const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today } = L;
+const { PAGES, FAQ_CORE, HOWTO_USE } = require('./content.js');
+const TODAY = today();
+
+const APP = {
+  '@type': 'WebApplication', '@id': ORIGIN + '/#app', name: "Whewbiks Rubik's Cube Solver", url: ORIGIN + '/',
+  description: "A free, step-by-step Rubik's cube solver for 3x3 and 2x2 cubes. Copy your cube's colors and follow plain-English turns. No algorithms to memorize.",
+  applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ['3x3 cube solver', '2x2 cube solver', 'No algorithms to memorize', 'Plain-English turn instructions', 'Animated 3D cube', 'Mistake checking', 'Works offline'],
+  audience: { '@type': 'Audience', audienceType: 'Beginners, kids and parents' },
+  image: ORIGIN + '/og-image.png', publisher: { '@id': ORIGIN + '/#org' },
+};
+const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const howtoLd = (h, url) => ({
+  '@type': 'HowTo', name: h.name, description: h.description, totalTime: h.totalTime,
+  tool: [{ '@type': 'HowToTool', name: 'A scrambled 3x3 or 2x2 puzzle cube' }, { '@type': 'HowToTool', name: 'Whewbiks (free, in your web browser)' }],
+  step: h.steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: url + '#step-' + (i + 1) })),
+});
+function faqHtml(list) {
+  return `<div class="faq">${list.map(([q, a]) => `<details><summary><h2>${esc(q)}</h2></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+}
+
+// ---------- Topic pages ----------
+function pageHtml(p) {
+  const url = ORIGIN + p.path;
+  let body = p.body.replace('__FAQ__', p.faq ? faqHtml(p.faq) : '');
+  let n = 0;
+  body = body.replace(/<ol class="steps-list">([\s\S]*?)<\/ol>/, (m, inner) => '<ol class="steps-list">' + inner.replace(/<li>/g, () => `<li id="step-${++n}">`) + '</ol>');
+  const graph = [{ '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' } }];
+  if (p.faq) graph.push(faqLd(p.faq));
+  if (p.howto) graph.push(howtoLd(p.howto, url));
+  return layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[strip(p.nav), url]],
+    main: `<h1>${p.h1}</h1>\n  <p class="lead">${p.lead}</p>\n  ${body}\n  <p class="more-blog">More tips for beginners, parents and improving solvers are on the <a href="/blog/">Whewbiks blog</a>.</p>` });
+}
+
+// ---------- Home page ----------
+const HOME = {
+  title: "Rubik's Cube Solver: How to Solve a Rubik's Cube | Whewbiks",
+  desc: "Free Rubik's Cube solver for 3x3 and 2x2. How to solve a Rubik's cube with no algorithms: copy the colors, follow easy turns. Made for beginners and parents.",
+};
+const homeContent = `
+    <section class="seo" aria-labelledby="seo-new">
+      <h2 id="seo-new">A new way to solve a Rubik's cube: no algorithms to memorize</h2>
+      <p>Most guides on <a href="/how-to-solve-a-rubiks-cube/">how to solve a Rubik's cube</a> ask you to learn notation and memorize move sequences called algorithms. Whewbiks doesn't. You show it your scrambled cube, and this free Rubik's cube solver tells you <b>one turn at a time</b>, in plain English, with an animated 3D cube. It's the easiest, most foolproof way for beginners, first-timers, kids and parents to get a cube back to solved, usually in about 20 turns on a 3×3 and 11 or fewer on a <a href="/2x2-solver/">2×2</a>.</p>
+
+      <h2>How it works</h2>
+      <ol class="seo-steps">
+        <li id="step-1"><b>Pick your cube.</b> The classic 3×3 or the 2×2 mini cube.</li>
+        <li id="step-2"><b>Hold it the way we show you.</b> On a 3×3, point the white center at you and tap the top and right center colors. On a 2×2, hold it however you like.</li>
+        <li id="step-3"><b>Copy each side.</b> Every square starts gray, so it's always clear what you've filled in. Tap a color right under the squares, then tap or drag across the matching squares. A 3D cube shows how to turn your cube to the next side.</li>
+        <li id="step-4"><b>Follow one turn at a time.</b> Each turn is spelled out ("Turn the top layer to the left") and animated. Half turns are clearly marked as two quarter turns.</li>
+        <li id="step-5"><b>Whew. Solved.</b> Every side is one solid color again, with confetti.</li>
+      </ol>
+
+      <h2>Why it's easier than other cube solvers</h2>
+      <ul>
+        <li><b>Gray squares, not white.</b> White is just one of the colors, so you can always see what's done.</li>
+        <li><b>Colors sit right under the squares</b>, with live counts that catch mix-ups.</li>
+        <li><b>Guided turning.</b> You're told exactly how to hold the cube for every side, so no guessing.</li>
+        <li><b>Mistake checks</b> point to the exact squares that can't be right.</li>
+        <li><b>Free and private.</b> No sign-up and no app, and it works offline. Nothing you enter leaves your device.</li>
+      </ul>
+      <p>More on this: <a href="/rubiks-cube-solver-no-algorithms/">a Rubik's cube solver with no algorithms</a>.</p>
+
+      <h2>Who it's for</h2>
+      <div class="seo-cards">
+        <a class="seo-card" href="/beginners/"><b>Absolute beginners</b><span>Never solved a cube? Start here.</span></a>
+        <a class="seo-card" href="/rubiks-cube-for-kids/"><b>Kids</b><span>Big buttons, friendly words, confetti.</span></a>
+        <a class="seo-card" href="/rubiks-cube-for-parents/"><b>Moms, dads and grandparents</b><span>Reset your kid's cube in minutes.</span></a>
+        <a class="seo-card" href="/reset-rubiks-cube/"><b>Anyone with a scrambled cube</b><span>Get it back to solved, fast.</span></a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      ${faqHtml(FAQ_CORE).replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>')}
+      <p><a href="/faq/">See all questions →</a></p>
+    </section>`;
+const homeCss = `
+.h1-sub{display:block;font-size:.5em;font-weight:650;letter-spacing:-.3px;line-height:1.2;margin-top:12px;color:var(--ink)}
+.seo{max-width:820px;margin:0 auto 40px;font-size:17px}
+.seo h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;line-height:1.2;margin:36px 0 10px}
+.seo p,.seo li{color:#363d4d}
+.seo a{color:var(--accent);font-weight:600}
+.seo-steps{padding-left:22px}.seo-steps li{margin:8px 0}
+.seo ul{padding-left:20px}.seo ul li{margin:6px 0}
+.seo-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.seo-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;text-decoration:none}
+.seo-card b{color:var(--ink);font-size:17px}.seo-card span{color:var(--muted);font-weight:500;font-size:15px}
+.faq details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin:10px 0;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:800;font-size:22px;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq summary h2,.faq summary h3{font-size:17px;margin:0;letter-spacing:0}
+.faq details p{margin:0 0 14px}
+.site-foot{border-top:1.5px solid var(--line);margin-top:10px;padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.site-foot p{margin:6px auto;max-width:720px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:14px}
+.foot-links a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+.foot-links a:hover{color:var(--accent)}
+@media (max-width:860px){.seo-cards{grid-template-columns:1fr}.seo{font-size:16px}}
+`;
+
+function buildHome(html) {
+  const must = (re, what) => { if (!re.test(html)) throw new Error('home: ' + what + ' not found'); };
+  must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(HOME.title)}</title>`);
+  html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
+  must(/<meta name="description"[^>]*>/, 'description');
+  const graph = [ORG, WEBSITE, APP,
+    { '@type': 'WebPage', '@id': ORIGIN + '/#page', url: ORIGIN + '/', name: HOME.title, description: HOME.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, dateModified: TODAY },
+    faqLd(FAQ_CORE), howtoLd(HOWTO_USE, ORIGIN + '/')];
+  html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: HOME.title, desc: HOME.desc, url: ORIGIN + '/' }) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
+  must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + '</style>');
+  must(/<h1>[\s\S]*?<\/h1>/, 'h1');
+  html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>The easiest <em>Rubik's Cube Solver</em><span class="h1-sub">How to solve a Rubik's cube with no algorithms. Scrambled cube? <em>Whew.</em> We've got this.</span></h1>`);
+  must(/(<section class="how">[\s\S]*?<\/section>)/, 'how section');
+  html = html.replace(/(<section class="how">[\s\S]*?<\/section>)/, (m) => m + homeContent);
+  must(/<footer>[\s\S]*?<\/footer>/, 'footer');
+  html = html.replace(/<footer>[\s\S]*?<\/footer>/, () => footerHtml());
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error('home must have exactly one h1');
+  return html;
+}
+
+// ---------- 404 ----------
+const page404 = layout({ title: 'Page not found | Whewbiks', desc: "We couldn't find that page.", url: ORIGIN + '/404.html', active: null,
+  main: `<div class="center"><h1>This page got scrambled.</h1>
+<p class="lead">We couldn't find that page, but your cube can still be solved.</p>
+<div class="cta-row" style="justify-content:center"><a class="btn primary" href="${SOLVE3}">Solve a 3×3</a><a class="btn" href="${SOLVE2}">Solve a 2×2</a></div>
+<p style="margin-top:28px">Or try: ${PAGES.map(p => `<a href="${p.path}">${p.nav}</a>`).join(' · ')} · <a href="/blog/">Blog</a></p></div>` })
+  .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>\n/, '');
+
+// ---------- write ----------
+const w = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
+w('index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver.html'), 'utf8')));
+for (const p of PAGES) w(p.path.replace(/^\//, '') + 'index.html', pageHtml(p));
+w('404.html', page404);
+w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8'));
+w('CNAME', 'whewbiks.com\n');
+w('.nojekyll', '');
+w('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+w('site.webmanifest', JSON.stringify({ name: "Whewbiks Rubik's Cube Solver", short_name: 'Whewbiks', start_url: '/', display: 'standalone', background_color: '#FBF7F0', theme_color: '#0E7C6B', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(ROOT, f));
+L.writeSitemap();
+console.log('site built');

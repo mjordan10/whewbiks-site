@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-Look PLL: Finish the Last Layer of a Rubik's Cube Faster</title>
+<meta name="description" content="2-look PLL explained for beginners: solve the last layer of a Rubik's cube in two steps with 6 algorithms. Headlights, T-perm, Y-perm, Ua, Ub, H and Z.">
+<link rel="canonical" href="https://whewbiks.com/blog/2-look-pll-last-layer-faster/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0E7C6B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Whewbiks blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Whewbiks">
+<meta property="og:title" content="2-Look PLL: Finish the Last Layer of a Rubik's Cube Faster">
+<meta property="og:description" content="2-look PLL explained for beginners: solve the last layer of a Rubik's cube in two steps with 6 algorithms. Headlights, T-perm, Y-perm, Ua, Ub, H and Z.">
+<meta property="og:url" content="https://whewbiks.com/blog/2-look-pll-last-layer-faster/">
+<meta property="og:image" content="https://whewbiks.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Whewbiks: the easiest Rubik's cube solver. No algorithms to memorize.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2-Look PLL: Finish the Last Layer of a Rubik's Cube Faster">
+<meta name="twitter:description" content="2-look PLL explained for beginners: solve the last layer of a Rubik's cube in two steps with 6 algorithms. Headlights, T-perm, Y-perm, Ua, Ub, H and Z.">
+<meta name="twitter:image" content="https://whewbiks.com/og-image.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:author" content="Whewbiks">
+<meta property="article:section" content="Intermediate">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whewbiks.com/#org","name":"Whewbiks","url":"https://whewbiks.com/","logo":"https://whewbiks.com/icon-512.png"},{"@type":"WebSite","@id":"https://whewbiks.com/#website","name":"Whewbiks","url":"https://whewbiks.com/","publisher":{"@id":"https://whewbiks.com/#org"}},{"@type":"BlogPosting","@id":"https://whewbiks.com/blog/2-look-pll-last-layer-faster/#article","headline":"2-look PLL: finish the last layer in two steps","name":"2-Look PLL: Finish the Last Layer of a Rubik's Cube Faster","description":"2-look PLL explained for beginners: solve the last layer of a Rubik's cube in two steps with 6 algorithms. Headlights, T-perm, Y-perm, Ua, Ub, H and Z.","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"Whewbiks","url":"https://whewbiks.com/"},"publisher":{"@id":"https://whewbiks.com/#org"},"mainEntityOfPage":"https://whewbiks.com/blog/2-look-pll-last-layer-faster/","image":"https://whewbiks.com/og-image.png","inLanguage":"en-US","articleSection":"Intermediate","keywords":"2 look pll, how to solve the last layer of a rubik's cube, t perm, y perm, ua perm ub perm, rubik's cube headlights","wordCount":719,"isPartOf":{"@id":"https://whewbiks.com/blog/#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Whewbiks","item":"https://whewbiks.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://whewbiks.com/blog/"},{"@type":"ListItem","position":3,"name":"Intermediate","item":"https://whewbiks.com/blog/intermediate/"},{"@type":"ListItem","position":4,"name":"2-look PLL: finish the last layer in two steps","item":"https://whewbiks.com/blog/2-look-pll-last-layer-faster/"}]}]}</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/" aria-label="Whewbiks home"><span class="logo-mark" aria-hidden="true"><i style="background:#009B48"></i><i style="background:#fff"></i><i style="background:#C8102E"></i><i style="background:#FFD500"></i><i style="background:#009B48"></i><i style="background:#0051BA"></i><i style="background:#FF6A13"></i><i style="background:#fff"></i><i style="background:#009B48"></i></span><span>whew<b>biks</b></span></a>
+  <a class="btn primary small" href="/#3x3">Open the solver</a>
+</div>
+<nav class="wrap topnav" aria-label="Guides"><a href="/">Solver</a><a href="/how-to-solve-a-rubiks-cube/">How to solve</a><a href="/rubiks-cube-solver-no-algorithms/">No algorithms</a><a href="/2x2-solver/">2×2 solver</a><a href="/reset-rubiks-cube/">Reset a cube</a><a href="/rubiks-cube-for-kids/">For kids</a><a href="/rubiks-cube-for-parents/">For parents</a><a href="/beginners/">Beginners</a><a href="/faq/">FAQ</a><a href="/blog/" aria-current="page">Blog</a></nav>
+</header>
+<main class="wrap article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Whewbiks</a> › <a href="/blog/">Blog</a> › <a href="/blog/intermediate/">Intermediate</a> › <span>2-look PLL: finish the last layer in two steps</span></nav>
+  <article>
+  <h1>2-look PLL: finish the last layer in two steps</h1>
+  <div class="post-meta"><a class="tag t-intermediate" href="/blog/intermediate/">Intermediate</a><span>By Whewbiks</span><time datetime="2026-12-10">December 10, 2026</time><span>3 min read</span></div>
+  <p class="lead">With the top face yellow, PLL ("permute the last layer") moves every top piece to its correct spot. The 2-look method does it with two quick looks and six algorithms you'll use for years.</p>
+  <div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms. This guide is for people improving their own solving.</div>
+
+<h2>Where you should be</h2>
+<p>You've solved the first two layers, and the whole top face is yellow (if not, see <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a>). Keep yellow on top. Now look at the <b>sides</b> of the top layer.</p>
+<p>One new move appears here: <span class="alg">M</span>, the middle slice between the left and right sides, turned in the same direction as <span class="alg">L</span> (front goes down).</p>
+<p>Every algorithm below was checked on a cube simulator, and the recognition tips were written from those checks.</p>
+
+<h2>Look 1: put the corners in place</h2>
+<p>Look at the top-layer corners on each side. When the two corners on one side show the <b>same color</b> on that side, that's called <b>headlights</b>.</p>
+<table>
+  <tr><th>What you see</th><th>What to do</th><th>Algorithm</th></tr>
+  <tr><td>Headlights on all four sides</td><td>Corners are done. Go to look 2.</td><td>None</td></tr>
+  <tr><td>Headlights on exactly one side</td><td>Turn the top so the headlights are on the <b>left</b>. Do the T-perm.</td><td><span class="alg">R U R' U' R' F R2 U' R' U' R U R' F'</span></td></tr>
+  <tr><td>No headlights anywhere</td><td>Any angle. Do the Y-perm (it swaps two diagonal corners).</td><td><span class="alg">F R U' R' U' R U R' F' R U R' U' R' F R F'</span></td></tr>
+</table>
+<p>The T-perm swaps the two right-hand corners. It also swaps the left and right edges, which is fine because you fix edges next. The Y-perm looks long, but it's really two short pieces joined together: <span class="alg">F R U' R' U' R U R' F'</span> and then <span class="alg">R U R' U' R' F R F'</span>.</p>
+<div class="cta-box">
+  <p><b>Stuck mid-solve, or just want it fixed?</b> Whewbiks finishes any cube for you in about 20 turns, with no algorithms needed.</p>
+  <div class="cta-row"><a class="btn primary" href="/#3x3">Solve my 3×3</a><a class="btn" href="/#2x2">Solve my 2×2</a></div>
+</div>
+
+<h2>Look 2: put the edges in place</h2>
+<p>Turn the top layer until the corners line up with the sides. Now look at the top edges.</p>
+<table>
+  <tr><th>What you see</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>Everything solved</td><td>Done!</td><td>None</td></tr>
+  <tr><td>One side fully solved, three edges cycling: <b>Ua</b></td><td>Solved side at the <b>back</b>. Use this when the edge on the <b>left</b> belongs at the front.</td><td><span class="alg">R U' R U R U R U' R' U' R2</span></td></tr>
+  <tr><td>One side fully solved, three edges cycling: <b>Ub</b></td><td>Solved side at the <b>back</b>. Use this when the edge on the <b>right</b> belongs at the front.</td><td><span class="alg">R2 U R U R' U' R' U' R' U R'</span></td></tr>
+  <tr><td>No side solved, opposite edges swapped: <b>H</b></td><td>Any angle. Front swaps with back, left with right.</td><td><span class="alg">M2 U M2 U2 M2 U M2</span></td></tr>
+  <tr><td>No side solved, neighboring edges swapped: <b>Z</b></td><td>Hold it so the front edge belongs on the left (and the back edge belongs on the right).</td><td><span class="alg">M' U M2 U M2 U M' U2 M2 U'</span></td></tr>
+</table>
+<p>If you pick Ua when you needed Ub, don't panic. Doing Ua again cycles the edges once more and fixes it. Two wrong Ua's equal one Ub.</p>
+
+<h2>Which algorithm to learn first?</h2>
+<ol class="steps-list">
+  <li id="step-1"><b>T-perm.</b> It's the most useful algorithm in cubing, and it's fun to perform.</li>
+  <li id="step-2"><b>Ua and Ub.</b> These are the most common edge cases. Learn one, and use it twice for the other while you learn it.</li>
+  <li id="step-3"><b>H.</b> It's short. The <span class="alg">M2</span> moves get easier with practice.</li>
+  <li id="step-4"><b>Y-perm.</b> It's long but made of familiar pieces.</li>
+  <li id="step-5"><b>Z.</b> It's the rarest case. Until you know it, doing H and then Ua or Ub will get you there.</li>
+</ol>
+
+<h2>Tips for faster PLL</h2>
+<ul>
+  <li><b>Look for headlights before you finish OLL.</b> As the last OLL move goes in, glance at the sides. It saves a second.</li>
+  <li><b>Learn to turn the top instead of the whole cube.</b> Turning the top layer to get the right angle is faster than rotating the cube in your hands.</li>
+  <li><b>Drill on a solved cube.</b> Do T-perm twice on a solved cube and it comes back solved. The same goes for H, and for Ua three times in a row. That's a great way to practice without scrambling.</li>
+</ul>
+
+<h2>How this fits together</h2>
+<p>With <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a> and 2-look PLL, your last layer takes four quick looks and far fewer turns than the 40 to 70 of the beginner method in <a href="/blog/rubiks-cube-middle-layer-to-finish/">middle layer to finish</a>. That's how most people break the one-minute barrier.</p>
+<p>And when you just want a cube solved, like a friend's scrambled cube or a kid's, the <a href="/#3x3">Whewbiks solver</a> will do it in about 20 turns, with no algorithms to remember.</p>
+  <div class="cta-box">
+  <p><b>Stuck mid-solve, or just want it fixed?</b> Whewbiks finishes any cube for you in about 20 turns, with no algorithms needed.</p>
+  <div class="cta-row"><a class="btn primary" href="/#3x3">Solve my 3×3</a><a class="btn" href="/#2x2">Solve my 2×2</a></div>
+</div>
+  <p><b>Related guides:</b> <a href="/beginners/">Beginners</a></p>
+</article>
+<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Keep reading</h2><div class="post-list"><a class="post-card" href="/blog/2-look-oll-for-beginners/"><div class="post-meta"><span class="tag t-intermediate">Intermediate</span><time datetime="2026-12-10">December 10, 2026</time></div><h3>2-Look OLL for Beginners: The 9 Algorithms Worth Learning</h3><p>2-look OLL for beginners: make the whole top of your Rubik's cube yellow in two steps. Every case, how to recognize it, and simulator-checked algorithms.</p></a><a class="post-card" href="/blog/rubiks-cube-middle-layer-to-finish/"><div class="post-meta"><span class="tag t-intermediate">Intermediate</span><time datetime="2026-12-10">December 10, 2026</time></div><h3>Rubik's Cube Middle Layer to Finish: Solve the Last Layer</h3><p>Finished the first two layers? The quickest way from the middle layer to a solved Rubik's cube: 4 short steps, 4 algorithms, with clear pictures in words.</p></a></div>
+<p style="margin-top:16px"><a href="/blog/intermediate/">More for intermediate →</a></p></section>
+</main>
+<div class="wrap"><footer class="site-foot">
+  <nav aria-label="More guides" class="foot-links"><a href="/">Solver</a><a href="/how-to-solve-a-rubiks-cube/">How to solve</a><a href="/rubiks-cube-solver-no-algorithms/">No algorithms</a><a href="/2x2-solver/">2×2 solver</a><a href="/reset-rubiks-cube/">Reset a cube</a><a href="/rubiks-cube-for-kids/">For kids</a><a href="/rubiks-cube-for-parents/">For parents</a><a href="/beginners/">Beginners</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a></nav>
+  <p>Whewbiks is a free, independent puzzle cube solver. 3×3 solutions use Kociemba's two-phase algorithm (cube.js, MIT license), usually about 20 turns. 2×2 solutions are the shortest possible, 11 turns or fewer.</p>
+  <p class="tm">Not affiliated with Rubik's Brand Ltd. Rubik's Cube® is a registered trademark of Rubik's Brand Ltd., used here only to describe the puzzle.</p>
+  <p>© 2026 Whewbiks</p>
+</footer></div>
+</body>
+</html>

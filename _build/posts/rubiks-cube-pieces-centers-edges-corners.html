@@ -1,0 +1,60 @@
+<!--
+{"title": "Rubik's Cube Pieces Explained: Centers, Edges and Corners",
+ "desc": "The one idea that makes a Rubik's cube make sense: 6 centers, 12 edges and 8 corners. Learn how the pieces move and which colors sit opposite each other.",
+ "h1": "Rubik's cube pieces explained: centers, edges and corners",
+ "lead": "A Rubik's cube isn't 54 loose stickers. It's 26 pieces of three different kinds, and once you see that, the puzzle stops feeling random. This is the single most useful thing a beginner can learn.",
+ "date": "2026-12-10", "audience": "beginners",
+ "keywords": ["rubik's cube pieces explained", "rubik's cube centers edges corners", "which color is opposite white on a rubik's cube", "how does a rubik's cube work"],
+ "related": ["first-rubiks-cube-solve-what-to-expect", "rubiks-cube-red-orange-white-yellow-mix-ups"],
+ "topics": ["/beginners/", "/how-to-solve-a-rubiks-cube/"]}
+-->
+<h2>Stop thinking in stickers, start thinking in pieces</h2>
+<p>Look at one side of a 3×3 cube and you see nine colored squares. It's tempting to think of them as nine separate things you need to move around. They aren't. Each square is one face of a small plastic piece, and most pieces show more than one color.</p>
+<p>A 3×3 has <b>26 visible pieces</b>, in three kinds:</p>
+<table>
+  <tr><th>Piece</th><th>How many</th><th>Colors</th><th>Where</th></tr>
+  <tr><td>Center</td><td>6</td><td>1</td><td>The middle of each side</td></tr>
+  <tr><td>Edge</td><td>12</td><td>2</td><td>Between two corners</td></tr>
+  <tr><td>Corner</td><td>8</td><td>3</td><td>The corners</td></tr>
+</table>
+<p>An edge piece is always an edge piece. It can move to any of the 12 edge spots and flip around, but it can never become a corner. The same goes for corners. That's why a cube can never have two stickers of the same color on one piece.</p>
+
+<h2>Centers never move (and that changes everything)</h2>
+<p>The six center pieces are attached to the cube's core. Turning a side spins its center in place, but the center never travels to another side. So:</p>
+<ul>
+  <li>The center square decides the color of its side.</li>
+  <li>"The blue side" means the side with the blue center, even if it shows no other blue at all.</li>
+  <li>If you know where the centers are, you know exactly how the solved cube will look.</li>
+</ul>
+<p>This is why Whewbiks fills in the six centers for you and locks them. They're the only squares that can't be wrong.</p>
+<!--cta-->
+
+<h2>Which colors are opposite each other?</h2>
+<p>On almost every standard cube, the colors come in opposite pairs:</p>
+<ul>
+  <li><b>White</b> is opposite <b>yellow</b></li>
+  <li><b>Red</b> is opposite <b>orange</b></li>
+  <li><b>Blue</b> is opposite <b>green</b></li>
+</ul>
+<p>Since the centers never move, these pairs never change. A white center will never sit next to a yellow center. That also means you'll never find an edge with white and yellow on it, or a corner with both red and orange.</p>
+<p>Here's a handy check. Hold the cube with white on top and green facing you. Red should be on the right, orange on the left and blue at the back. Nearly all modern cubes use this layout. A few older or novelty cubes don't, and Whewbiks handles those too, because it asks you which colors you see.</p>
+
+<h2>How a turn moves pieces</h2>
+<p>When you turn one side a quarter turn, you move 8 pieces: 4 edges and 4 corners. The center spins but stays put. Every piece you can see on that side moves to the next spot along, and some of its stickers end up on neighboring sides.</p>
+<p>That's why one turn changes five sides at once: the side you turned plus its four neighbors. It isn't moving 20 separate stickers. It moves 8 pieces as a group.</p>
+
+<h2>Why the cube feels impossible (but isn't)</h2>
+<p>A 3×3 has 43,252,003,274,489,856,000 possible arrangements. That's over 43 quintillion. Yet mathematicians have proven that every single one can be solved in 20 turns or fewer, counting a half turn as one move.</p>
+<p>The hard part isn't the number of turns. It's knowing <i>which</i> 20. People solve this in two ways:</p>
+<ol class="steps-list">
+  <li><b>Learn a method.</b> You solve the pieces in stages, using memorized move sequences (algorithms) that move a few pieces without disturbing the rest. That takes about 100 or more turns and some practice.</li>
+  <li><b>Use a solver.</b> A program looks at your cube and works out a short solution, around 20 turns. You just follow along. That's what <a href="/rubiks-cube-solver-no-algorithms/">Whewbiks does, with no algorithms</a>.</li>
+</ol>
+
+<h2>Three things this explains</h2>
+<p><b>Why color counts work.</b> Each color appears exactly 9 times on a 3×3 (once per center, plus 8 more spread across edges and corners). If you count 10 reds, a square was misread.</p>
+<p><b>Why some entries "can't be right".</b> If you enter a corner with red, orange and green, the solver knows that corner can't exist, because red and orange are opposite. It highlights those squares for you to fix.</p>
+<p><b>Why a cube that was taken apart might not solve.</b> If pieces are popped out and put back randomly, there's only a 1 in 12 chance the cube can still be solved by turning. A twisted corner or a flipped edge is enough to make it impossible.</p>
+
+<h2>What about the 2×2?</h2>
+<p>A 2×2 has only 8 pieces, all corners. With no centers, nothing tells you which color goes where, which is why the mini cube can be surprisingly confusing. The <a href="/2x2-solver/">2×2 solver</a> works from however you're holding it, so you don't need to figure that out.</p>

@@ -1,0 +1,59 @@
+<!--
+{"title": "2-Look PLL: Finish the Last Layer of a Rubik's Cube Faster",
+ "desc": "2-look PLL explained for beginners: solve the last layer of a Rubik's cube in two steps with 6 algorithms. Headlights, T-perm, Y-perm, Ua, Ub, H and Z.",
+ "h1": "2-look PLL: finish the last layer in two steps",
+ "lead": "With the top face yellow, PLL (\"permute the last layer\") moves every top piece to its correct spot. The 2-look method does it with two quick looks and six algorithms you'll use for years.",
+ "date": "2026-12-10", "audience": "intermediate",
+ "keywords": ["2 look pll", "how to solve the last layer of a rubik's cube", "t perm", "y perm", "ua perm ub perm", "rubik's cube headlights"],
+ "related": ["2-look-oll-for-beginners", "rubiks-cube-middle-layer-to-finish"],
+ "topics": ["/beginners/"]}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms. This guide is for people improving their own solving.</div>
+
+<h2>Where you should be</h2>
+<p>You've solved the first two layers, and the whole top face is yellow (if not, see <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a>). Keep yellow on top. Now look at the <b>sides</b> of the top layer.</p>
+<p>One new move appears here: <span class="alg">M</span>, the middle slice between the left and right sides, turned in the same direction as <span class="alg">L</span> (front goes down).</p>
+<p>Every algorithm below was checked on a cube simulator, and the recognition tips were written from those checks.</p>
+
+<h2>Look 1: put the corners in place</h2>
+<p>Look at the top-layer corners on each side. When the two corners on one side show the <b>same color</b> on that side, that's called <b>headlights</b>.</p>
+<table>
+  <tr><th>What you see</th><th>What to do</th><th>Algorithm</th></tr>
+  <tr><td>Headlights on all four sides</td><td>Corners are done. Go to look 2.</td><td>None</td></tr>
+  <tr><td>Headlights on exactly one side</td><td>Turn the top so the headlights are on the <b>left</b>. Do the T-perm.</td><td><span class="alg">R U R' U' R' F R2 U' R' U' R U R' F'</span></td></tr>
+  <tr><td>No headlights anywhere</td><td>Any angle. Do the Y-perm (it swaps two diagonal corners).</td><td><span class="alg">F R U' R' U' R U R' F' R U R' U' R' F R F'</span></td></tr>
+</table>
+<p>The T-perm swaps the two right-hand corners. It also swaps the left and right edges, which is fine because you fix edges next. The Y-perm looks long, but it's really two short pieces joined together: <span class="alg">F R U' R' U' R U R' F'</span> and then <span class="alg">R U R' U' R' F R F'</span>.</p>
+<!--cta-->
+
+<h2>Look 2: put the edges in place</h2>
+<p>Turn the top layer until the corners line up with the sides. Now look at the top edges.</p>
+<table>
+  <tr><th>What you see</th><th>How to hold it</th><th>Algorithm</th></tr>
+  <tr><td>Everything solved</td><td>Done!</td><td>None</td></tr>
+  <tr><td>One side fully solved, three edges cycling: <b>Ua</b></td><td>Solved side at the <b>back</b>. Use this when the edge on the <b>left</b> belongs at the front.</td><td><span class="alg">R U' R U R U R U' R' U' R2</span></td></tr>
+  <tr><td>One side fully solved, three edges cycling: <b>Ub</b></td><td>Solved side at the <b>back</b>. Use this when the edge on the <b>right</b> belongs at the front.</td><td><span class="alg">R2 U R U R' U' R' U' R' U R'</span></td></tr>
+  <tr><td>No side solved, opposite edges swapped: <b>H</b></td><td>Any angle. Front swaps with back, left with right.</td><td><span class="alg">M2 U M2 U2 M2 U M2</span></td></tr>
+  <tr><td>No side solved, neighboring edges swapped: <b>Z</b></td><td>Hold it so the front edge belongs on the left (and the back edge belongs on the right).</td><td><span class="alg">M' U M2 U M2 U M' U2 M2 U'</span></td></tr>
+</table>
+<p>If you pick Ua when you needed Ub, don't panic. Doing Ua again cycles the edges once more and fixes it. Two wrong Ua's equal one Ub.</p>
+
+<h2>Which algorithm to learn first?</h2>
+<ol class="steps-list">
+  <li><b>T-perm.</b> It's the most useful algorithm in cubing, and it's fun to perform.</li>
+  <li><b>Ua and Ub.</b> These are the most common edge cases. Learn one, and use it twice for the other while you learn it.</li>
+  <li><b>H.</b> It's short. The <span class="alg">M2</span> moves get easier with practice.</li>
+  <li><b>Y-perm.</b> It's long but made of familiar pieces.</li>
+  <li><b>Z.</b> It's the rarest case. Until you know it, doing H and then Ua or Ub will get you there.</li>
+</ol>
+
+<h2>Tips for faster PLL</h2>
+<ul>
+  <li><b>Look for headlights before you finish OLL.</b> As the last OLL move goes in, glance at the sides. It saves a second.</li>
+  <li><b>Learn to turn the top instead of the whole cube.</b> Turning the top layer to get the right angle is faster than rotating the cube in your hands.</li>
+  <li><b>Drill on a solved cube.</b> Do T-perm twice on a solved cube and it comes back solved. The same goes for H, and for Ua three times in a row. That's a great way to practice without scrambling.</li>
+</ul>
+
+<h2>How this fits together</h2>
+<p>With <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a> and 2-look PLL, your last layer takes four quick looks and far fewer turns than the 40 to 70 of the beginner method in <a href="/blog/rubiks-cube-middle-layer-to-finish/">middle layer to finish</a>. That's how most people break the one-minute barrier.</p>
+<p>And when you just want a cube solved, like a friend's scrambled cube or a kid's, the <a href="/#3x3">Whewbiks solver</a> will do it in about 20 turns, with no algorithms to remember.</p>
