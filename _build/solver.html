@@ -177,6 +177,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .strip button{border:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:4px 8px;border-radius:9px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);min-width:40px}
 .strip button.done{background:var(--accent-soft);box-shadow:none;color:var(--accent)}
 .strip button.now{background:var(--ink);color:#fff;box-shadow:none}
+.solved-count{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:#0a4d42;font-size:15px}
+.solved-count b{font-size:17px;font-variant-numeric:tabular-nums}
+.celebrate .solved-count{margin-top:6px}
 .loading{display:flex;gap:12px;align-items:center;font-weight:600}
 .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent-soft);border-top-color:var(--accent);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -381,6 +384,7 @@ footer a{color:inherit}
           <button class="btn" id="resume" hidden>Continue where I left off</button>
           <button class="btn ghost" id="demo">Try it with a pretend cube</button>
         </div>
+        <p class="solved-count" hidden><span aria-hidden="true">🎉</span> <b></b> cubes solved with Whewbiks so far</p>
         <p class="note">Works offline. Nothing you enter leaves this page.</p>
       </div>
       <div class="scene hero-scene" id="cube-hero"></div>
@@ -3209,6 +3213,7 @@ function icon(m){
 }
 
 async function startSolve(letters){
+  counted = false;
   show('solve');
   // keep the cube turned the way it was on the last color-entry step
   solveCube.fixed = true; solveCube.cube.style.transition = 'none';
@@ -3311,6 +3316,7 @@ function renderDone(already){
   card.innerHTML = `<div class="celebrate">
     <div style="font-size:48px">🎉</div>
     <h2>Whew! All solved.</h2>
+    <p class="solved-count" hidden>Yours is one of <b></b> cubes solved with Whewbiks</p>
     <p>${already ? 'Good news: the colors you entered are already a solved cube. Nothing to do!' : `That took ${moves.length} turns. Every side should now be one solid color.`}</p>
     <div class="solve-actions" style="justify-content:center">
       ${moves.length ? '<button class="btn" id="d-back">← Review last turn</button>' : ''}
@@ -3318,7 +3324,7 @@ function renderDone(already){
     </div></div>`;
   if($('#d-back')) $('#d-back').onclick = () => { mIdx = moves.length-1; renderMove(true); };
   $('#d-new').onclick = () => { colors = blank(); undoStack = []; bad = new Set(); startHold(); };
-  if(!already) confetti();
+  if(!already){ confetti(); if(!isDemo && !counted){ counted = true; SolvedCounter.hit(); } }
 }
 function confetti(){
   const box = document.createElement('div'); box.className = 'confetti';
@@ -3340,8 +3346,9 @@ function startPaint(fresh){
 }
 $('#go').onclick = () => startHold();
 $$('[data-pick]').forEach(b => b.onclick = () => { setType(+b.dataset.pick); heroLoop(); });
-$('#resume').onclick = () => { const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); };
+$('#resume').onclick = () => { isDemo = false; const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); };
 $('#demo').onclick = () => {
+  isDemo = true;
   const all = ['U','R','F','D','L','B'].flatMap(f => [f, f+"'", f+'2']);
   // the pretend 2x2 starts with white facing you, like the 3x3
   let solved = N === 3 ? solvedColors() : Array.from({length:E.SIZE}, (_,i) => ({U:'B',R:'R',F:'W',D:'G',L:'O',B:'Y'})[E.FACES[Math.floor(i/E.NN)]]);
@@ -3389,12 +3396,32 @@ $('#screen-hold').addEventListener('click', e => {
   pick[b.closest('.pick').dataset.slot] = b.dataset.c; renderHold();
 });
 function startHold(){
+  isDemo = false;
   if(N === 2){ buildOrder(); startPaint(true); return; } // a 2x2 has no middle squares, so there's nothing to pick
   pick = {f:'W', t:null, r:null}; show('hold'); renderHold();
 }
 function goPaintFromHold(){ hold = {f:pick.f, t:pick.t}; buildOrder(); startPaint(true); }
 $('#hold-go').onclick = goPaintFromHold;
 $('#hold-std').onclick = () => { pick = {f:'W', t:'B', r:'R'}; renderHold(); };
+
+// ---------- Cubes-solved counter ----------
+// Counts real finished solves (not the pretend cube) on whewbiks.com only. It sends no cube data, just +1.
+// The number stays hidden until it reaches SHOW_AT. Free counter service: abacus.jasoncameron.dev (no cookies).
+let isDemo = false, counted = false;
+const SolvedCounter = (() => {
+  const API = 'https://abacus.jasoncameron.dev', KEY = 'whewbiks-com/cubes-solved', SHOW_AT = 10000;
+  const live = /(^|\.)whewbiks\.com$/.test(location.hostname);
+  function render(v){
+    if(typeof v !== 'number' || v < SHOW_AT) return;
+    $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString('en-US'); });
+  }
+  function call(path){
+    if(!live || !window.fetch) return;
+    fetch(API + path + KEY, {credentials:'omit', referrerPolicy:'no-referrer'}).then(r => r.ok ? r.json() : null).then(d => d && render(d.value)).catch(() => {});
+  }
+  return { load: () => call('/get/'), hit: () => call('/hit/') };
+})();
+SolvedCounter.load();
 
 // ---------- Which cube? ----------
 function setType(n){
