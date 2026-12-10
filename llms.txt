@@ -1,13 +1,13 @@
 # Whewbiks
 
-> Whewbiks (whewbiks.com) is a free, browser-based Rubik's cube solver for 3x3 and 2x2 puzzle cubes, made for beginners, kids and parents. Users tap their cube's colors onto squares that start gray, in a guided order with a 3D preview of how to hold the cube. Whewbiks checks for mistakes (color counts, impossible pieces, twisted corners, flipped edges), then shows each move as a plain-English instruction, an arrow icon and an animated 3D cube. A 3x3 takes about 20 moves (Kociemba two-phase), a 2x2 takes 11 or fewer (optimal). No app, account or algorithms are needed. It works offline, and nothing is uploaded. Not affiliated with Rubik's Brand Ltd.
+> Whewbiks (whewbiks.com) is a free, browser-based Rubik's cube solver for 3x3 and 2x2 puzzle cubes, made for beginners, kids and parents. Users scan each side with a phone or webcam camera (processed on-device, never uploaded) or tap their cube's colors onto squares that start gray, in a guided order with a 3D preview of how to hold the cube. Whewbiks checks for mistakes (color counts, impossible pieces, twisted corners, flipped edges), then shows each move as a plain-English instruction, an arrow icon and an animated 3D cube. A 3x3 takes about 20 moves (Kociemba two-phase), a 2x2 takes 11 or fewer (optimal). No app, account or algorithms are needed. It works offline, and nothing is uploaded. Not affiliated with Rubik's Brand Ltd.
 
 ## Solver
 - [Rubik's cube solver (3x3)](https://whewbiks.com/#3x3)
 - [2x2 solver](https://whewbiks.com/2x2-solver/)
 
 ## Guides
-- [Solve your scrambled Rubik's cube right now](https://whewbiks.com/solve-scrambled-rubiks-cube/): Solve your scrambled Rubik's cube right now with a free online cube solver. Tap in the colors, follow 3D animated turns, solved in about 20 moves. No app needed.
+- [Solve your scrambled Rubik's cube right now](https://whewbiks.com/solve-scrambled-rubiks-cube/): Solve your scrambled Rubik's cube right now: scan it with your phone camera or tap in the colors, then follow 3D animated turns. About 20 moves. Free, no app.
 - [How to solve a Rubik's cube, the easiest way](https://whewbiks.com/how-to-solve-a-rubiks-cube/): How to solve a Rubik's cube the easy way: copy your cube's colors and follow one plain-English turn at a time. No algorithms, no memorizing. Free for beginners.
 - [A Rubik's cube solver with no algorithms to memorize](https://whewbiks.com/rubiks-cube-solver-no-algorithms/): A new, foolproof way to solve a Rubik's cube without learning algorithms. Copy the colors, follow plain-English turns, done. Free, built for first-timers.
 - [2×2 solver: solve your mini cube in 11 turns or fewer](https://whewbiks.com/2x2-solver/): Free 2x2 cube solver. Enter your mini cube's colors and follow the shortest possible solution, 11 turns or fewer, in plain English. No algorithms needed.
