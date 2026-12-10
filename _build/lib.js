@@ -8,8 +8,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Whewbiks', url: ORIGIN + '/', logo: ORIGIN + '/icon-512.png' };
-const WEBSITE = { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'Whewbiks', url: ORIGIN + '/', publisher: { '@id': ORIGIN + '/#org' } };
+const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Whewbiks', alternateName: ['Whew Cube', 'Phewbiks'], url: ORIGIN + '/', logo: ORIGIN + '/icon-512.png' };
+const ALT = ['Whew Cube', 'WhewCube', 'Phewbiks', 'Reset My Cube', 'Cube Reset'];
+const WEBSITE = { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'Whewbiks', alternateName: ALT, url: ORIGIN + '/', publisher: { '@id': ORIGIN + '/#org' } };
 
 // Topic pages (order = nav order). Keep in sync with content.js PAGES paths.
 const TOPICS = [

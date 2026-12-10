@@ -20,6 +20,7 @@ const FAQ_CORE = [
   ["Do I need to memorize any algorithms?", "No. That's the whole point of Whewbiks. You copy the colors of your cube onto the screen, and it tells you one turn at a time what to do, in plain English, with an animated 3D cube. There's nothing to learn or remember first."],
   ["Is Whewbiks free?", "Yes. Whewbiks is completely free, with no sign-up, no ads in the way and no app to install. It runs in your web browser on a phone, tablet or computer."],
   ["How long does it take to solve a Rubik's cube with Whewbiks?", "Most people finish in about 5 to 10 minutes the first time: a few minutes to copy the six sides, then a few minutes to follow the turns. A 3×3 usually takes about 20 turns, and a 2×2 takes 11 turns or fewer."],
+  ["How do I reset my Rubik's cube?", "Open Whewbiks, copy your cube's colors one side at a time, and follow the turns it gives you. A 3×3 is usually back to solved in about 20 turns, with no algorithms and no need to take it apart."],
   ["Does it work for the 2×2 mini cube?", "Yes. Pick 2×2 at the top of the page. Because a 2×2 has no middle squares, you can hold it any way you like, and Whewbiks finds the shortest possible solution."],
   ["Why do the squares start gray instead of white?", "So you can always see which squares you've filled in. On other solvers every square starts white, which makes it confusing when your cube actually has white squares. On Whewbiks, gray means \"not done yet\" and white means white."],
   ["What if I make a mistake entering the colors?", "Whewbiks checks your entry before it solves. It counts each color, spots corners or edges that can't exist on a real cube, and outlines the exact squares to double-check. Red and orange, and white and yellow, are the most common mix-ups."],
@@ -154,10 +155,10 @@ ${`<div class="cta-box"><p><b>Ready?</b> Open the 2×2 solver and start copying 
 },
 {
   path: '/reset-rubiks-cube/', nav: 'Reset a cube',
-  title: "Reset a Rubik's Cube: Get It Back to Solved Fast | Whewbiks",
-  desc: "Need to reset your Rubik's cube (or your kid's)? Copy the colors, follow about 20 easy turns and it's solved. Free, no algorithms, no taking it apart.",
-  h1: "Reset a scrambled Rubik's cube back to solved",
-  lead: "Kid handed you a hopeless-looking cube? Breathe. Whewbiks gets it back to solid colors in about 20 turns, and you don't need to know anything about cubes.",
+  title: "How to Reset a Rubik's Cube: Reset My Cube Fast, Free | Whewbiks",
+  desc: "How to reset a Rubik's cube back to solved in minutes, even if you can't solve one. Free cube reset tool for 3x3 and 2x2. No algorithms, no taking it apart.",
+  h1: "How to reset a Rubik's cube back to solved",
+  lead: "Kid handed you a hopeless-looking cube? Breathe. Whewbiks resets any scrambled 3×3 in about 20 turns (a 2×2 in 11 or fewer), and you don't need to know anything about cubes.",
   howto: {
     name: "How to reset a Rubik's cube back to solved",
     description: 'Get a scrambled 3x3 or 2x2 puzzle cube back to its solved state without learning any algorithms.',
@@ -169,29 +170,52 @@ ${`<div class="cta-box"><p><b>Ready?</b> Open the 2×2 solver and start copying 
       ['Done', 'Every side is one color again. Hand it back and enjoy the hero moment.'],
     ],
   },
+  faq: [
+    ["Is there a reset button on a Rubik's cube?", "No. A cube has no reset button or trick that snaps it back to solved. The only way back is to turn it, and a cube reset tool like Whewbiks tells you exactly which turns to make, usually about 20 on a 3×3."],
+    ["Can I reset my Rubik's cube without solving it?", "You can, without knowing how to solve one. Copy your cube's colors into Whewbiks and follow its turns. Peeling stickers or popping pieces out is not a safe reset: it can leave the cube in a state that can never be solved."],
+    ["How long does it take to reset a cube?", "About 5 to 10 minutes the first time: a few minutes to copy the six sides, then a few to follow the turns. It gets faster once you know the steps."],
+    ["How do I reset a 2×2 cube?", "Pick 2×2 at the top of the solver. Hold the mini cube any way you like, copy the four squares on each side, and follow the turns. Any 2×2 is reset in 11 turns or fewer."],
+    ["Why won't my cube reset?", "Usually one color was entered wrong, most often red for orange or white for yellow. If every color is right and it still can't be solved, the cube was probably taken apart or had stickers moved. The solver points to the squares to check."],
+  ],
   body: `
 ${cta()}
-<h2>The quickest way to reset a cube when you can't solve one</h2>
-<p>You could peel off stickers or pop the pieces out, but that can damage the cube and often reassembles it into a state that can't be solved. The easy, safe way is to <b>let Whewbiks tell you the turns</b>:</p>
+<h2>Reset my cube: the quick version</h2>
+<p>You can't "undo" a scramble from memory, and there's no reset button. But you don't need to solve the cube yourself either. A cube reset tool looks at your cube and gives you the turns. Here's the whole thing:</p>
 <ol class="steps-list">
-  <li>Open Whewbiks on your phone and pick the cube size.</li>
-  <li>Copy each side's colors. The page tells you how to hold the cube for every side.</li>
-  <li>Follow the turns. Each one is spelled out ("Turn the front face clockwise"), with an animated cube and a clear marker for half turns.</li>
+  <li><b>Open Whewbiks</b> on your phone or computer and pick the cube size (3×3 or 2×2).</li>
+  <li><b>Copy each side's colors.</b> The page tells you how to hold the cube for every side, and every square starts gray so you can see what's left.</li>
+  <li><b>Follow the turns.</b> Each one is spelled out ("Turn the front face clockwise"), with an animated cube and a clear marker for half turns.</li>
 </ol>
-<p>That's it. No algorithms, no sign-up, nothing to install.</p>
+<p>That's it. No algorithms, no sign-up and nothing to install. Your cube is back to six solid colors.</p>
+
+<h2>Reset vs. solve: what's the difference?</h2>
+<p>People say "reset my Rubik's cube" when they mean "put it back to how it came in the box," with every side one color. That's exactly the same as solving it. The difference is only in who does the thinking. With Whewbiks, the solver does the thinking and you do the turning, so a reset takes minutes instead of weeks of learning.</p>
+
+<h2>Don't reset it the hard way</h2>
+<ul>
+  <li><b>Peeling stickers</b> tears them, and it's easy to put them back in a pattern that can't exist on a real cube.</li>
+  <li><b>Popping pieces out</b> can work, but only if you rebuild it fully solved. Put back at random, a cube has only a 1 in 12 chance of being solvable. See <a href="/blog/took-rubiks-cube-apart-put-back-together/">how to put a cube back together</a>.</li>
+  <li><b>Random twisting</b> almost never gets there. A 3×3 has over 43 quintillion arrangements.</li>
+</ul>
 
 <h2>Tips for a smooth reset</h2>
 <ul>
-  <li><b>Good light helps.</b> Red and orange, and white and yellow, are easy to mix up in dim rooms.</li>
+  <li><b>Good light helps.</b> Red and orange, and white and yellow, are easy to mix up in dim rooms. See <a href="/blog/rubiks-cube-red-orange-white-yellow-mix-ups/">reading cube colors</a>.</li>
   <li><b>Don't turn the whole cube during the solve.</b> Keep holding it the same way and only twist the layer that's named.</li>
-  <li><b>Missed a turn?</b> Press Back, undo it on the cube, and try again. Or re-enter the colors for a fresh solution.</li>
+  <li><b>Missed a turn?</b> Press Back, undo it on the cube, and try again. Or re-enter the colors for a fresh solution from wherever the cube is now.</li>
 </ul>
 
+<h2>Reset a 2×2 mini cube</h2>
+<p>The 2×2 works the same way, only faster. It has four squares per side and no fixed center, so hold it however you like. Any scramble is reset in 11 turns or fewer with the <a href="/2x2-solver/">2×2 solver</a>.</p>
+
 <h2>Is it a cube that was taken apart?</h2>
-<p>If someone popped pieces out or moved stickers, the cube may have been put back in a way that can't be solved by turning. Whewbiks will tell you if the colors you entered can't come from a real cube, and it highlights the squares to check.</p>
+<p>If someone popped pieces out or moved stickers, the cube may have been put back in a way that can't be reset by turning. Whewbiks will tell you if the colors you entered can't come from a real cube, and it highlights the squares to check.</p>
+
+<h2>Reset cube questions</h2>
+__FAQ__
 
 <h2>Related</h2>
-<p><a href="/rubiks-cube-for-parents/">For parents</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/2x2-solver/">2×2 solver</a> · <a href="/faq/">FAQ</a></p>
+<p><a href="/blog/my-kid-scrambled-their-rubiks-cube/">My kid scrambled their cube</a> · <a href="/rubiks-cube-for-parents/">For parents</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/2x2-solver/">2×2 solver</a> · <a href="/faq/">FAQ</a></p>
 `,
 },
 {

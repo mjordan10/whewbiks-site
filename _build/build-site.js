@@ -72,7 +72,7 @@ const homeContent = `
         <a class="seo-card" href="/beginners/"><b>Absolute beginners</b><span>Never solved a cube? Start here.</span></a>
         <a class="seo-card" href="/rubiks-cube-for-kids/"><b>Kids</b><span>Big buttons, friendly words, confetti.</span></a>
         <a class="seo-card" href="/rubiks-cube-for-parents/"><b>Moms, dads and grandparents</b><span>Reset your kid's cube in minutes.</span></a>
-        <a class="seo-card" href="/reset-rubiks-cube/"><b>Anyone with a scrambled cube</b><span>Get it back to solved, fast.</span></a>
+        <a class="seo-card" href="/reset-rubiks-cube/"><b>Anyone who needs to reset a cube</b><span>Reset my Rubik's cube: back to solved, fast.</span></a>
       </div>
 
       <h2>Frequently asked questions</h2>
