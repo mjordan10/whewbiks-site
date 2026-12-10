@@ -143,6 +143,6 @@ w('CNAME', 'whewbiks.com\n');
 w('.nojekyll', '');
 w('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 w('site.webmanifest', JSON.stringify({ name: "Whewbiks Rubik's Cube Solver", short_name: 'Whewbiks', start_url: '/', display: 'standalone', background_color: '#FBF7F0', theme_color: '#0E7C6B', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
-for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(ROOT, f));
+for (const f of ['favicon.svg', 'favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(ROOT, f));
 L.writeSitemap();
 console.log('site built');
