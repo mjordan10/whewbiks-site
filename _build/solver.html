@@ -3481,10 +3481,10 @@ async function startSolve(letters){
 let started = false;
 function renderHoldbar(){
   $('.holdbar .mini-cube').style.display = N === 3 ? '' : 'none';
-  if(N === 2){ $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now</b>, the same as the cube on the left. Don't turn the whole cube. Only turn the side we name. The corner at the back, bottom left never moves, which makes it a handy anchor.`; return; }
+  if(N === 2){ $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now</b>, the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name. The corner at the back, bottom left never moves, which makes it a handy anchor.`; return; }
   const f = colorAt(SP,[0,0,1]), t = colorAt(SP,[0,1,0]), r = colorAt(SP,[1,0,0]);
   $('#mc-top').setAttribute('fill', COLORS[t].hex); $('#mc-front').setAttribute('fill', COLORS[f].hex); $('#mc-right').setAttribute('fill', COLORS[r].hex);
-  $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now: ${chip(f)} facing you and ${chip(t)} on top</b> (${chip(r)} on the right), the same as the cube on the left. Don't turn the whole cube. Only turn the side we name.`;
+  $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now: ${chip(f)} facing you and ${chip(t)} on top</b> (${chip(r)} on the right), the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name.`;
 }
 function renderReady(){
   $('#turn-count').hidden = true;
