@@ -58,6 +58,7 @@
   }
   draw();
   const stream = cv.captureStream(15);
+  if(/phone/.test(location.search)){ const t = stream.getVideoTracks()[0]; t.getSettings = () => ({ facingMode: 'environment' }); }
   navigator.mediaDevices.getUserMedia = async () => stream;
 })();
 </script>
@@ -332,6 +333,7 @@ footer a{color:inherit}
 .scan-edge.top .edge-lab{left:0;right:0;top:4px;text-align:center}
 .scan-edge.right .edge-lab{top:0;bottom:0;left:20px;writing-mode:vertical-rl;text-align:center}
 .scan-net.mirror .scan-edge.right .edge-lab{left:auto;right:20px;transform:rotate(180deg)}
+.scan-edge.right .dot{margin:.35em 0 .25em}
 .edge-row{position:absolute;display:grid;pointer-events:none}
 .scan-edge.top .edge-row{left:10%;right:10%;bottom:0;height:16px;column-gap:4%}
 .scan-edge.right .edge-row{top:10%;bottom:10%;left:0;width:16px;row-gap:4%}
