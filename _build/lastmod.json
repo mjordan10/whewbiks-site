@@ -16,8 +16,8 @@
   "date": "2026-12-10"
  },
  "/blog/beginners/": {
-  "hash": "64f17842e902d958344d69de31029779d7cfef39",
-  "date": "2026-12-10"
+  "hash": "b311d743bcd8939039c3f0ad4e8a0a768312df5f",
+  "date": "2026-12-11"
  },
  "/blog/easiest-way-to-solve-a-rubiks-cube-for-kids/": {
   "hash": "79dadad030db08143bfa5972ec1a1a4183142ffa",
@@ -28,8 +28,8 @@
   "date": "2026-12-10"
  },
  "/blog/": {
-  "hash": "2dbec566adaeb142ccaefc563901892ffe50edaa",
-  "date": "2026-12-10"
+  "hash": "79b3540953f687c300706a4397d29230bb553d7d",
+  "date": "2026-12-11"
  },
  "/blog/intermediate/": {
   "hash": "21cf681ba111f3db7a36a5e8c7b4a9644da476ca",
@@ -46,6 +46,10 @@
  "/blog/rubiks-cube-middle-layer-to-finish/": {
   "hash": "b1a036ba78b6d560931fac08d1eeff0589e1a284",
   "date": "2026-12-10"
+ },
+ "/blog/rubiks-cube-notation-explained/": {
+  "hash": "fe5076d232595ecbf88521ab5f45f4054cc0ff30",
+  "date": "2026-12-11"
  },
  "/blog/rubiks-cube-pieces-centers-edges-corners/": {
   "hash": "d6855d7c59e188bd8aa1f6af84a54c9944da2950",

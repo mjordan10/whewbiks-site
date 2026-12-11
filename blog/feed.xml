@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 10 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Rubik's cube notation explained in plain English</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-notation-explained/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-notation-explained/</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>What do R, U, F and the little ' mean on a Rubik's cube? Cube notation explained in plain words, with a simple trick for clockwise and a 2-minute practice.</description>
+  </item>
   <item>
     <title>2-look OLL for beginners: a yellow top in two steps</title>
     <link>https://whewbiks.com/blog/2-look-oll-for-beginners/</link>

@@ -25,5 +25,5 @@ One file per post: `_build/posts/<slug>.html`. The format and rules are at the t
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
 - intermediate: finger tricks for R U R' U', look-ahead for F2L, intuitive F2L basics, cross on the bottom, full PLL vs 2-look, getting under 1 minute
-- beginners: notation explained in plain words, how to hold a cube, solving a 2x2 for the first time, how a cube solver works, cube terms glossary
+- beginners: how to hold a cube, solving a 2x2 for the first time, how a cube solver works, cube terms glossary
 - parents: best first cube by age, cube care (lube, tension, cleaning), cube stuck or hard to turn, cubes as gifts, cube activities for classrooms and parties, what to do with a popped piece
