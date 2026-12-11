@@ -66,7 +66,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .scene{position:relative;width:100%;height:300px;perspective:1100px;touch-action:none;user-select:none}
 .cube3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .cubie{position:absolute;transform-style:preserve-3d}
-.cf{position:absolute;inset:0;background:#15171c;border-radius:8%;backface-visibility:hidden}
+.cf{position:absolute;inset:0;background:#15171c;border-radius:8%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf.in{display:none;background:#0d0e11}.cf.in.show{display:block}
 .cf i{position:absolute;inset:5%;border-radius:12%;background:var(--gray)}
 .cf i.q::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);font-weight:800;font-size:calc(var(--s) * .45)}
 .cf i.cur{box-shadow:inset 0 0 0 calc(var(--s)*.04) rgba(255,255,255,.0)}
@@ -240,7 +241,6 @@ footer a{color:inherit}
 @media (max-width: 860px){
   .holdpick{grid-template-columns:1fr}
   .holdpick .scene{height:240px}
-  .holdpick .cube-card{order:-1}
   .hero{grid-template-columns:1fr;padding-top:20px;gap:10px}
   .hero-scene{height:260px;order:-1}
   .how{grid-template-columns:1fr}
@@ -338,16 +338,25 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
   .scan-btn{max-width:none;padding:8px 14px;font-size:15px}
   .scan-tip{font-size:13px}
   .solve-actions{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.97);box-shadow:0 -1px 0 var(--line), 0 -8px 20px rgba(30,36,51,.06);gap:8px;flex-wrap:nowrap}
-  .solve-actions .btn{padding:14px 12px;white-space:nowrap}
+  .solve-actions .btn{padding:14px 12px;white-space:nowrap;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .solve-actions .btn.primary{font-size:17px}
   .solve-actions .lg{display:none}.solve-actions .sm{display:inline}
 
-  /* Hold: smaller preview */
-  .holdpick{gap:12px;padding-top:8px}
-  .holdpick .scene{height:180px}
-  .holdpick .preview-hint{display:none}
-  .holdpick h2{font-size:20px}
-  .swatch{width:56px;height:56px}
+  /* Hold: "Before we start" first, the cube beside the instructions, all three color rows in view */
+  .holdpick{display:grid;grid-template-columns:1fr 128px;column-gap:10px;align-items:start;margin-top:8px;padding:14px 14px 12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .holdpick>.card{display:contents}
+  .holdpick>.card>*{grid-column:1/-1}
+  .holdpick .side-count{grid-row:1}
+  .holdpick h2{grid-row:2;font-size:20px;margin:4px 0 6px}
+  .holdpick .lead{grid-column:1;grid-row:3;font-size:14px;line-height:1.45;margin:0}
+  .holdpick .scene{grid-column:2;grid-row:3;height:128px;align-self:center}
+  .holdpick .preview-label, .holdpick .preview-hint{display:none}
+  .pick,.pick-fixed{margin-top:12px}
+  .pick-label{margin-bottom:6px}
+  .holdpick .swatches{flex-wrap:nowrap;gap:6px}
+  .holdpick .swatch{flex:1 1 0;width:auto;min-width:0;max-width:56px;height:46px}
+  .holdpick .fixed-row .swatch{flex:none;width:46px}
+  .hold-actions{margin-top:14px}
 
   /* Paint: compact instructions with the cube beside them, grid right after */
   .paint{gap:12px;padding-top:8px}
@@ -3000,7 +3009,7 @@ class Cube3D {
   }
   build(n){
     this.n = n; this.E = n === 3 ? Engine : Engine2; this.S = 0;
-    this.state = Array(this.E.SIZE).fill(null); this.token = (this.token || 0) + 1;
+    this.state = Array(this.E.SIZE).fill(null); this.token = (this.token || 0) + 1; this.running = null;
     this.cube = document.createElement('div'); this.cube.className = 'cube3d';
     if(this.fixed) this.cube.style.transition = 'none';
     this.el.innerHTML = ''; this.el.appendChild(this.cube);
@@ -3016,8 +3025,8 @@ class Cube3D {
         if(!outer && (Math.abs(p[0]+fd.n[0])>1 || Math.abs(p[1]+fd.n[1])>1 || Math.abs(p[2]+fd.n[2])>1)) continue;
         const f = document.createElement('div'); f.className = 'cf';
         if(outer){ const i = document.createElement('i'); f.appendChild(i); this.stk[this.E.at(p, fd.n)] = i; }
-        else f.style.background = '#0d0e11';
-        faces.push({f, fd}); d.appendChild(f);
+        else f.className = 'cf in';
+        faces.push({f, fd, inner: !outer}); d.appendChild(f);
       }
       this.cube.appendChild(d);
       this.cubies.push({el:d, p:[x,y,z], faces});
@@ -3036,13 +3045,34 @@ class Cube3D {
       c.el.style.left = c.el.style.top = (-S/2)+'px';
       for(const {f, fd} of c.faces) f.style.transform = `${fd.t} translateZ(${S/2}px)`;
     }
-    this.resetCubies();
+    if(!this.running) this.resetCubies();
   }
   resetCubies(){ for(const c of this.cubies) c.el.style.transform = css(I3, c.p.map(v=>v*this.U)); }
   viewMatrix(){ return mul(mul(rotM(0,this.pitch), rotM(1,this.yaw)), this.pose); }
   applyView(){ this.cube.style.transform = css(this.viewMatrix()); }
   setView({pose, pitch, yaw}){ if(pose) this.pose = pose; if(pitch!=null) this.pitch = pitch; if(yaw!=null) this.yaw = yaw; this.applyView(); }
-  setState(s){ this.token++; this.state = s.slice(); this.resetCubies(); this.paint(); }
+  setState(s){ this.token++; this.running = null; this.showInner(null); this.state = s.slice(); this.resetCubies(); this.paint(); }
+  // Inside faces (the dark plastic) are only drawn where a turning layer opens a gap, i.e. on the planes
+  // between the turning layer and the rest. All other inside faces sit hidden behind stickers; leaving them
+  // in the 3D scene made iPhone browsers sometimes draw them on top of stickers mid-turn (black squares).
+  showInner(axis, layer){
+    const step = this.n === 3 ? 1 : 2;
+    for(const c of this.cubies) for(const {f, fd, inner} of c.faces){
+      if(!inner) continue;
+      let on = false;
+      if(axis != null && fd.n[axis]){
+        const here = c.p[axis] === layer, there = c.p[axis] + fd.n[axis]*step === layer;
+        on = here !== there;
+      }
+      f.classList.toggle('show', on);
+    }
+  }
+  // Starting a new turn while one is still playing: finish the old one first, so no cubie is left half turned.
+  finishRunning(){
+    const r = this.running; if(!r) return;
+    this.running = null; this.token++;
+    this.state = this.E.apply(this.state, [r.move]); this.showInner(null); this.resetCubies(); this.paint();
+  }
   paint(){
     this.state.forEach((c,i)=>{ const e = this.stk[i]; e.style.background = c ? COLORS[c].hex : GRAY; });
   }
@@ -3058,8 +3088,11 @@ class Cube3D {
     return this.animate(move[0], 1050);
   }
   animate(move, dur){
+    this.finishRunning();
     const tok = ++this.token;
     const {axis, layer, q} = this.E.parse(move);
+    this.running = {move, tok};
+    this.showInner(axis, layer);
     const total = q*90; dur = dur || (Math.abs(q)===2 ? 1800 : 1100);
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 1;
     const layerCubies = this.cubies.filter(c => c.p[axis] === layer);
@@ -3072,7 +3105,7 @@ class Cube3D {
         const R = rotM(axis, total*e);
         for(const c of layerCubies) c.el.style.transform = css(R, mulv(R, c.p.map(v=>v*this.U)));
         if(k < 1) requestAnimationFrame(frame);
-        else { this.state = this.E.apply(this.state, [move]); this.resetCubies(); this.paint(); res(true); }
+        else { this.running = null; this.state = this.E.apply(this.state, [move]); this.showInner(null); this.resetCubies(); this.paint(); res(true); }
       };
       requestAnimationFrame(frame);
     });
@@ -3165,18 +3198,26 @@ function show(name){
 
 // ---------- Hero cube ----------
 const hero = new Cube3D($('#cube-hero'), {draggable:true});
-let heroTimer = null;
+let heroTimer = null, heroRun = 0;
 function heroLoop(){
   if(hero.n !== N) hero.build(N);
   hero.setState(solvedColors());
-  clearInterval(heroTimer);
+  clearTimeout(heroTimer);
+  const run = ++heroRun;
   const moves = ['R','U','R\'','U\'','F','R2','D','L\'','B','U2'];
   const seqList = [...moves, ...E.inverse(moves)];
   let k = 0;
-  heroTimer = setInterval(() => {
-    if(screen !== 'start'){ clearInterval(heroTimer); return; }
-    hero.animate(seqList[k % seqList.length], 600); k++;
-  }, 1100);
+  // Each turn starts only after the last one has fully finished (a timer alone can overlap turns
+  // when the phone slows animation frames down, e.g. while scrolling).
+  const step = () => {
+    if(run !== heroRun || screen !== 'start') return;
+    hero.animate(seqList[k % seqList.length], 600).then(ok => {
+      if(run !== heroRun) return;
+      if(ok) k++;
+      heroTimer = setTimeout(step, 500);
+    });
+  };
+  heroTimer = setTimeout(step, 1100);
 }
 
 // ---------- Paint screen ----------
@@ -3452,9 +3493,9 @@ function renderReady(){
   card.innerHTML = `
     <div class="move-top"><span>Ready? · ${moves.length} turns to go</span></div>
     <div class="move-text" style="margin-top:12px">Keep your cube exactly how you're holding it now.</div>
-    <div class="move-sub">${N === 3 ? `${chip(f)} facing you and ${chip(t)} on top, just like` : 'The same way as'} the last side you entered and the cube on the left. Each turn will tell you which side to twist.</div>
+    <div class="move-sub">${N === 3 ? `${chip(f)} facing you and ${chip(t)} on top, just like` : 'The same way as'} the last side you entered and the cube in the picture. Each turn will tell you which side to twist.</div>
     <div class="solve-actions">
-      <button class="btn primary grow" id="r-go">I'm holding it like this. Show me the first turn →</button>
+      <button class="btn primary grow" id="r-go"><span class="lg">I'm holding it like this. Show me the first turn →</span><span class="sm">Show me the first turn →</span></button>
     </div>`;
   $('#r-go').onclick = beginSolve;
 }

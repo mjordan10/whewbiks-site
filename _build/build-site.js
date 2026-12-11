@@ -83,6 +83,8 @@ const homeContent = `
     </section>`;
 const homeCss = `
 .h1-sub{display:block;font-size:.5em;font-weight:650;letter-spacing:-.3px;line-height:1.2;margin-top:12px;color:var(--ink)}
+.hero h1.brand-h1{font-size:clamp(64px,11vw,112px);letter-spacing:-3px;line-height:.95}
+.brand-h1 .h1-sub{font-size:clamp(20px,2.6vw,27px);line-height:1.25;letter-spacing:-.3px;margin-top:14px}
 .seo{max-width:820px;margin:0 auto 40px;font-size:17px}
 .seo h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;line-height:1.2;margin:36px 0 10px}
 .seo p,.seo li{color:#363d4d}
@@ -118,7 +120,7 @@ function buildHome(html) {
   html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: HOME.title, desc: HOME.desc, url: ORIGIN + '/' }) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
   must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + '</style>');
   must(/<h1>[\s\S]*?<\/h1>/, 'h1');
-  html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>The easiest <em>Rubik's Cube Solver</em><span class="h1-sub">How to solve a Rubik's cube with no algorithms. Scrambled cube? <em>Whew.</em> We've got this.</span></h1>`);
+  html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1 class="brand-h1"><em>Whew</em><span class="h1-sub">Your place to quickly solve a Rubik's Cube without algorithms.</span></h1>`);
   must(/(<section class="how">[\s\S]*?<\/section>)/, 'how section');
   html = html.replace(/(<section class="how">[\s\S]*?<\/section>)/, (m) => m + homeContent);
   must(/<footer>[\s\S]*?<\/footer>/, 'footer');
