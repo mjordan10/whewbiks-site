@@ -107,6 +107,7 @@ const homeCss = `
 .foot-links a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
 .foot-links a:hover{color:var(--accent)}
 @media (max-width:860px){.seo-cards{grid-template-columns:1fr}.seo{font-size:16px}}
+@media (max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1.brand-h1{order:-2;margin-bottom:4px}.hero-scene{order:-1;margin-bottom:8px}}
 `;
 
 function buildHome(html) {
