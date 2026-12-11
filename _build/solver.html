@@ -343,19 +343,19 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
   .solve-actions .lg{display:none}.solve-actions .sm{display:inline}
 
   /* Hold: "Before we start" first, the cube beside the instructions, all three color rows in view */
-  .holdpick{display:grid;grid-template-columns:1fr 128px;column-gap:10px;align-items:start;margin-top:8px;padding:14px 14px 12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .holdpick{display:grid;grid-template-columns:1fr 120px;column-gap:10px;align-items:start;margin-top:8px;padding:14px 14px 12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
   .holdpick>.card{display:contents}
   .holdpick>.card>*{grid-column:1/-1}
   .holdpick .side-count{grid-row:1}
   .holdpick h2{grid-row:2;font-size:20px;margin:4px 0 6px}
   .holdpick .lead{grid-column:1;grid-row:3;font-size:14px;line-height:1.45;margin:0}
-  .holdpick .scene{grid-column:2;grid-row:3;height:128px;align-self:center}
+  .holdpick .scene{grid-column:2;grid-row:3;height:120px;align-self:center}
   .holdpick .preview-label, .holdpick .preview-hint{display:none}
-  .pick,.pick-fixed{margin-top:12px}
+  .pick,.pick-fixed{margin-top:10px}
   .pick-label{margin-bottom:6px}
   .holdpick .swatches{flex-wrap:nowrap;gap:6px}
-  .holdpick .swatch{flex:1 1 0;width:auto;min-width:0;max-width:56px;height:46px}
-  .holdpick .fixed-row .swatch{flex:none;width:46px}
+  .holdpick .swatch{flex:1 1 0;width:auto;min-width:0;max-width:56px;height:44px}
+  .holdpick .fixed-row .swatch{flex:none;width:44px;height:44px}
   .hold-actions{margin-top:14px}
 
   /* Paint: compact instructions with the cube beside them, grid right after */
@@ -476,7 +476,7 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
       <div class="card">
         <div class="side-count" style="font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Before we start</div>
         <h2>Hold your cube with the <span class="dot" style="background:var(--W)"></span>WHITE middle square facing you.</h2>
-        <p class="lead">We always start with the white side. Find the side whose middle square is white, point it at you, and hold the cube any way up that feels natural. Tilt it a little so you can also see the top and the right side, then tap their middle-square colors.</p>
+        <p class="lead">Point the side with the white middle square at you, any way up. Tilt the cube a little so you can see the top and right sides too, then tap their middle-square colors below.</p>
         <div class="pick-fixed"><div class="pick-label">1. Middle square <u>facing you</u></div><div class="fixed-row"><span class="swatch sel" style="background:var(--W)"></span><span>White. We always start here.</span></div></div>
         <div class="pick" data-slot="t"><div class="pick-label">2. Middle square <u>on top</u></div><div class="swatches"></div></div>
         <div class="pick" data-slot="r"><div class="pick-label">3. Middle square <u>on the right</u></div><div class="swatches"></div></div>
