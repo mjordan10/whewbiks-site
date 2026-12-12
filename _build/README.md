@@ -12,6 +12,24 @@ The solver itself is developed elsewhere (project files `whewbiks/src`, built wi
 
 Never delete `CNAME` (whewbiks.com) or `.nojekyll`.
 
+## Analytics (Google Tag Manager + GA4)
+Every page loads Google Tag Manager, and GTM sends to GA4. Nothing is tagged until `GTM_ID` is set in `lib.js`.
+- `lib.js` `GTM_ID`: the container ID (GTM-...). Set it and run both builds. The snippet goes in every page's head and body, along with a page-facts push (`page_type`, `content_group`, and for blog posts `blog_audience`, `post_slug`, `post_date`).
+- `analytics.js` (built to `/assets/analytics.js`): pushes the site's activity to the dataLayer. It watches the page from outside (clicks by element id, the solver's `body[data-screen]`, the `#paint-msg` messages and the `#move-card`), so a new solver build keeps working as long as those ids and texts stay. If you rename one, update `analytics.js`.
+- `make-gtm-container.js G-XXXXXXXXXX` writes `gtm-container.json`, the GTM setup to import (Admin > Import container > Merge): the Google tag on every page and two GA4 event tags with all the parameters.
+- Privacy: never push cube colors, camera frames or anything a visitor types. The site promises those stay on the device.
+
+Events:
+| Area | Events |
+|---|---|
+| Solver start | `solver_cube_select`, `solver_start` (start_mode: new, resume, demo, solve_another), `solver_screen`, `solver_hold_default`, `solver_hold_confirmed` |
+| Entering colors | `solver_side_complete` (side_number, input_method: tap or camera), `solver_previous_side`, `solver_undo`, `solver_clear_side`, `solver_check_cube`, `solver_check_issue` (issue_type) |
+| Camera | `scan_start`, `scan_capture`, `scan_cancel`, `scan_switch_camera`, `scan_error` (error_type), `scan_all_sides` |
+| Solving | `solve_ready` (total_turns), `solve_turns_start`, `solve_progress` (25, 50, 75%), `solve_turn_back`, `solve_turn_replay`, `solve_keyboard_used`, `solve_complete` (total_turns, seconds), `solve_review_last_turn`, `solver_help_open`, `solver_reenter_colors`, `solver_home` |
+| Site and blog | `solver_cta_click` (cta_location: header, cta_mid_post, cta_end_of_post...), `internal_link_click` (link_location), `faq_open`, `scroll_depth` (25/50/75/90), `article_complete`, `rss_click`. GA4 enhanced measurement adds page views, outbound clicks and engagement time. |
+
+Mark `solve_complete` and `solver_start` as key events in GA4.
+
 ## Writing a blog post
 One file per post: `_build/posts/<slug>.html`. The format and rules are at the top of `build-blog.js`. The build fails loudly when a rule is broken.
 

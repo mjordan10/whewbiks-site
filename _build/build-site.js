@@ -2,7 +2,7 @@
 // robots, manifest, icons, CNAME. Then the sitemap. Run after changing the solver (_build/solver.html) or content.js.
 // Usage: node _build/build-site.js
 const L = require('./lib.js');
-const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today } = L;
+const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today, gtmHead, gtmBody, analyticsScript } = L;
 const { PAGES, FAQ_CORE, HOWTO_USE } = require('./content.js');
 const TODAY = today();
 
@@ -34,7 +34,7 @@ function pageHtml(p) {
   const graph = [{ '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' } }];
   if (p.faq) graph.push(faqLd(p.faq));
   if (p.howto) graph.push(howtoLd(p.howto, url));
-  return layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[strip(p.nav), url]],
+  return layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[strip(p.nav), url]], page: { page_type: 'guide', content_group: 'Guides' },
     main: `<h1>${p.h1}</h1>\n  <p class="lead">${p.lead}</p>\n  ${body}\n  <p class="more-blog">More tips for beginners, parents and improving solvers are on the <a href="/blog/">Whewbiks blog</a>.</p>` });
 }
 
@@ -120,6 +120,9 @@ function buildHome(html) {
     faqLd(FAQ_CORE), howtoLd(HOWTO_USE, ORIGIN + '/')];
   html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: HOME.title, desc: HOME.desc, url: ORIGIN + '/' }) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
   must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + '</style>');
+  must(/<meta charset="utf-8">\n?/, 'charset'); html = html.replace(/<meta charset="utf-8">\n?/, () => '<meta charset="utf-8">\n' + gtmHead({ page_type: 'solver', content_group: 'Solver' }));
+  must(/<\/head>/, '/head'); html = html.replace('</head>', () => analyticsScript() + '</head>');
+  must(/<body[^>]*>\n?/, 'body'); html = html.replace(/<body[^>]*>\n?/, m => m.replace(/\n?$/, '\n') + gtmBody());
   must(/<h1>[\s\S]*?<\/h1>/, 'h1');
   html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1 class="brand-h1"><em>Whew</em><span class="h1-sub">Your place to quickly solve a Rubik's Cube without algorithms.</span></h1>`);
   must(/(<section class="how">[\s\S]*?<\/section>)/, 'how section');
@@ -131,7 +134,7 @@ function buildHome(html) {
 }
 
 // ---------- 404 ----------
-const page404 = layout({ title: 'Page not found | Whewbiks', desc: "We couldn't find that page.", url: ORIGIN + '/404.html', active: null,
+const page404 = layout({ title: 'Page not found | Whewbiks', desc: "We couldn't find that page.", url: ORIGIN + '/404.html', active: null, page: { page_type: 'not_found', content_group: 'Not found' },
   main: `<div class="center"><h1>This page got scrambled.</h1>
 <p class="lead">We couldn't find that page, but your cube can still be solved.</p>
 <div class="cta-row" style="justify-content:center"><a class="btn primary" href="${SOLVE3}">Solve a 3×3</a><a class="btn" href="${SOLVE2}">Solve a 2×2</a></div>
@@ -159,6 +162,7 @@ ${PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')
 `);
 
 w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8'));
+w('assets/analytics.js', fs.readFileSync(path.join(__dirname, 'analytics.js'), 'utf8'));
 w('CNAME', 'whewbiks.com\n');
 w('.nojekyll', '');
 w('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

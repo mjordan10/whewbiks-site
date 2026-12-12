@@ -84,6 +84,7 @@ function postPage(p) {
   const mins = Math.max(3, Math.round(p.words / 220));
   return layout({
     title: p.title, desc: p.desc, url: p.url, type: 'article', graph: [article], active: p.path,
+    page: { page_type: 'blog_post', content_group: 'Blog', blog_audience: p.audience, post_slug: p.slug, post_date: p.date },
     crumbs: [['Blog', ORIGIN + '/blog/'], [AUD[p.audience].label, ORIGIN + `/blog/${p.audience}/`], [strip(p.h1), p.url]],
     extraHead: `<meta property="article:published_time" content="${p.date}">\n<meta property="article:modified_time" content="${p.updated || p.date}">\n<meta property="article:author" content="Whewbiks">\n<meta property="article:section" content="${AUD[p.audience].label}">\n`,
     main: `<article>
@@ -111,6 +112,7 @@ function listPage(aud) {
     [aud ? 'hasPart' : 'blogPost']: list.map(p => ({ '@type': 'BlogPosting', headline: p.h1.slice(0, 110), url: p.url, datePublished: p.date })) }];
   return layout({
     title, desc, url, graph, active: aud ? `/blog/${aud}/` : '/blog/',
+    page: { page_type: aud ? 'blog_audience' : 'blog_index', content_group: 'Blog', blog_audience: aud || undefined },
     crumbs: aud ? [['Blog', ORIGIN + '/blog/'], [AUD[aud].label, url]] : [['Blog', url]],
     main: `<h1>${h1}</h1>
   <p class="lead">${lead}</p>

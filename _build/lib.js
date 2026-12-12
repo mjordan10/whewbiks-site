@@ -26,6 +26,25 @@ const TOPICS = [
 ];
 const NAV = [['/', 'Solver'], ...TOPICS, ['/blog/', 'Blog']];
 
+// ---------- Analytics: Google Tag Manager, which sends to GA4 ----------
+// Put the container ID here (GTM-XXXXXXX) and rebuild. Empty = no tags on any page.
+const GTM_ID = 'GTM-W9ZNTX6B';
+// Page facts every event carries (sent to GTM before the container loads). No personal data.
+function gtmHead(page = {}) {
+  if (!GTM_ID) return '';
+  const ctx = Object.fromEntries(Object.entries(page).filter(([, v]) => v != null && v !== ''));
+  return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push(${JSON.stringify(ctx).replace(/</g, '\\u003c')});</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
+<!-- End Google Tag Manager -->
+`;
+}
+const gtmBody = () => GTM_ID ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+` : '';
+const analyticsScript = () => GTM_ID ? '<script src="/assets/analytics.js" defer></script>\n' : '';
+
 function headCommon({ title, desc, url, type = 'website', image = ORIGIN + '/og-image.png' }) {
   return `<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -64,7 +83,7 @@ const footerHtml = () => `<footer class="site-foot">
 </footer>`;
 
 // Wraps static-page content in the shared layout. active = path for aria-current; crumbs = [[name, url]...] after home.
-function layout({ title, desc, url, type, graph = [], active, crumbs = [], main, extraHead = '' }) {
+function layout({ title, desc, url, type, graph = [], active, crumbs = [], main, extraHead = '', page = {} }) {
   const bc = { '@type': 'BreadcrumbList', itemListElement: [['Whewbiks', ORIGIN + '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
   const full = [ORG, WEBSITE, ...graph, ...(crumbs.length ? [bc] : [])];
   const crumbHtml = crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Whewbiks</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? ` › <span>${n}</span>` : ` › <a href="${u.replace(ORIGIN, '')}">${n}</a>`).join('')}</nav>` : '';
@@ -73,14 +92,14 @@ function layout({ title, desc, url, type, graph = [], active, crumbs = [], main,
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${gtmHead(page)}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${headCommon({ title, desc, url, type })}
 <link rel="stylesheet" href="/assets/site.css">
-${extraHead}${ld({ '@context': 'https://schema.org', '@graph': full })}
+${extraHead}${analyticsScript()}${ld({ '@context': 'https://schema.org', '@graph': full })}
 </head>
 <body>
-<header class="site-head"><div class="wrap">
+${gtmBody()}<header class="site-head"><div class="wrap">
   <a class="logo" href="/" aria-label="Whewbiks home">${LOGO}<span>whew<b>biks</b></span></a>
   <a class="btn primary small" href="${SOLVE3}">Open the solver</a>
 </div>
@@ -127,4 +146,4 @@ function writeSitemap() {
   return urls;
 }
 
-module.exports = { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, today, esc, strip, ld, ORG, WEBSITE, TOPICS, NAV, headCommon, LOGO, footerHtml, layout, writeSitemap };
+module.exports = { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, today, esc, strip, ld, ORG, WEBSITE, TOPICS, NAV, headCommon, LOGO, footerHtml, layout, writeSitemap, GTM_ID, gtmHead, gtmBody, analyticsScript };
