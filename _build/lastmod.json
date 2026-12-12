@@ -28,7 +28,7 @@
   "date": "2026-12-12"
  },
  "/blog/": {
-  "hash": "df708b639820e888748ab7da3a06cbcea0b4d2fe",
+  "hash": "3b9efe64304c9fef6c35dc602711c54ce56ad0cf",
   "date": "2026-12-12"
  },
  "/blog/intermediate/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-12"
  },
  "/blog/parents/": {
-  "hash": "9c28bb4ad9b3abc339dc2acde273691a484e494d",
+  "hash": "de95297786adddd57f7c9b9586e0c57d9c7d0827",
   "date": "2026-12-12"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
@@ -57,6 +57,10 @@
  },
  "/blog/rubiks-cube-red-orange-white-yellow-mix-ups/": {
   "hash": "ed78fb4c16db034396dc073368072b76a63d7a41",
+  "date": "2026-12-12"
+ },
+ "/blog/rubiks-cube-stuck-hard-to-turn/": {
+  "hash": "e6a6b6ff0b598074a902b60335bd1cfe7a3fc344",
   "date": "2026-12-12"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
