@@ -17,6 +17,9 @@
 - [Rubik's cube for beginners: a first-timer's guide](https://whewbiks.com/beginners/): A gentle Rubik's cube guide for absolute beginners and first-timers: how the cube works, the easiest way to solve it now, and how the beginner method works.
 - [Whewbiks FAQ: solving a Rubik's cube, answered](https://whewbiks.com/faq/): Answers about solving a Rubik's cube with Whewbiks: no algorithms, free, 2x2 support, mistakes, privacy, how long it takes and more.
 
+## Buying guides
+- [The best Rubik's cube for beginners](https://whewbiks.com/best-rubiks-cube-for-beginners/): The best Rubik's cube for beginners, kids and gifts: 5 easy-turning picks with typical prices, who each one suits, and what to skip. Picked by Whewbiks.
+
 ## Blog
 - [Whewbiks blog](https://whewbiks.com/blog/): guides for beginners, parents and intermediate solvers
 

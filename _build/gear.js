@@ -1,0 +1,156 @@
+// Gear pages for whewbiks.com: buying guides with affiliate links. Built by build-site.js.
+// Keep these pages written for adults (parents, gift buyers), never ads on the solver.
+//
+// AFFILIATE IDS: put them here and run `node _build/build-site.js && node _build/build-blog.js`.
+// While an ID is empty, its links still work but go to the store without a tracking ID, and they carry
+// data-affiliate-placeholder so they're easy to find. Every affiliate link gets rel="sponsored nofollow" and
+// data-affiliate (the program) + data-product, which analytics.js sends as the affiliate_click event.
+const AFFILIATE = {
+  amazonTag: '', // Amazon Associates tracking ID, like whewbiks-20
+};
+// Amazon's Operating Agreement doesn't allow showing Amazon prices that weren't fetched live from its API,
+// so pages show typical prices from US cube shops, with the date they were checked, never Amazon's.
+
+const L = require('./lib.js');
+const { ORIGIN, SOLVE3, SOLVE2, esc } = L;
+
+const amazonLink = q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q) + (AFFILIATE.amazonTag ? '&tag=' + encodeURIComponent(AFFILIATE.amazonTag) : '');
+// One affiliate link. location says where on the page it sits (sent with the click event).
+function buy(p, label, location, cls = 'btn primary') {
+  const placeholder = AFFILIATE.amazonTag ? '' : ' data-affiliate-placeholder="amazon"';
+  return `<a class="${cls}" href="${esc(amazonLink(p.amazon))}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="amazon" data-product="${p.id}" data-location="${location}"${placeholder}>${label}</a>`;
+}
+const disclosureHtml = () => `<p class="note disclosure"><b>How we keep Whewbiks free:</b> the store links on this page are affiliate links. If you buy through one, Whewbiks may earn a small commission, and you pay the same price.${AFFILIATE.amazonTag ? ' As an Amazon Associate, Whewbiks earns from qualifying purchases.' : ''} We pick cubes on how easy they are for beginners, not on what they pay.</p>`;
+
+const CHECKED = 'December 13, 2026';
+const PRODUCTS = [
+  { id: 'moyu_rs3m_v5', name: 'MoYu RS3 M V5', badge: 'Best first cube', bestFor: 'Most beginners, older kids, teens and adults', price: 'about $9 to $16', type: '3×3, magnetic',
+    amazon: 'MoYu RS3M V5 magnetic 3x3',
+    why: "It turns smoothly, the magnets make each layer click into place, and it costs about the same as a toy-store cube. Cubers often call it the default first speed cube, and it's the one we'd hand a beginner first.",
+    know: "It's stickerless (the colors are the plastic itself), so nothing peels off. Some versions come with a little tool for adjusting how tight it feels. You can ignore it, since the out-of-the-box setting is fine." },
+  { id: 'rubiks_original_3x3', name: "The original Rubik's Cube 3×3", badge: 'Classic gift', bestFor: 'Gifts, nostalgia, a cube that looks like the one you grew up with', price: 'about $10 to $18', type: '3×3, no magnets',
+    amazon: "Rubik's Cube 3x3 original",
+    why: "It's the real thing, in the box people recognize, and it's sold almost everywhere. Perfect when the gift itself is part of the fun.",
+    know: "It's slower and stiffer than a speed cube and has no magnets, so it's easier to overshoot a turn. For learning or practice, the MoYu above is easier on the hands." },
+  { id: 'yj_mgc_2x2', name: 'YJ MGC 2×2', badge: 'Best for small hands', bestFor: 'Younger kids, first-timers who want a quick win', price: 'about $17 to $21', type: '2×2, magnetic',
+    amazon: 'YJ MGC 2x2 magnetic',
+    why: 'A 2×2 has only corners, so it feels much less overwhelming, and it fits small hands. It turns light and smooth, and Whewbiks solves any 2×2 in 11 turns or fewer.',
+    know: 'Cubers rate the YJ MGC as a solid 2×2 at a fair price. Once 2×2 feels easy, a 3×3 is the natural next step.' },
+  { id: 'qiyi_m_pro', name: 'QiYi M Pro 3×3', badge: 'Also great', bestFor: 'A second choice if the MoYu is sold out', price: 'about $16', type: '3×3, magnetic',
+    amazon: 'QiYi M Pro 3x3 magnetic',
+    why: 'Another smooth, magnetic beginner cube from one of the big speed cube brands, in the same price range as the MoYu.',
+    know: 'For a total beginner, the difference between the two is small. Buy whichever is in stock.' },
+  { id: 'gan_356_m', name: 'GAN 356 (magnetic)', badge: 'If they get hooked', bestFor: 'Someone who already solves and wants a smoother cube', price: 'about $30', type: '3×3, magnetic',
+    amazon: 'GAN 356 magnetic 3x3',
+    why: "GAN makes many of the cubes top speedcubers use. The 356 is its lower-priced line, and it feels noticeably more polished than a budget cube.",
+    know: "You don't need it for a first cube. Spend the extra only once someone is solving often." },
+];
+const P = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+const FAQ = [
+  ["What's the easiest Rubik's cube for a beginner?", "A magnetic 3×3 speed cube, such as the MoYu RS3 M V5. It turns more easily than a classic cube, and the magnets help each layer stop in the right place, so fewer turns go wrong. For younger kids, a 2×2 is easier still."],
+  ["Is a magnetic cube better for beginners?", "Usually, yes. The magnets give a gentle click at each quarter turn, which makes it easier to finish a turn cleanly. Magnetic cubes from MoYu and QiYi cost about $9 to $16 at US cube shops, so the upgrade costs little."],
+  ["Is the original Rubik's Cube good for beginners?", "It works, and it makes a great gift, but it turns slower and stiffer than a speed cube. If the goal is learning to solve, a budget speed cube is easier on the hands."],
+  ["Does Whewbiks work with speed cubes?", "Yes. Whewbiks works with any standard 3×3 or 2×2 cube with the usual six colors (white, yellow, red, orange, blue and green), including speed cubes, stickerless cubes and the classic Rubik's Cube."],
+];
+
+function card(p, n) {
+  return `<section class="pick" id="${p.id.replace(/_/g, '-')}">
+  <p class="pick-badge">${n}. ${p.badge}</p>
+  <h3>${p.name}</h3>
+  <dl class="pick-facts"><div><dt>Best for</dt><dd>${p.bestFor}</dd></div><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Typical price</dt><dd>${p.price}</dd></div></dl>
+  <p><b>Why we like it:</b> ${p.why}</p>
+  <p><b>Good to know:</b> ${p.know}</p>
+  <div class="cta-row">${buy(p, 'See it on Amazon', 'pick_card')}</div>
+</section>`;
+}
+
+const CSS = `<style>
+.quick td:last-child{white-space:nowrap}
+.quick .btn{padding:7px 12px;font-size:14px;border-radius:10px}
+.pick{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;margin:16px 0}
+.pick h3{font-size:22px;letter-spacing:-.3px;margin:2px 0 10px}
+.pick-badge{margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--accent)}
+.pick-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.pick-facts div{background:var(--bg);border-radius:12px;padding:8px 12px}
+.pick-facts dt{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.pick-facts dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.disclosure{font-size:15px}
+.price-note{font-size:14px;color:var(--muted)}
+@media (max-width:600px){.pick-facts{grid-template-columns:1fr 1fr}.pick-facts div:first-child{grid-column:1/-1}.quick th:nth-child(2),.quick td:nth-child(2){display:none}}
+</style>
+`;
+
+const cta = `<div class="cta-box">
+  <p><b>Already have a scrambled cube?</b> Whewbiks walks you back to solved, one turn at a time. Free, and no algorithms.</p>
+  <div class="cta-row"><a class="btn primary" href="${SOLVE3}">Solve my 3×3 cube</a><a class="btn" href="${SOLVE2}">Solve my 2×2 cube</a></div>
+</div>`;
+
+const PAGES = [{
+  path: '/best-rubiks-cube-for-beginners/', nav: 'Best beginner cube',
+  title: "Best Rubik's Cube for Beginners (2026): 5 Easy Picks | Whewbiks",
+  desc: "The best Rubik's cube for beginners, kids and gifts: 5 easy-turning picks with typical prices, who each one suits, and what to skip. Picked by Whewbiks.",
+  h1: "The best Rubik's cube for beginners",
+  lead: "The right cube makes a first solve much easier. Here are five cubes that turn smoothly, cost little, and suit beginners, kids and gift buyers, plus the one thing that matters most when you choose.",
+  body: () => `
+${disclosureHtml()}
+<h2>Quick picks</h2>
+<table class="quick">
+  <thead><tr><th>Cube</th><th>Best for</th><th>Typical price</th><th></th></tr></thead>
+  <tbody>
+${PRODUCTS.map(p => `    <tr><td><a href="#${p.id.replace(/_/g, '-')}">${p.name}</a><br><small>${p.badge}</small></td><td>${p.bestFor}</td><td>${p.price}</td><td>${buy(p, 'Amazon', 'quick_table', 'btn')}</td></tr>`).join('\n')}
+  </tbody>
+</table>
+<p class="price-note">Typical prices are from US cube shops, checked ${CHECKED}. Prices change, so check the store for today's price.</p>
+
+<h2>What matters in a first cube</h2>
+<ul>
+  <li><b>Smooth turning.</b> A stiff cube makes every turn a fight and turns get stuck halfway. This matters more than anything else.</li>
+  <li><b>Magnets.</b> They help each layer stop in the right place. Nearly every good beginner cube has them now, and they don't cost much extra.</li>
+  <li><b>Size.</b> A standard 3×3 speed cube is about 56 mm. Younger kids may find a 2×2 easier to hold.</li>
+  <li><b>Price.</b> A great first cube costs about $10 to $16. The pricier flagship cubes are for people chasing seconds, not first solves.</li>
+</ul>
+
+<h2>Our picks</h2>
+${PRODUCTS.map((p, i) => card(p, i + 1)).join('\n')}
+
+${cta}
+
+<h2>Which one should I get?</h2>
+<ul>
+  <li><b>Buying for a beginner of any age:</b> the ${P.moyu_rs3m_v5.name}.</li>
+  <li><b>Buying a gift for someone who remembers the original:</b> the classic Rubik's Cube.</li>
+  <li><b>Buying for a young child:</b> start with the ${P.yj_mgc_2x2.name}, then add a 3×3 later.</li>
+  <li><b>They already solve and want something nicer:</b> the ${P.gan_356_m.name}.</li>
+</ul>
+<p>Whichever you pick, you don't need to memorize anything to solve it. When it gets scrambled, <a href="/reset-rubiks-cube/">Whewbiks resets it</a> in about 20 turns on a 3×3, or 11 or fewer on a <a href="/2x2-solver/">2×2</a>.</p>
+
+<h2>Common questions</h2>
+__FAQ__
+
+<h2>Related</h2>
+<p><a href="/beginners/">Beginner's guide</a> · <a href="/rubiks-cube-for-parents/">For parents</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/how-to-solve-a-rubiks-cube/">How to solve a Rubik's cube</a></p>
+`,
+}];
+
+function faqHtml(list) {
+  return `<div class="faq">${list.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+}
+
+// Returns [[relativePath, html]] for every gear page.
+function buildGear() {
+  return PAGES.map(p => {
+    const url = ORIGIN + p.path;
+    const graph = [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' } },
+      { '@type': 'ItemList', name: p.h1, itemListElement: PRODUCTS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: url + '#' + x.id.replace(/_/g, '-') })) },
+      { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ];
+    const html = L.layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[p.nav, url]],
+      page: { page_type: 'gear', content_group: 'Gear' }, extraHead: CSS,
+      main: `<h1>${p.h1}</h1>\n  <p class="lead">${p.lead}</p>\n  ${p.body().replace('__FAQ__', faqHtml(FAQ))}` });
+    return [p.path.replace(/^\//, '') + 'index.html', html];
+  });
+}
+
+module.exports = { AFFILIATE, PRODUCTS, PAGES, buildGear };

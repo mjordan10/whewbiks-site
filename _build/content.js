@@ -337,7 +337,7 @@ ${cta()}
 <p>Let your child read the colors while you tap, or the other way around, then take turns making the moves. It's a nice way to show that a "broken" cube isn't broken at all, just a few steps from solved.</p>
 
 <h2>Related</h2>
-<p><a href="/reset-rubiks-cube/">Reset a Rubik's cube</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/how-to-solve-a-rubiks-cube/">How to solve a Rubik's cube</a> · <a href="/faq/">FAQ</a></p>
+<p><a href="/reset-rubiks-cube/">Reset a Rubik's cube</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/how-to-solve-a-rubiks-cube/">How to solve a Rubik's cube</a> · <a href="/best-rubiks-cube-for-beginners/">Best cube for beginners</a> · <a href="/faq/">FAQ</a></p>
 `,
 },
 {
@@ -373,7 +373,7 @@ ${cta()}
 
 <h2>Beginner tips</h2>
 <ul>
-  <li>Start with a cube that turns smoothly. Stiff cubes make every move harder.</li>
+  <li>Start with a cube that turns smoothly. Stiff cubes make every move harder. See <a href="/best-rubiks-cube-for-beginners/">the best cubes for beginners</a>.</li>
   <li>A 2×2 is a nice warm-up. Try the <a href="/2x2-solver/">2×2 solver</a>.</li>
   <li>Don't worry about speed. Being smooth comes before being fast.</li>
 </ul>

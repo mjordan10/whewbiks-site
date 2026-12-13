@@ -8,7 +8,11 @@
   "date": "2026-12-13"
  },
  "/beginners/": {
-  "hash": "022ce55644ef2bd8f4fde596e8baee978f5fde2c",
+  "hash": "a3f04609a75dabf9371583c111da7f63e7cb0447",
+  "date": "2026-12-13"
+ },
+ "/best-rubiks-cube-for-beginners/": {
+  "hash": "7d7d86a10d33b39eea3df8f676ee8c9a7a129f0a",
   "date": "2026-12-13"
  },
  "/blog/2-look-oll-for-beginners/": {
@@ -68,7 +72,7 @@
   "date": "2026-12-13"
  },
  "/blog/rubiks-cube-stuck-hard-to-turn/": {
-  "hash": "8301f8b4ffa96c2d1238a084897f70517519fad2",
+  "hash": "a9a49d84c497148c492003325f4795738ef700d3",
   "date": "2026-12-13"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
@@ -128,7 +132,7 @@
   "date": "2026-12-13"
  },
  "/rubiks-cube-for-parents/": {
-  "hash": "d4d449fb9f1a1c5e7d9e9a4d3c6618844d17f380",
+  "hash": "36a690000ac2dd54c0d26498c68eecf77930bbd8",
   "date": "2026-12-13"
  },
  "/rubiks-cube-solver-no-algorithms/": {

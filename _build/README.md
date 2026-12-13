@@ -36,9 +36,13 @@ Events:
 | Entering colors | `solver_side_complete` (side_number, input_method: tap or camera), `solver_previous_side`, `solver_undo`, `solver_clear_side`, `solver_check_cube`, `solver_check_issue` (issue_type) |
 | Camera | `scan_start`, `scan_capture`, `scan_cancel`, `scan_switch_camera`, `scan_error` (error_type), `scan_all_sides` |
 | Solving | `solve_ready` (total_turns), `solve_turns_start`, `solve_progress` (25, 50, 75%), `solve_turn_back`, `solve_turn_replay`, `solve_keyboard_used`, `solve_complete` (total_turns, seconds; also fires for demos and already-solved cubes), `solve_success` (real solves only, fired by the solver at the same moment as the public solve counter; total_turns, seconds), `solve_review_last_turn`, `solver_help_open`, `solver_reenter_colors`, `solver_home` |
+| Gear pages | `affiliate_click` (affiliate_program, product_name, link_location: quick_table or pick_card, link_text, link_url). Mark it as a key event in GA4. |
 | Site and blog | `solver_cta_click` (cta_location: header, cta_mid_post, cta_end_of_post...), `internal_link_click` (link_location), `faq_open`, `scroll_depth` (25/50/75/90), `article_complete`, `rss_click`. GA4 enhanced measurement adds page views, outbound clicks and engagement time. |
 
 Mark `solve_success` as the key event in GA4 (real solves). `solver_start` can be a second one.
+
+## Gear pages (affiliate links)
+Buying guides live in `_build/gear.js` (products, copy, page) and are built by `build-site.js`. Put the Amazon Associates tracking ID in `AFFILIATE.amazonTag` and run both builds. While it's empty, links still go to Amazon without a tracking ID and carry `data-affiliate-placeholder`. Affiliate links are Amazon searches, so they never point at a sold-out listing. Never show Amazon prices (Amazon's rules allow only prices fetched live from its API); show typical cube-shop prices with the date checked. Keep the one-line disclosure at the top, gear links off kids pages, and the solver free of store links.
 
 ## Writing a blog post
 One file per post: `_build/posts/<slug>.html`. The format and rules are at the top of `build-blog.js`. The build fails loudly when a rule is broken.

@@ -20,8 +20,9 @@ const GROUPS = [
       'issue_type', 'error_type', 'total_turns', 'turn_number', 'percent_complete', 'already_solved', 'seconds_to_ready',
       'seconds_turning', 'seconds_total', 'turn_reached', 'solver_screen', 'select_location', 'help_topic', 'cta_text',
       'cta_location', 'link_url', 'site_language'] },
-  { name: 'GA4 event - reading and links', regex: '^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete|language_select)$',
-    keys: ['link_text', 'link_location', 'link_url', 'faq_question', 'percent_scrolled', 'seconds_on_page', 'language_selected', 'site_language'] },
+  { name: 'GA4 event - reading and links', regex: '^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete|language_select|affiliate_click)$',
+    keys: ['link_text', 'link_location', 'link_url', 'faq_question', 'percent_scrolled', 'seconds_on_page', 'language_selected', 'site_language',
+      'affiliate_program', 'product_name'] },
 ];
 for (const k of KEYS) if (!GROUPS.some(g => g.keys.includes(k))) throw new Error('analytics.js parameter not sent by any tag: ' + k);
 for (const g of GROUPS) if (g.keys.length > 25) throw new Error(g.name + ' has more than 25 parameters');
