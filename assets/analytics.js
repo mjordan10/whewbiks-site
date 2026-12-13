@@ -223,6 +223,15 @@
     }
   }).observe(mc, { childList: true, subtree: true });
 
+  // A real finished solve: fired by the solver at the same moment it adds 1 to the public solve counter
+  // (not the pretend cube, not a cube that was already solved). Mark solve_success as a key event in GA4.
+  document.addEventListener('whewbiks:solved', function (e) {
+    var d = e.detail || {};
+    send('solve_success', { cube_type: d.cube || cubeType(), is_demo: 'no', already_solved: 'no', total_turns: d.turns,
+      seconds_turning: run.solveT0 ? Math.round((Date.now() - run.solveT0) / 1000) : undefined,
+      seconds_total: run.t0 ? Math.round((Date.now() - run.t0) / 1000) : undefined, start_mode: run.mode || undefined });
+  });
+
   // Keyboard turns (arrow keys) count like the buttons.
   document.addEventListener('keydown', function (e) {
     if (lastScreen !== 'solve') return;

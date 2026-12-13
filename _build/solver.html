@@ -3560,7 +3560,7 @@ function renderDone(already){
     </div></div>`;
   if($('#d-back')) $('#d-back').onclick = () => { mIdx = moves.length-1; renderMove(true); };
   $('#d-new').onclick = () => { colors = blank(); undoStack = []; bad = new Set(); startHold(); };
-  if(!already){ confetti(); if(!isDemo && !counted){ counted = true; SolvedCounter.hit(); } }
+  if(!already){ confetti(); if(!isDemo && !counted){ counted = true; SolvedCounter.hit(); try{ document.dispatchEvent(new CustomEvent('whewbiks:solved', {detail:{cube: N + 'x' + N, turns: moves.length}})); }catch(e){} } }
 }
 function confetti(){
   const box = document.createElement('div'); box.className = 'confetti';
