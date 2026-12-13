@@ -32,11 +32,11 @@
   "date": "2026-12-13"
  },
  "/blog/": {
-  "hash": "2cc4e8a4d056d5d8ac9537a2e770c217b143e988",
+  "hash": "d996c764c448afc5622c8d0c27235a20e1861346",
   "date": "2026-12-13"
  },
  "/blog/intermediate/": {
-  "hash": "36e7ca998525427ead835a0a2a34aa3ff99cca36",
+  "hash": "dfa578e7178cb4ae3e40ac8719a33f8d1758b722",
   "date": "2026-12-13"
  },
  "/blog/my-kid-scrambled-their-rubiks-cube/": {
@@ -45,6 +45,10 @@
  },
  "/blog/parents/": {
   "hash": "584c79b3d1aa4a518fb521e01a637f34f50661ca",
+  "date": "2026-12-13"
+ },
+ "/blog/rubiks-cube-finger-tricks-r-u-r-u/": {
+  "hash": "81b9fe86abd865bc0d2e97cac1842184a4aae108",
   "date": "2026-12-13"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
