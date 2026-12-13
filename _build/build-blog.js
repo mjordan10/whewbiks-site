@@ -10,6 +10,7 @@
 // then the body HTML: <h2>, <p>, <ol class="steps-list">, <ul>, <table>, <span class="alg">, <div class="note">.
 // No <h1> in the body. Put <!--cta--> where the mid-post solver call to action should go (one is added at the end too).
 const L = require('./lib.js');
+const SHOP = require('./shop.js'); // Amazon affiliate links: <a amz="key"> and <!--shop:keys--> (see shop.js)
 const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, layout, TOPICS } = L;
 const POSTS_DIR = path.join(__dirname, 'posts');
 const BLOG = path.join(ROOT, 'blog');
@@ -45,6 +46,8 @@ const posts = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.html')).map(f =
   if (/<h1[\s>]/i.test(body)) err('body must not contain <h1>');
   if (words < 600 || words > 1300) err(`word count ${words} outside 600-1300`);
   for (const t of p.topics || []) if (!TOPIC_NAME[t]) err('unknown topic page ' + t);
+  p.shop = SHOP.render(body);
+  p.shop.errors.forEach(err);
   return p;
 }).filter(Boolean);
 const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
@@ -70,7 +73,7 @@ function relatedOf(p) {
 }
 
 function postPage(p) {
-  let body = p.body.includes('<!--cta-->') ? p.body.replace('<!--cta-->', ctaBox(p.audience)) : p.body;
+  let body = p.shop.html.includes('<!--cta-->') ? p.shop.html.replace('<!--cta-->', ctaBox(p.audience)) : p.shop.html;
   let n = 0;
   body = body.replace(/<ol class="steps-list">([\s\S]*?)<\/ol>/g, (m, inner) => '<ol class="steps-list">' + inner.replace(/<li>/g, () => `<li id="step-${++n}">`) + '</ol>');
   const rel = relatedOf(p);
@@ -89,7 +92,7 @@ function postPage(p) {
     extraHead: `<meta property="article:published_time" content="${p.date}">\n<meta property="article:modified_time" content="${p.updated || p.date}">\n<meta property="article:author" content="Whewbiks">\n<meta property="article:section" content="${AUD[p.audience].label}">\n`,
     main: `<article>
   <h1>${p.h1}</h1>
-  <div class="post-meta">${tagLink(p.audience)}<span>By Whewbiks</span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<span>${mins} min read</span></div>
+  <div class="post-meta">${tagLink(p.audience)}<span>By Whewbiks</span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<span>${mins} min read</span></div>${p.shop.used ? '\n  ' + SHOP.DISCLOSURE : ''}
   <p class="lead">${p.lead}</p>
   ${body}
   ${ctaBox(p.audience)}

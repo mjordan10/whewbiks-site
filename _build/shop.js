@@ -1,0 +1,65 @@
+// Amazon affiliate links (Amazon Associates, tag whewbiks-20). Used by build-blog.js.
+//
+// In a post body:
+//   <a amz="lube">silicone cube lube</a>   inline link; the build adds the tagged URL, rel, target and an "(Amazon)" mark
+//   <!--shop:speed3,mini2-->                a small "what to look for" box listing those picks
+// A post with any Amazon link gets the required disclosure under its byline automatically.
+//
+// Rules (Amazon Associates Operating Agreement + Program Policies, checked 2026-12-13):
+// - The disclosure "As an Amazon Associate I earn from qualifying purchases." must be clear and visible on any page
+//   with a link. The build does this; never remove it.
+// - Links go straight to amazon.com with our tag. No shorteners, redirects or cloaking.
+// - Never type Amazon prices, star ratings or review counts into the site. They change, and showing them is only
+//   allowed through Amazon's API. Say "compare current prices on Amazon" instead.
+// - Links only on the web pages: not in the RSS feed, emails or anything printed.
+// - Only suggest things that solve the reader's problem. No links in the solver, on the home page or in every post.
+// Links open an Amazon search, not one product page: a product page can sell out or change, a search can't break,
+// and Amazon credits purchases made after the click either way.
+const TAG = 'whewbiks-20';
+const amazonUrl = q => `https://www.amazon.com/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}&tag=${TAG}`;
+
+// key: [label in boxes, one-line why, Amazon search]
+const PICKS = {
+  speed3: ['Stickerless 3×3 speed cube', 'Turns smoothly for small hands, has nothing to peel and costs about the same as a toy cube. MoYu, QiYi and GAN all make good budget ones.', 'stickerless 3x3 speed cube'],
+  mini2: ['Stickerless 2×2 mini cube', 'Only 8 pieces and easy to hold. A great first cube for kids under about 7.', '2x2 speed cube stickerless'],
+  lube: ['Silicone cube lube', 'Made for cube plastic. One or two drops fix a scratchy cube, and a small bottle lasts years.', 'speed cube lube silicone'],
+  classic: ["Classic stickered Rubik's Cube", 'The original look, if the cube is a gift and that matters.', "Rubik's Cube 3x3 original"],
+  giftset: ['Speed cube gift set', 'A 2×2, 3×3 and a few fun shapes in one box. Good for siblings or a classroom.', 'speed cube set 2x2 3x3 4x4'],
+};
+
+// data-affiliate/data-product/data-location are what analytics.js sends as affiliate_click (same as gear.js links).
+const ATTRS = (key, where) => `href="${amazonUrl(PICKS[key][2])}" rel="sponsored nofollow noopener" target="_blank" data-amz="${key}" data-affiliate="amazon" data-product="${key}" data-location="${where}"`;
+const MARK = ' <small class="amz-mark">(Amazon)</small>';
+const DISCLOSURE = '<p class="aff-note">This page has Amazon links. As an Amazon Associate I earn from qualifying purchases. It never changes what you pay, and the solver stays free.</p>';
+
+function box(keys) {
+  return `<aside class="shop-box" aria-label="Shopping suggestions">
+  <p class="shop-h"><b>If you're shopping</b></p>
+  <ul>${keys.map(k => `<li><a ${ATTRS(k, 'shop_box')}>${PICKS[k][0]}</a>${MARK}<br><span>${PICKS[k][1]}</span></li>`).join('')}</ul>
+  <p class="shop-note">Each link opens an Amazon search, so you can compare current prices and reviews. For specific models, see <a href="/best-rubiks-cube-for-beginners/">our beginner cube picks</a>.</p>
+</aside>`;
+}
+
+// Returns { html, used, errors }. used = true when the page now has Amazon links (needs the disclosure).
+function render(body) {
+  const errors = [];
+  let used = false;
+  const check = k => { if (!PICKS[k]) errors.push(`unknown Amazon pick "${k}" (known: ${Object.keys(PICKS).join(', ')})`); return !!PICKS[k]; };
+  let html = body.replace(/<!--shop:([a-z0-9,\s]+)-->/g, (m, list) => {
+    const keys = list.split(',').map(s => s.trim()).filter(Boolean);
+    if (!keys.every(check)) return '';
+    used = true;
+    return box(keys);
+  });
+  html = html.replace(/<a amz="([a-z0-9]+)">([\s\S]*?)<\/a>/g, (m, k, text) => {
+    if (!check(k)) return text;
+    used = true;
+    return `<a ${ATTRS(k, 'inline')}>${text}</a>${MARK}`;
+  });
+  if (/href="[^"]*(amazon\.|amzn\.)/i.test(html.replace(/<a [^>]*data-amz="[^"]*"[^>]*>/g, '')))
+    errors.push('raw Amazon link: use <a amz="key"> or <!--shop:key--> so it gets the tag, rel and disclosure');
+  if (/\$\s?\d|★|stars? rating/i.test(html) && used) errors.push('looks like a price or star rating next to Amazon links; Amazon only allows those through its API');
+  return { html, used, errors };
+}
+
+module.exports = { TAG, PICKS, amazonUrl, render, DISCLOSURE };
