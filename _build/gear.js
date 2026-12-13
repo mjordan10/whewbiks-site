@@ -8,6 +8,9 @@
 const AFFILIATE = {
   amazonTag: 'whewbiks-20', // Amazon Associates tracking ID, like whewbiks-20
 };
+// PRODUCT LINKS: give a product `asin` (the 10 characters after /dp/ in its Amazon address) and its links go to that
+// exact page with the tag; without one they go to a tagged Amazon search. Both earn. Only add an ASIN that two
+// independent sources tie to that exact product and variant, and note the sources beside it.
 // Amazon's Operating Agreement doesn't allow showing Amazon prices that weren't fetched live from its API,
 // so pages show typical prices from US cube shops, with the date they were checked, never Amazon's.
 
@@ -34,7 +37,7 @@ const PRODUCTS = [
     why: "It turns smoothly, the magnets make each layer click into place, and it costs about the same as a toy-store cube. Cubers often call it the default first speed cube, and it's the one we'd hand a beginner first.",
     know: "It's stickerless (the colors are the plastic itself), so nothing peels off. Some versions come with a little tool for adjusting how tight it feels. You can ignore it, since the out-of-the-box setting is fine." },
   { id: 'rubiks_original_3x3', name: "The original Rubik's Cube 3×3", badge: 'Classic gift', bestFor: 'Gifts, nostalgia, a cube that looks like the one you grew up with', price: 'about $10 to $18', type: '3×3, no magnets',
-    amazon: "Rubik's Cube 3x3 original",
+    amazon: "Rubik's Cube 3x3 original", asin: 'B09FG5L5ZX', // Spin Master 6063968; amazon.com listing + desertcart, Dec 13 2026
     why: "It's the real thing, in the box people recognize, and it's sold almost everywhere. Perfect when the gift itself is part of the fun.",
     know: "It's slower and stiffer than a speed cube and has no magnets, so it's easier to overshoot a turn. For learning or practice, the MoYu above is easier on the hands." },
   { id: 'yj_mgc_2x2', name: 'YJ MGC 2×2', badge: 'Best for small hands', bestFor: 'Younger kids, first-timers who want a quick win', price: 'about $17 to $21', type: '2×2, magnetic',
@@ -46,7 +49,7 @@ const PRODUCTS = [
     why: 'Another smooth, magnetic beginner cube from one of the big speed cube brands, in the same price range as the MoYu.',
     know: 'For a total beginner, the difference between the two is small. Buy whichever is in stock.' },
   { id: 'gan_356_m', name: 'GAN 356 (magnetic)', badge: 'If they get hooked', bestFor: 'Someone who already solves and wants a smoother cube', price: 'about $30', type: '3×3, magnetic',
-    amazon: 'GAN 356 magnetic 3x3',
+    amazon: 'GAN 356 magnetic 3x3', asin: 'B086PNKX2P', // GAN 356 M (Lite); amazon.com listing + desertcart, Dec 13 2026
     why: "GAN makes many of the cubes top speedcubers use. The 356 is its lower-priced line, and it feels noticeably more polished than a budget cube.",
     know: "You don't need it for a first cube. Spend the extra only once someone is solving often." },
 ];
