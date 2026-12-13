@@ -210,7 +210,7 @@ footer a{color:inherit}
 .pick-label{font-weight:700;margin-bottom:8px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{width:52px;height:52px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);position:relative;transition:transform .08s}
-.swatch span{position:absolute;left:-9999px}
+.swatch span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .swatch:hover{transform:translateY(-2px)}
 .swatch.sel{box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--ink);transform:translateY(-2px)}
 .holdpick .msg{margin-top:16px;max-width:none}
@@ -321,6 +321,10 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
   body[data-screen=hold]::after, body[data-screen=paint]::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,247,240,0),rgba(251,247,240,.96) 30%);z-index:19;pointer-events:none}
   body[data-screen=hold] main, body[data-screen=solve] main{padding-bottom:84px}
   body[data-screen=paint] main{padding-bottom:160px}
+  /* Start: the Start button sits below the fold on phones, so it's pinned at the bottom until the visitor scrolls to it */
+  body.pin-go[data-screen=start] #go{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;margin:0;border-radius:14px;box-shadow:0 6px 22px rgba(30,36,51,.22)}
+  body.pin-go[data-screen=start] .hero .cta{padding-top:70px}
+  body.pin-go[data-screen=start]::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,247,240,0),rgba(251,247,240,.96) 30%);z-index:19;pointer-events:none}
   body[data-screen=paint]::after{height:calc(150px + env(safe-area-inset-bottom))}
   /* Paint: colors and Next always in reach at the bottom */
   .palette{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:21;width:auto!important;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 -2px 18px rgba(30,36,51,.14)}
@@ -3201,6 +3205,7 @@ function show(name){
   $$('#steps li').forEach(li => { const i = order.indexOf(li.dataset.step), j = order.indexOf(name === 'hold' ? 'paint' : name); li.classList.toggle('on', i===j); li.classList.toggle('done', i<j); });
   window.scrollTo({top:0, behavior:'smooth'});
   if(name === 'start') heroLoop();
+  queuePin();
 }
 
 // ---------- Hero cube ----------
@@ -3966,6 +3971,14 @@ window.addEventListener('hashchange', () => { const n = hashType(); clearHash();
 const mqPhone = matchMedia('(max-width: 860px)');
 function placeThumbs(){ const t = $('#thumbs'); (mqPhone.matches ? $('.workbench') : $('.instr')).appendChild(t); }
 (mqPhone.addEventListener ? mqPhone.addEventListener('change', placeThumbs) : mqPhone.addListener(placeThumbs)); placeThumbs();
+
+// Phones: the Start button sits below the fold, so pin it at the bottom of the screen until the visitor scrolls to
+// where it lives (then it drops back into place). Only the CSS for phones acts on pin-go.
+var pinQueued = false;
+function pinGo(){ pinQueued = false; const cta = $('#screen-start .cta'); document.body.classList.toggle('pin-go', screen === 'start' && !!cta && cta.getBoundingClientRect().top > innerHeight); }
+function queuePin(){ if(!pinQueued){ pinQueued = true; requestAnimationFrame(pinGo); } }
+addEventListener('scroll', queuePin, {passive:true}); addEventListener('resize', queuePin); addEventListener('load', queuePin);
+if('ResizeObserver' in window) new ResizeObserver(queuePin).observe($('#screen-start')); // fonts and the 3D cube can move it after boot
 
 window.__whew = { order: () => PAINT_ORDER, userMove: m => userMove(m), type: () => N, lang: LANG,
   // What the language picker hands to the page in the new language, so the visitor carries on where they were.

@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-12-13 06:19:42",
+  "exportTime": "2026-12-13 05:35:39",
   "containerVersion": {
     "accountId": "0",
     "containerId": "0",
@@ -17,7 +17,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "39",
+        "tagId": "41",
         "name": "Google tag - GA4 (whewbiks.com)",
         "type": "googtag",
         "parameter": [
@@ -131,7 +131,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "40",
+        "tagId": "42",
         "name": "GA4 event - solver",
         "type": "gaawe",
         "parameter": [
@@ -533,14 +533,14 @@
           }
         ],
         "firingTriggerId": [
-          "37"
+          "39"
         ],
         "tagFiringOption": "ONCE_PER_EVENT"
       },
       {
         "accountId": "0",
         "containerId": "0",
-        "tagId": "41",
+        "tagId": "43",
         "name": "GA4 event - reading and links",
         "type": "gaawe",
         "parameter": [
@@ -682,12 +682,42 @@
                     "value": "{{DLV - site_language}}"
                   }
                 ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "affiliate_program"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - affiliate_program}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "product_name"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - product_name}}"
+                  }
+                ]
               }
             ]
           }
         ],
         "firingTriggerId": [
-          "38"
+          "40"
         ],
         "tagFiringOption": "ONCE_PER_EVENT"
       }
@@ -696,7 +726,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "triggerId": "37",
+        "triggerId": "39",
         "name": "Event - solver",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -720,7 +750,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "triggerId": "38",
+        "triggerId": "40",
         "name": "Event - reading and links",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -1587,6 +1617,54 @@
         "accountId": "0",
         "containerId": "0",
         "variableId": "36",
+        "name": "DLV - affiliate_program",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "affiliate_program"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "37",
+        "name": "DLV - product_name",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "product_name"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "38",
         "name": "GA4 measurement ID",
         "type": "c",
         "parameter": [
@@ -1600,7 +1678,7 @@
       {
         "accountId": "0",
         "containerId": "0",
-        "variableId": "42",
+        "variableId": "44",
         "name": "DLV - content_group",
         "type": "v",
         "parameter": [

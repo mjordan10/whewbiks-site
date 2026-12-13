@@ -4,11 +4,15 @@
   "date": "2026-12-13"
  },
  "/ar/": {
-  "hash": "ff1ed0d6b3581746572c588cdf568e2597872c0c",
+  "hash": "a9de99508d27d01884c3333f7830f45fe1a6a5e7",
   "date": "2026-12-13"
  },
  "/beginners/": {
-  "hash": "022ce55644ef2bd8f4fde596e8baee978f5fde2c",
+  "hash": "a3f04609a75dabf9371583c111da7f63e7cb0447",
+  "date": "2026-12-13"
+ },
+ "/best-rubiks-cube-for-beginners/": {
+  "hash": "ec31ce0339f509814fa6d5ba3ca4f5b24022fce8",
   "date": "2026-12-13"
  },
  "/blog/2-look-oll-for-beginners/": {
@@ -24,11 +28,11 @@
   "date": "2026-12-13"
  },
  "/blog/best-first-rubiks-cube-for-kids-by-age/": {
-  "hash": "c7c43497729784de30f01ea64cf32c1f67c98130",
+  "hash": "72b4b4223cde3698d759b0456d1e3c60b579c929",
   "date": "2026-12-13"
  },
  "/blog/easiest-way-to-solve-a-rubiks-cube-for-kids/": {
-  "hash": "4a66b2723700abeb4444ea282ba3b62b5b5ba207",
+  "hash": "8491b0dfee51b8ee4043770e4c72aa9cfea2f194",
   "date": "2026-12-13"
  },
  "/blog/first-rubiks-cube-solve-what-to-expect/": {
@@ -36,11 +40,11 @@
   "date": "2026-12-13"
  },
  "/blog/": {
-  "hash": "884f2a851596ba1a9f74750c13be44a094d2dff3",
+  "hash": "ef5d446ff72bc920f5ce429112c572838af01bf9",
   "date": "2026-12-13"
  },
  "/blog/intermediate/": {
-  "hash": "36e7ca998525427ead835a0a2a34aa3ff99cca36",
+  "hash": "dfa578e7178cb4ae3e40ac8719a33f8d1758b722",
   "date": "2026-12-13"
  },
  "/blog/my-kid-scrambled-their-rubiks-cube/": {
@@ -49,6 +53,10 @@
  },
  "/blog/parents/": {
   "hash": "81c78691302e0a902b653d0e35592f6cb37b147c",
+  "date": "2026-12-13"
+ },
+ "/blog/rubiks-cube-finger-tricks-r-u-r-u/": {
+  "hash": "81b9fe86abd865bc0d2e97cac1842184a4aae108",
   "date": "2026-12-13"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
@@ -68,11 +76,11 @@
   "date": "2026-12-13"
  },
  "/blog/rubiks-cube-stuck-hard-to-turn/": {
-  "hash": "765d768faff2882589cd1f85ffe2dd6b77a370ff",
+  "hash": "83f40868d98a4bbf8223c05230faed861a963d71",
   "date": "2026-12-13"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
-  "hash": "bd1d4f70f7ed2482e1ddf63014f321993c99f21e",
+  "hash": "cfc40e818117faee110c9064cd764918f5ed3ddc",
   "date": "2026-12-13"
  },
  "/blog/took-rubiks-cube-apart-put-back-together/": {
@@ -80,11 +88,11 @@
   "date": "2026-12-13"
  },
  "/bn/": {
-  "hash": "18ff5db2f4d6de68d91cd3966d8f218b173eb6f2",
+  "hash": "51479107e3eaf403e61ee9d29fb7a5a4fd8fc219",
   "date": "2026-12-13"
  },
  "/es/": {
-  "hash": "676affe27eede5be2e1f59217ed7db930ed4469e",
+  "hash": "b036b4282e088567d7632561cae5e222254db688",
   "date": "2026-12-13"
  },
  "/faq/": {
@@ -92,11 +100,11 @@
   "date": "2026-12-13"
  },
  "/fr/": {
-  "hash": "0f007048b2bbf266e6e3d7677a39236095eda8fc",
+  "hash": "0641b78cc9ec0edc5eea61d0d54b561dfe77c07a",
   "date": "2026-12-13"
  },
  "/hi/": {
-  "hash": "da57256987f44a19241862e3f8caf144c5efaea0",
+  "hash": "86b407a9fc13dd21675a22f31cf27d36d5da8db2",
   "date": "2026-12-13"
  },
  "/how-to-solve-a-rubiks-cube/": {
@@ -104,15 +112,15 @@
   "date": "2026-12-13"
  },
  "/id/": {
-  "hash": "67e8b6692c0b060dc858d662c0036acec793e007",
+  "hash": "f325d10fe0f26c34fee5c537d207281b35533682",
   "date": "2026-12-13"
  },
  "/": {
-  "hash": "87a777037e1080c1b84b012b47f7a9b36d9c98e6",
+  "hash": "2fbee178c917a038011090b78dac59d0b9ae75cf",
   "date": "2026-12-13"
  },
  "/pt/": {
-  "hash": "00443bf586a20e6259d122c2b79614418afe2510",
+  "hash": "8c135e20323821081a0ecca5306184f095bae231",
   "date": "2026-12-13"
  },
  "/reset-rubiks-cube/": {
@@ -120,7 +128,7 @@
   "date": "2026-12-13"
  },
  "/ru/": {
-  "hash": "07a14fa73d5be6edee829119e77bf5043dd78ac6",
+  "hash": "429c03a8b4fb92899c21d228373bf5af53c94a1a",
   "date": "2026-12-13"
  },
  "/rubiks-cube-for-kids/": {
@@ -128,7 +136,7 @@
   "date": "2026-12-13"
  },
  "/rubiks-cube-for-parents/": {
-  "hash": "d4d449fb9f1a1c5e7d9e9a4d3c6618844d17f380",
+  "hash": "36a690000ac2dd54c0d26498c68eecf77930bbd8",
   "date": "2026-12-13"
  },
  "/rubiks-cube-solver-no-algorithms/": {
@@ -140,7 +148,7 @@
   "date": "2026-12-13"
  },
  "/zh/": {
-  "hash": "ee0d7bcf4db25ef381f624084b13094a08d4f9b6",
+  "hash": "2db6f2b3a767d776ec8bffef3fd82df4f36cc374",
   "date": "2026-12-13"
  }
 }

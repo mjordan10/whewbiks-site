@@ -27,15 +27,16 @@ const PICKS = {
   giftset: ['Speed cube gift set', 'A 2×2, 3×3 and a few fun shapes in one box. Good for siblings or a classroom.', 'speed cube set 2x2 3x3 4x4'],
 };
 
-const ATTRS = key => `href="${amazonUrl(PICKS[key][2])}" rel="sponsored nofollow noopener" target="_blank" data-amz="${key}"`;
+// data-affiliate/data-product/data-location are what analytics.js sends as affiliate_click (same as gear.js links).
+const ATTRS = (key, where) => `href="${amazonUrl(PICKS[key][2])}" rel="sponsored nofollow noopener" target="_blank" data-amz="${key}" data-affiliate="amazon" data-product="${key}" data-location="${where}"`;
 const MARK = ' <small class="amz-mark">(Amazon)</small>';
 const DISCLOSURE = '<p class="aff-note">This page has Amazon links. As an Amazon Associate I earn from qualifying purchases. It never changes what you pay, and the solver stays free.</p>';
 
 function box(keys) {
   return `<aside class="shop-box" aria-label="Shopping suggestions">
   <p class="shop-h"><b>If you're shopping</b></p>
-  <ul>${keys.map(k => `<li><a ${ATTRS(k)}>${PICKS[k][0]}</a>${MARK}<br><span>${PICKS[k][1]}</span></li>`).join('')}</ul>
-  <p class="shop-note">Each link opens an Amazon search, so you can compare current prices and reviews.</p>
+  <ul>${keys.map(k => `<li><a ${ATTRS(k, 'shop_box')}>${PICKS[k][0]}</a>${MARK}<br><span>${PICKS[k][1]}</span></li>`).join('')}</ul>
+  <p class="shop-note">Each link opens an Amazon search, so you can compare current prices and reviews. For specific models, see <a href="/best-rubiks-cube-for-beginners/">our beginner cube picks</a>.</p>
 </aside>`;
 }
 
@@ -53,7 +54,7 @@ function render(body) {
   html = html.replace(/<a amz="([a-z0-9]+)">([\s\S]*?)<\/a>/g, (m, k, text) => {
     if (!check(k)) return text;
     used = true;
-    return `<a ${ATTRS(k)}>${text}</a>${MARK}`;
+    return `<a ${ATTRS(k, 'inline')}>${text}</a>${MARK}`;
   });
   if (/href="[^"]*(amazon\.|amzn\.)/i.test(html.replace(/<a [^>]*data-amz="[^"]*"[^>]*>/g, '')))
     errors.push('raw Amazon link: use <a amz="key"> or <!--shop:key--> so it gets the tag, rel and disclosure');

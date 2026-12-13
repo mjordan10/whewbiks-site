@@ -5,6 +5,7 @@ const L = require('./lib.js');
 const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today, gtmHead, gtmBody, analyticsScript } = L;
 const { PAGES, FAQ_CORE, HOWTO_USE } = require('./content.js');
 const I18N = require('./i18n.js'), HOMES = require('./i18n-home.js');
+const GEAR = require('./gear.js');
 const TODAY = today();
 
 const APP = {
@@ -191,6 +192,7 @@ const w = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dir
 w('index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver.html'), 'utf8')));
 for (const l of I18N.LANGS) if (l.code !== 'en') w(l.code + '/index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver-i18n', l.code + '.html'), 'utf8'), l.code));
 for (const p of PAGES) w(p.path.replace(/^\//, '') + 'index.html', pageHtml(p));
+for (const [rel, html] of GEAR.buildGear()) w(rel, html);
 w('404.html', page404);
 w('llms.txt', `# Whewbiks
 
@@ -202,6 +204,9 @@ w('llms.txt', `# Whewbiks
 
 ## Guides
 ${PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}
+
+## Buying guides
+${GEAR.PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}
 
 ## Blog
 - [Whewbiks blog](${ORIGIN}/blog/): guides for beginners, parents and intermediate solvers

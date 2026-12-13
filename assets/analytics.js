@@ -22,7 +22,7 @@
     'check_source', 'issue_type', 'error_type', 'total_turns', 'turn_number', 'percent_complete', 'already_solved',
     'seconds_to_ready', 'seconds_turning', 'seconds_total', 'turn_reached', 'solver_screen', 'select_location',
     'help_topic', 'faq_question', 'cta_text', 'cta_location', 'link_text', 'link_location', 'link_url',
-    'percent_scrolled', 'seconds_on_page', 'language_selected'];
+    'percent_scrolled', 'seconds_on_page', 'language_selected', 'affiliate_program', 'product_name'];
   function send(event, params) {
     var o = { event: event };
     KEYS.forEach(function (k) { o[k] = undefined; });
@@ -62,8 +62,11 @@
     var href = a.getAttribute('href') || '';
     var url;
     try { url = new URL(href, location.href); } catch (err) { return; }
-    if (a.hasAttribute('data-amz')) { // Amazon affiliate links (shop.js): which pick, where on the page
-      send('affiliate_click', { link_text: a.getAttribute('data-amz'), link_location: a.closest('.shop-box') ? 'shop_box' : 'inline', link_url: location.pathname });
+    // Affiliate (store) links on gear pages, marked data-affiliate by gear.js. Only the program, product and
+    // place on the page go out; GA4 enhanced measurement still logs the outbound click as well.
+    if (a.hasAttribute('data-affiliate')) {
+      send('affiliate_click', { affiliate_program: a.getAttribute('data-affiliate'), product_name: a.getAttribute('data-product') || undefined,
+        link_location: a.getAttribute('data-location') || linkArea(a), link_text: text(a), link_url: url.hostname + url.pathname });
       return;
     }
     if (url.origin !== location.origin) return; // outbound links: GA4 enhanced measurement records these
