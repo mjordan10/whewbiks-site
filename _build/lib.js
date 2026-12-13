@@ -1,5 +1,6 @@
 // Shared helpers for building whewbiks.com (repo root = site root).
 const fs = require('fs'), path = require('path');
+const I18N = require('./i18n.js');
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://whewbiks.com';
 const SOLVE3 = '/#3x3', SOLVE2 = '/#2x2';
@@ -30,9 +31,11 @@ const NAV = [['/', 'Solver'], ...TOPICS, ['/blog/', 'Blog']];
 // Put the container ID here (GTM-XXXXXXX) and rebuild. Empty = no tags on any page.
 const GTM_ID = 'GTM-W9ZNTX6B';
 // Page facts every event carries (sent to GTM before the container loads). No personal data.
+// site_language: the page's language (en, es, zh...). Every language reports into the same GA4 property; this is
+// what reports filter by. GTM sends it with every event (see make-gtm-container.js).
 function gtmHead(page = {}) {
   if (!GTM_ID) return '';
-  const ctx = Object.fromEntries(Object.entries(page).filter(([, v]) => v != null && v !== ''));
+  const ctx = Object.fromEntries(Object.entries({ site_language: 'en', ...page }).filter(([, v]) => v != null && v !== ''));
   return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push(${JSON.stringify(ctx).replace(/</g, '\\u003c')});</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
@@ -45,7 +48,7 @@ const gtmBody = () => GTM_ID ? `<!-- Google Tag Manager (noscript) -->
 ` : '';
 const analyticsScript = () => GTM_ID ? '<script src="/assets/analytics.js" defer></script>\n' : '';
 
-function headCommon({ title, desc, url, type = 'website', image = ORIGIN + '/og-image.png' }) {
+function headCommon({ title, desc, url, type = 'website', image = ORIGIN + '/og-image.png', locale = 'en_US' }) {
   return `<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -66,7 +69,7 @@ function headCommon({ title, desc, url, type = 'website', image = ORIGIN + '/og-
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Whewbiks: the easiest Rubik's cube solver. No algorithms to memorize.">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="${locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -101,7 +104,7 @@ ${extraHead}${analyticsScript()}${ld({ '@context': 'https://schema.org', '@graph
 <body>
 ${gtmBody()}<header class="site-head"><div class="wrap">
   <a class="logo" href="/" aria-label="Whewbiks home">${LOGO}<span>whew<b>biks</b></span></a>
-  <a class="btn primary small" href="${SOLVE3}">Open the solver</a>
+  <div class="head-right">${I18N.pickerHtml('en')}<a class="btn primary small" href="${SOLVE3}">Open the solver</a></div>
 </div>
 <nav class="wrap topnav" aria-label="Guides">${NAV.map(([h, t]) => `<a href="${h}"${isActive(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </header>
@@ -110,6 +113,7 @@ ${gtmBody()}<header class="site-head"><div class="wrap">
   ${main}
 </main>
 <div class="wrap">${footerHtml()}</div>
+${I18N.pickerScript('en')}
 </body>
 </html>
 `;

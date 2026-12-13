@@ -9,7 +9,9 @@ if (!/^G-[A-Z0-9]+$/.test(GA4)) throw new Error('Pass the GA4 measurement ID, li
 // Parameters come straight from analytics.js so the two never drift apart.
 const src = fs.readFileSync(path.join(__dirname, 'analytics.js'), 'utf8');
 const KEYS = JSON.parse(src.match(/var KEYS = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
-const PAGE_KEYS = ['page_type', 'blog_audience', 'post_slug', 'post_date']; // pushed before GTM loads (lib.js gtmHead)
+// pushed before GTM loads (lib.js gtmHead). site_language (en, es, zh...) rides on every event, so one GA4 property
+// covers every language and reports can filter by it.
+const PAGE_KEYS = ['page_type', 'site_language', 'blog_audience', 'post_slug', 'post_date'];
 
 // GA4 allows 25 parameters per event, so the events are split into two tags.
 const GROUPS = [
@@ -17,9 +19,9 @@ const GROUPS = [
     keys: ['cube_type', 'is_demo', 'start_mode', 'side_number', 'input_method', 'sides_scanned', 'sides_tapped', 'check_source',
       'issue_type', 'error_type', 'total_turns', 'turn_number', 'percent_complete', 'already_solved', 'seconds_to_ready',
       'seconds_turning', 'seconds_total', 'turn_reached', 'solver_screen', 'select_location', 'help_topic', 'cta_text',
-      'cta_location', 'link_url'] },
-  { name: 'GA4 event - reading and links', regex: '^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete)$',
-    keys: ['link_text', 'link_location', 'link_url', 'faq_question', 'percent_scrolled', 'seconds_on_page'] },
+      'cta_location', 'link_url', 'site_language'] },
+  { name: 'GA4 event - reading and links', regex: '^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete|language_select)$',
+    keys: ['link_text', 'link_location', 'link_url', 'faq_question', 'percent_scrolled', 'seconds_on_page', 'language_selected', 'site_language'] },
 ];
 for (const k of KEYS) if (!GROUPS.some(g => g.keys.includes(k))) throw new Error('analytics.js parameter not sent by any tag: ' + k);
 for (const g of GROUPS) if (g.keys.length > 25) throw new Error(g.name + ' has more than 25 parameters');

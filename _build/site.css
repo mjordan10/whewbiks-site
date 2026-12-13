@@ -70,3 +70,9 @@ a{color:var(--accent);font-weight:600}
 .related .post-list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .related .post-card h3{font-size:17px}
 @media (max-width:600px){.article table{font-size:14px}.article th,.article td{padding:8px}.alg{font-size:13px}}
+
+/* Header: language picker (its styles are added from i18n.js at build) beside the solver button */
+.head-right{display:flex;align-items:center;gap:8px}
+.site-head .btn.small{white-space:nowrap}
+@media (max-width:600px){.site-head .lang-pick .caret{display:none}.site-head .lang-pick>summary{padding:5px 8px;gap:4px}}
+@media (max-width:420px){.site-head .btn.small{padding:9px 10px;font-size:13px}.site-head .logo{font-size:20px;gap:7px}.site-head .logo-mark{width:30px;height:30px}.head-right{gap:6px}}

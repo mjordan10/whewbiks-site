@@ -3,6 +3,10 @@
  * It watches the page from the outside (clicks, screen changes, messages), so the solver itself needs no edits
  * and a new solver build keeps working. Never send cube colors, camera frames or anything a visitor types:
  * the site promises those stay on the device. Only counts, labels and page paths go out.
+ * Every language version of the site reports into the same GA4 property. The page's language goes out as
+ * site_language with every event (pushed with the page facts by lib.js gtmHead), so reports can filter by it.
+ * The solver is translated, so it is read through language-free data attributes (data-side, data-key, data-total,
+ * data-i/data-n, data-turns/data-already), with the English texts as a fallback for older builds.
  */
 (function () {
   'use strict';
@@ -16,7 +20,7 @@
     'check_source', 'issue_type', 'error_type', 'total_turns', 'turn_number', 'percent_complete', 'already_solved',
     'seconds_to_ready', 'seconds_turning', 'seconds_total', 'turn_reached', 'solver_screen', 'select_location',
     'help_topic', 'faq_question', 'cta_text', 'cta_location', 'link_text', 'link_location', 'link_url',
-    'percent_scrolled', 'seconds_on_page'];
+    'percent_scrolled', 'seconds_on_page', 'language_selected'];
   function send(event, params) {
     var o = { event: event };
     KEYS.forEach(function (k) { o[k] = undefined; });
@@ -26,7 +30,7 @@
   function sendOnce(key, event, params) { if (once[key]) return; once[key] = 1; send(event, params); }
   var text = function (el) { return (el && (el.innerText || el.textContent) || '').replace(/\s+/g, ' ').trim().slice(0, 100); };
   var path = location.pathname;
-  var isHome = path === '/' || path === '/index.html';
+  var isHome = /^\/([a-z]{2}\/)?(index\.html)?$/.test(path); // / and the language versions (/es/, /zh/...)
 
   // ---------- Site-wide: links and buttons ----------
   function linkArea(a) {
@@ -49,6 +53,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
+    if (a.closest('.lang-pick, .lang-suggest')) {
+      send('language_select', { language_selected: a.getAttribute('data-lang') || undefined, link_location: a.closest('.lang-suggest') ? 'suggest_bar' : 'picker', link_url: a.getAttribute('href') });
+      return;
+    }
     var href = a.getAttribute('href') || '';
     var url;
     try { url = new URL(href, location.href); } catch (err) { return; }
@@ -110,7 +118,11 @@
     for (var k in extra) o[k] = extra[k];
     return o;
   }
-  function sideNumber() { var m = /Side (\d+) of (\d+)/.exec(text($('#side-count'))); return m ? +m[1] : undefined; }
+  function sideNumber() {
+    var sc = $('#side-count');
+    if (sc && sc.getAttribute('data-side')) return +sc.getAttribute('data-side');
+    var m = /Side (\d+) of (\d+)/.exec(text(sc)); return m ? +m[1] : undefined;
+  }
 
   // Buttons, matched by id in the capture phase so this runs before the solver's own handlers change the page.
   var CLICK = {
@@ -162,6 +174,9 @@
   }).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
 
   // Messages under the color grid: what stopped someone, and camera problems.
+  var KEYED = { missing_squares: ['solver_check_issue', 'missing_squares'], color_count: ['solver_check_issue', 'color_count'],
+    impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'],
+    camera_blocked: ['scan_error', 'camera_blocked'], no_camera: ['scan_error', 'no_camera'], scan_all_sides: ['scan_all_sides', null] };
   var MSG = [
     [/still gray/i, 'solver_check_issue', 'missing_squares'],
     [/color counts/i, 'solver_check_issue', 'color_count'],
@@ -174,9 +189,14 @@
   var pm = $('#paint-msg'), lastMsg = '';
   if (pm) new MutationObserver(function () {
     if (pm.hidden) { lastMsg = ''; return; }
-    var head = text(pm.querySelector('b'));
+    var head = text(pm.querySelector('b')), key = pm.getAttribute('data-key');
     if (!head || head === lastMsg) return;
     lastMsg = head;
+    if (key) {
+      var k = KEYED[key];
+      if (k) send(k[0], base(k[1] ? (k[0] === 'scan_error' ? { error_type: k[1] } : { issue_type: k[1] }) : {}));
+      return;
+    }
     for (var i = 0; i < MSG.length; i++) if (MSG[i][0].test(head)) {
       var p = MSG[i][2] ? (MSG[i][1] === 'scan_error' ? { error_type: MSG[i][2] } : { issue_type: MSG[i][2] }) : {};
       send(MSG[i][1], base(p));
@@ -188,13 +208,15 @@
   var mc = $('#move-card');
   if (mc) new MutationObserver(function () {
     var t = text(mc);
-    var ready = /(\d+) turns? to go/.exec(text(mc.querySelector('.move-top')));
+    var top = mc.querySelector('.move-top');
+    var ready = top && top.getAttribute('data-total') ? [0, top.getAttribute('data-total')] : /(\d+) turns? to go/.exec(text(top));
     if (ready && !run.total) {
       run.total = +ready[1];
       send('solve_ready', base({ total_turns: run.total, seconds_to_ready: run.t0 ? Math.round((Date.now() - run.t0) / 1000) : undefined }));
       return;
     }
-    var m = /Turn (\d+) of (\d+)/.exec(text(mc.querySelector('.counter-main')));
+    var cm = mc.querySelector('.counter-main');
+    var m = cm && cm.getAttribute('data-n') ? [0, cm.getAttribute('data-i'), cm.getAttribute('data-n')] : /Turn (\d+) of (\d+)/.exec(text(cm));
     if (m) {
       var i = +m[1], n = +m[2];
       run.total = n;
@@ -207,11 +229,13 @@
       }
       return;
     }
-    if (mc.querySelector('.celebrate')) {
+    var cel = mc.querySelector('.celebrate');
+    if (cel) {
       var key = 'done' + (run.t0 || 0);
       if (once[key]) return;
       once[key] = 1;
-      var already = /already a solved cube/i.test(t), took = /took (\d+) turns/.exec(t);
+      var already = cel.getAttribute('data-already') ? cel.getAttribute('data-already') === 'yes' : /already a solved cube/i.test(t);
+      var took = cel.getAttribute('data-turns') ? [0, cel.getAttribute('data-turns')] : /took (\d+) turns/.exec(t);
       send('solve_complete', base({
         total_turns: took ? +took[1] : (already ? 0 : run.total),
         already_solved: already ? 'yes' : 'no',

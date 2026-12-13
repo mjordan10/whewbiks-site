@@ -19,3 +19,16 @@
 
 ## Blog
 - [Whewbiks blog](https://whewbiks.com/blog/): guides for beginners, parents and intermediate solvers
+
+## Languages
+The solver is available in 10 languages (guides and blog are in English):
+- [English (English)](https://whewbiks.com/)
+- [Chinese (中文)](https://whewbiks.com/zh/)
+- [Hindi (हिन्दी)](https://whewbiks.com/hi/)
+- [Spanish (Español)](https://whewbiks.com/es/)
+- [Arabic (العربية)](https://whewbiks.com/ar/)
+- [French (Français)](https://whewbiks.com/fr/)
+- [Bengali (বাংলা)](https://whewbiks.com/bn/)
+- [Portuguese (Português)](https://whewbiks.com/pt/)
+- [Russian (Русский)](https://whewbiks.com/ru/)
+- [Indonesian (Bahasa Indonesia)](https://whewbiks.com/id/)

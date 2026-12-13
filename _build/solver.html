@@ -417,6 +417,12 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
   .logo span:last-child{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .cube3d{transition:none} }
+/* Right-to-left languages: the text flows right to left, but the cube, its color grids and the camera view keep
+   their real left and right, so they stay left-to-right. */
+[dir=rtl] .grid, [dir=rtl] .scene, [dir=rtl] .mini, [dir=rtl] .face, [dir=rtl] .scan-net, [dir=rtl] .scan-grid, [dir=rtl] .edge-row, [dir=rtl] .logo-mark, [dir=rtl] .pc-ico, [dir=rtl] .move-icon, [dir=rtl] .notation, [dir=rtl] .strip{direction:ltr}
+[dir=rtl] .pick-card{text-align:right}
+[dir=rtl] .dot{margin-right:0;margin-left:.25em}
+[dir=rtl] .scan-edge .dot{margin:0 .3em 0 .2em}
 </style>
 </head>
 <body>
@@ -505,7 +511,7 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
           <div class="hold" id="hold-badges"></div>
           <div class="center-tip only2" hidden><span class="face f2" aria-hidden="true"><i style="background:var(--W)"></i><i style="background:var(--R)"></i><i style="background:var(--G)"></i><i style="background:var(--W)"></i></span><div><b>Keep the same side on top.</b> A 2×2 has no middle squares, so we go by how you're holding it. Follow each turn of the whole cube exactly, and the picture will match your cube.</div></div>
           <div class="center-tip only3"><span class="face" aria-hidden="true"><i style="background:var(--R)"></i><i style="background:var(--Y)"></i><i style="background:var(--B)"></i><i style="background:var(--W)"></i><i style="background:var(--G)"></i><i style="background:var(--O)"></i><i style="background:var(--Y)"></i><i style="background:var(--W)"></i><i style="background:var(--R)"></i></span><div><b>Go by the center square.</b> Each side is named by its middle square, which never moves. "White facing you" means the side with the white center faces you.</div></div>
-          <div class="scene" id="cube-paint" aria-label="How to hold your cube"></div>
+          <div class="scene" id="cube-paint" aria-label="Hold your cube like this"></div>
           <div class="preview-label">Hold your cube like this</div>
           <p class="preview-hint">You can see three sides here: the one facing you, the top and the right. The sides you have already entered should match your real cube too, so take a quick look at the top and right to confirm.</p>
           <div class="thumbs" id="thumbs"></div>
@@ -2901,27 +2907,43 @@ if(typeof module !== 'undefined') module.exports = ColorScan;
 
 </script>
 <script>
+window.WHEW_I18N_EN={"meta.title":"Whewbiks · Scrambled cube? Breathe. We'll fix it.","meta.desc":"The calm, step-by-step 3x3 and 2x2 cube solver for beginners and parents. Enter the colors one side at a time, then follow one simple turn at a time.","a.home":"Whewbiks home","a.whichCube":"Which cube are you solving?","step.start":"Get ready","step.paint":"Enter colors","step.solve":"Solve it","start.h1":"Scrambled cube?\u003cbr>\u003cem>Whew.\u003c/em> We've got this.","start.lead":"Show us the colors one side at a time, and we'll walk you back to a solved cube with one simple turn at a time. No cube skills needed. Most people finish in about five minutes.","start.which":"Which cube do you have?","start.classic":"The classic cube","start.mini":"The mini cube","start.tip2":"\u003cb>A 2×2 has no middle squares.\u003c/b> So there's nothing to line up first. Hold it any way you like, and we'll guide you from exactly how you're holding it.","start.tip3":"\u003cb>The center square names the side.\u003c/b> The middle square of each side never moves, so it decides that side's color. When we say \"the green side,\" we mean the side with a green center, even if its other squares are all mixed up.","start.go":"Start my \u003cspan class=\"cube-name\">3×3\u003c/span>","start.resume":"Continue where I left off","start.demo":"Try it with a pretend cube","start.count":"\u003cb>\u003c/b> cubes solved with Whewbiks so far","start.note":"Works offline. Nothing you enter leaves this page.","how.1b":"\u003ch3>Hold it your way\u003c/h3>\u003cp>A 2×2 has no middle squares, so we go by how you're holding it. Just keep the same side on top as we guide you around the cube.\u003c/p>","how.1":"\u003ch3>Find the centers\u003c/h3>\u003cp>The middle square of each side never moves, so it is that side's color. \"The red side\" always means the side with the red center. We fill the centers in for you.\u003c/p>","how.2":"\u003ch3>Show us each side\u003c/h3>\u003cp>We'll tell you exactly how to hold the cube for each of the 6 sides. Tap a color, then tap the squares that match.\u003c/p>","how.3":"\u003ch3>Follow the turns\u003c/h3>\u003cp>Hold the cube the way we show you and make one turn at a time. A 3D cube shows every turn before you make it.\u003c/p>","hold.kicker":"Before we start","hold.h2":"Hold your cube with the \u003cspan class=\"dot\" style=\"background:var(--W)\">\u003c/span>WHITE middle square facing you.","hold.lead":"Point the side with the white middle square at you, any way up. Tilt the cube a little so you can see the top and right sides too, then tap their middle-square colors below.","hold.l1":"1. Middle square \u003cu>facing you\u003c/u>","hold.white":"White. We always start here.","hold.l2":"2. Middle square \u003cu>on top\u003c/u>","hold.l3":"3. Middle square \u003cu>on the right\u003c/u>","hold.std":"Not sure? Turn it so blue is on top","hold.go":"That's how I'm holding it →","hold.prevLabel":"Your cube, the way you're holding it","hold.prevHint":"The three middle squares you pick show up here. Check that they look like your cube.","hold.same":"The front and top can't both be {c}. Every middle square is a different color.","hold.opposite":"{A} and {b} are on opposite sides of the cube, so they can't be the front and the top at the same time. Take another look at the top.","hold.wrongRight":"With {f} facing you and {t} on top, the middle square on the right should be {r}. Take another look. Make sure you're checking the right-hand side, not the left.","paint.sideCount1":"Side 1 of 6","paint.sideCount":"Side {n} of 6","paint.tip2":"\u003cb>Keep the same side on top.\u003c/b> A 2×2 has no middle squares, so we go by how you're holding it. Follow each turn of the whole cube exactly, and the picture will match your cube.","paint.tip3":"\u003cb>Go by the center square.\u003c/b> Each side is named by its middle square, which never moves. \"White facing you\" means the side with the white center faces you.","paint.prevLabel":"Hold your cube like this","paint.prevHint":"You can see three sides here: the one facing you, the top and the right. The sides you have already entered should match your real cube too, so take a quick look at the top and right to confirm.","paint.tip":"Tap a color below, then tap or drag across the squares.","paint.prev":"← Previous side","paint.undo":"Undo","paint.undoTitle":"Undo (Ctrl+Z)","paint.clear":"Clear side","paint.next":"Next side →","paint.find":"Find my solution →","paint.remove":"Remove this color","paint.keyTitle":"{name} (key {key})","paint.eraserTitle":"Eraser (key X)","paint.erase":"Erase","paint.side":"Side {n}","paint.badgeFront":"{c}&nbsp;facing you","paint.badgeTop":"{c}&nbsp;on top","paint.ariaCenter":"Center: {c} (fixed)","paint.ariaSquare":"Square {n}: {c}","paint.notSet":"not set yet","paint.fillFirst":{"one":"Fill in the {n} gray square first","other":"Fill in the {n} gray squares first"},"paint.left":{"one":"{n} square left to fill before you can go on","other":"{n} squares left to fill before you can go on"},"paint.sideDone":"This side is done ✓","paint.nothingUndo":"Nothing to undo","color.W":"White","color.Y":"Yellow","color.R":"Red","color.O":"Orange","color.B":"Blue","color.G":"Green","list.sep":", ","sent.sep":" ","side2.0.t":"Side 1: hold your cube with any side facing you","side2.0.s":"A side with some white on it is a good place to start. Remember which side is on top, then copy the side facing you.","side2.1.t":"Turn the whole cube to the left","side2.1.s":"The right side swings around to the front. Keep the same side on top.","side2.2.t":"Turn it left again","side2.2.s":"Same move as before. The top stays on top.","side2.3.t":"One more turn to the left","side2.3.s":"The top is still on top. After this side, we'll do the top and bottom.","side2.4.t":"Now the top side faces you","side2.4.s":"Turn left once more so side 1 faces you again, then tip the top of the cube toward you.","side2.5.t":"Last one! The bottom side faces you","side2.5.s":"Tip the cube toward you twice more, so the side that was on the bottom now faces you.","side3.0.t":"Side 1: {F} facing you, {T} on top","side3.0.s":"Exactly the way you're holding it now. Copy the side that's facing you.","side3.1.t":"Turn the whole cube to the left so {F} faces you","side3.1.s":"The right side swings around to the front. {Top} stays on top.","side3.2.t":"Turn it left again so {F} faces you","side3.2.s":"Same move as before. {Top} is still on top.","side3.3.t":"One more turn to the left so {F} faces you","side3.3.s":"{Top} is still on top. After this side, we'll do the top and bottom.","side3.4.t":"Now {F} faces you, with {T} on top","side3.4.s":"Turn left once more so {first} faces you again, then tip the top of the cube toward you. {Front} ends up facing you and {top} points up.","side3.5.t":"Last one! {F} faces you, with {T} on top","side3.5.s":"Tip the cube toward you twice more. {Front} ends up facing you and {top} points up.","chk.missing":"\u003cb>A few squares are still gray.\u003c/b>Finish {list} first.","chk.sideN":"side {n}","chk.sideColor":"side {n} ({c})","chk.counts":"\u003cb>The color counts don't add up yet.\u003c/b>A {size} cube has exactly {nn} squares of each color, but you have {list}. {ro}{wy}Look at the counts under each color to spot the extra one.","chk.countItem":"{n} {c}","chk.redOrange":"Red and orange are easy to mix up, especially in dim light.","chk.whiteYellow":"White and yellow can look alike, too.","chk.badCorner":"\u003cb>Some squares can't all be right.\u003c/b>The highlighted squares form a corner piece whose colors don't exist together on a real cube (or that piece shows up twice). One of them was most likely tapped with the wrong color. Check the red-outlined squares against your cube. The little side previews show which sides to look at.","chk.badEdge":"\u003cb>Some squares can't all be right.\u003c/b>The highlighted squares form an edge piece whose colors don't exist together on a real cube (or that piece shows up twice). One of them was most likely tapped with the wrong color. Check the red-outlined squares against your cube. The little side previews show which sides to look at.","chk.badCorner2":"\u003cb>Some squares can't all be right.\u003c/b>The highlighted squares form a corner whose colors don't exist together on a real cube (or that corner shows up twice). One of them was most likely tapped with the wrong color. Check the red-outlined squares against your cube. The little side previews show which sides to look at.","chk.close3":"\u003cb>So close!\u003c/b>Every color is accounted for, but this exact arrangement can't be solved. That usually means one corner or edge has two of its colors swapped, or a side was copied while holding the cube a different way. Flip through each side once more and compare it with your cube. If the cube was ever taken apart or had stickers peeled off, it may have been put back together wrong.","chk.close2":"\u003cb>So close!\u003c/b>Every color is accounted for, but this exact arrangement can't be solved. That usually means one corner was entered with its colors in the wrong order, or a side was copied while holding the cube a different way. Flip through each side once more and compare it with your cube. If the cube was ever taken apart, a corner may have been put back twisted.","mv.R.cw":"Turn the right side up, away from you","mv.R.ccw":"Turn the right side down, toward you","mv.R.half":"Turn the right side twice","mv.R.which":"The right side is the one with the {c} center.","mv.L.cw":"Turn the left side down, toward you","mv.L.ccw":"Turn the left side up, away from you","mv.L.half":"Turn the left side twice","mv.L.which":"The left side is the one with the {c} center.","mv.U.cw":"Turn the top layer to the left","mv.U.ccw":"Turn the top layer to the right","mv.U.half":"Turn the top layer twice","mv.U.which":"The top layer is the one with the {c} center.","mv.D.cw":"Turn the bottom layer to the right","mv.D.ccw":"Turn the bottom layer to the left","mv.D.half":"Turn the bottom layer twice","mv.D.which":"The bottom layer is the one with the {c} center.","mv.F.cw":"Turn the front face clockwise","mv.F.ccw":"Turn the front face counter-clockwise","mv.F.half":"Turn the front face twice","mv.F.which":"The front face is the one with the {c} center.","mv.B.cw":"Turn the back face so its top row slides left","mv.B.ccw":"Turn the back face so its top row slides right","mv.B.half":"Turn the back face twice","mv.B.which":"The back face is the one with the {c} center.","mv2.U":"The top layer is the top half of the cube.","mv2.R":"The right side is the right-hand half of the cube.","mv2.F":"The front face is the front half of the cube.","mv.halfTag":"½ turn · 180°","mv.quarterTag":"¼ turn · 90°","mv.subHalf":"\u003cb>A half turn:\u003c/b> two quarter turns in a row, so the side ends up upside-down from where it started. Either direction works.","mv.subFcw":"Like turning a steering wheel to the right. \u003cb>Just one quarter turn.\u003c/b>","mv.subFccw":"Like turning a steering wheel to the left. \u003cb>Just one quarter turn.\u003c/b>","mv.subB":"It's the side facing away from you. Reach around and turn it \u003cb>one quarter turn\u003c/b>, watching the top row.","mv.subQuarter":"\u003cb>Just one quarter turn\u003c/b>, so the side ends up sideways from where it started.","mv.backIcon":"BACK","solve.drag":"Drag the cube to peek at other sides","solve.working":"Working out the shortest way back…","solve.error":"Something went wrong while solving.","solve.noSolution":"\u003cb>We couldn't find a solution for these colors.\u003c/b>Please go back and double-check each side.","solve.hold2":"\u003cb>Keep holding your cube just like you are now\u003c/b>, the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name. The corner at the back, bottom left never moves, which makes it a handy anchor.","solve.hold3":"\u003cb>Keep holding your cube just like you are now: {f} facing you and {t} on top\u003c/b> ({r} on the right), the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name.","ready.top":{"one":"Ready? · {n} turn to go","other":"Ready? · {n} turns to go"},"ready.text":"Keep your cube exactly how you're holding it now.","ready.sub3":"{f} facing you and {t} on top, just like the last side you entered and the cube in the picture. Each turn will tell you which side to twist.","ready.sub2":"The same way as the last side you entered and the cube in the picture. Each turn will tell you which side to twist.","ready.go":"I'm holding it like this. Show me the first turn →","ready.goShort":"Show me the first turn →","turn.of":"Turn {i} of {n}","turn.more":"{n} more after this","turn.last":"Last turn!","turn.notation":"Cube notation","turn.back":"← Back","turn.again":"Show me again","turn.againShort":"Again","turn.doneLast":"Done, last turn ✓","turn.doneNext":"Done, next turn →","turn.next":"Next turn →","strip.all":"All {n} turns","strip.tap":"Tap one only if you want to jump to it","strip.jump":"Jump to turn {n}","badge.half":"Half turn · 180°","badge.quarter":"Quarter turn · 90°","badge.halfIntro":"Turn it twice. Watch for both turns","badge.ready":"Get ready…","badge.half1":"Turn 1 of 2, keep watching","badge.half2":"Turn 2 of 2","badge.one":"One turn","badge.of2":"of 2","badge.doneTwice":"Done: turned twice","badge.doneOnce":"Done: turned once","done.h":"Whew! All solved.","done.count":"Yours is one of \u003cb>\u003c/b> cubes solved with Whewbiks","done.already":"Good news: the colors you entered are already a solved cube. Nothing to do!","done.took":{"one":"That took {n} turn. Every side should now be one solid color.","other":"That took {n} turns. Every side should now be one solid color."},"done.review":"← Review last turn","done.again":"Solve another cube","demo.msg":"\u003cb>We filled in a pretend scrambled cube for you.\u003c/b>Flip through the six sides to see how it works, change any square you like, or jump straight to the answer.","demo.solve":"Find the solution →","help.q":"My cube doesn't match the picture","help.p1":"First, check you are still holding it the way shown at the top of this column. It is easy to drift.","help.p2":"If you made a wrong turn, press \u003cb>Back\u003c/b>, undo that turn on your cube, and try again. If you get lost, you can always \u003ca href=\"#\" id=\"re-enter\">enter the colors again\u003c/a> and get a fresh solution from wherever your cube is now.","scan.btn":"Scan this side with your camera","scan.opening":"Opening your camera…","scan.tip":"Fill the frame with the side facing you, straight on. The dots show the colors we see.","scan.stop":"Tap colors instead","scan.flip":"Switch camera","scan.go":"Use these colors","scan.turned":"I turned it","scan.top":"Top","scan.left":"Left","scan.right":"Right","scan.faces":"{c} faces the camera","scan.facesN":"Side {n} faces the camera","scan.keepR":"Keep {t} on top and {r} on the right.","scan.keepL":"Keep {t} on top and {r} on the left.","scan.keepSame":"Keep the same side on top.","scan.whenMatch":"When the dots match your cube, tap “Use these colors.”","scan.noBrowser":"Your browser can’t open the camera here. Tap the colors instead.","scan.blocked":"\u003cb>We couldn’t use your camera.\u003c/b>Your browser blocked it. You can allow the camera for this site in your browser settings and try again, or just tap the colors.","scan.noCamera":"\u003cb>We couldn’t find a camera.\u003c/b>No problem: tap a color, then tap the squares.","scan.glare":"Shiny glare on a square (yellow outline). Tilt the cube a little or move away from the light.","scan.offCenter":"The middle square looks {seen}. Turn your cube so {f} is in the middle, with {t} on top.","scan.saved":"Saved. Check the squares, then find your solution.","scan.allH":"All 6 sides scanned.","scan.fixed":{"one":"We double-checked the colors across the whole cube and fixed {n} square.","other":"We double-checked the colors across the whole cube and fixed {n} squares."},"scan.allBody":"Flip through the sides below to check them against your cube. Tap any square to fix it, then find your solution.","turnp.left":"Turn the whole cube to the left","turnp.leftM":"Turn the cube so the side on your left swings to the camera","turnp.tip":"Tip the top toward you","turnp.tipM":"Tip the top toward the camera","turnp.onceMore":"Turn it to the left once more","turnp.onceMoreM":"Turn it that way once more","turnp.twice":"Tip the cube toward you two times","turnp.twiceM":"Tip the top toward the camera two times","turnp.next":"Turn the cube to the next side","turnp.saved":"✓ Side {n} saved","turnp.thenR":"Then {f} faces the camera, with {t} on top and {r} on the right.","turnp.thenL":"Then {f} faces the camera, with {t} on top and {r} on the left.","turnp.follow":"Follow the little cube.","turnp.turnedBtn":"I turned it. Scan side {n}","turnp.tipColor":"Turn your cube so {c} faces the camera, then tap “I turned it.”","turnp.tipCube":"Turn your cube like the little cube shows, then tap “I turned it.”","footer":"Whewbiks · 3×3 solutions use Kociemba's two-phase algorithm (cube.js, MIT license), usually 20 turns or fewer. 2×2 solutions are the shortest possible, 11 turns or fewer."};
+window.WHEW_I18N=window.WHEW_I18N_EN;
 (() => {
 'use strict';
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 
 // ---------- Colors & faces ----------
+// ---------- Language ----------
+// The page's language comes from <html lang>. Each language build inlines its own strings (WHEW_I18N) and the
+// English ones (WHEW_I18N_EN) as a fallback. A string can be a plural object ({one, few, many, other}).
+const LANG = document.documentElement.lang || 'en';
+const DICT = window.WHEW_I18N || {}, EN = window.WHEW_I18N_EN || DICT;
+const PLURAL = (() => { try{ return new Intl.PluralRules(LANG); }catch(e){ return null; } })();
+function t(key, v){
+  v = v || {};
+  let s = DICT[key] != null ? DICT[key] : EN[key];
+  if(s == null) return key;
+  if(typeof s === 'object'){ const n = +v.n || 0; const c = PLURAL ? PLURAL.select(n) : (n === 1 ? 'one' : 'other'); s = s[c] != null ? s[c] : s.other; }
+  return s.replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m);
+}
+const SP_ = DICT['sent.sep'] != null ? DICT['sent.sep'] : ' '; // space between sentences (none in Chinese)
 const COLORS = {
-  W:{name:'White',  hex:'#FFFFFF', ink:'#1E2433'},
-  Y:{name:'Yellow', hex:'#FFD500', ink:'#1E2433'},
-  R:{name:'Red',    hex:'#C8102E', ink:'#fff'},
-  O:{name:'Orange', hex:'#FF6A13', ink:'#fff'},
-  B:{name:'Blue',   hex:'#0051BA', ink:'#fff'},
-  G:{name:'Green',  hex:'#009B48', ink:'#fff'},
+  W:{name:t('color.W'), hex:'#FFFFFF', ink:'#1E2433'},
+  Y:{name:t('color.Y'), hex:'#FFD500', ink:'#1E2433'},
+  R:{name:t('color.R'), hex:'#C8102E', ink:'#fff'},
+  O:{name:t('color.O'), hex:'#FF6A13', ink:'#fff'},
+  B:{name:t('color.B'), hex:'#0051BA', ink:'#fff'},
+  G:{name:t('color.G'), hex:'#009B48', ink:'#fff'},
 };
 const ORDER = ['W','Y','R','O','B','G'];
 const GRAY = '#A7ADB7';
 const CENTER = {U:'W', R:'R', F:'G', D:'Y', L:'O', B:'B'};
 const COLOR_TO_FACE = {W:'U', R:'R', G:'F', Y:'D', O:'L', B:'B'};
 const OFFSET = {U:0, R:9, F:18, D:27, L:36, B:45};
-const chip = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toLowerCase()}</span>`;
-const CHIP = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toUpperCase()}</span>`;
+const chip = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toLocaleLowerCase(LANG)}</span>`;
+const CHIP = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toLocaleUpperCase(LANG)}</span>`;
 
 let PAINT_ORDER = [];
 // Which cube: 3 (classic 3x3) or 2 (2x2 mini). E is that cube's model.
@@ -2955,8 +2977,8 @@ const holdMatrix = (f,t) => { const nf = NORMAL[COLOR_TO_FACE[f]], nt = NORMAL[C
 const opposite = (a,b) => { const x = NORMAL[COLOR_TO_FACE[a]], y = NORMAL[COLOR_TO_FACE[b]]; return x.every((v,i) => v === -y[i]); };
 const rightOf = (f,t) => CENTER[letterOf(cross(NORMAL[COLOR_TO_FACE[t]], NORMAL[COLOR_TO_FACE[f]]))];
 const colorAt = (P,v) => CENTER[letterOf(mulv(tr(P), v))];
-const lc = c => COLORS[c].name.toLowerCase();
-const cap = t => t[0].toUpperCase() + t.slice(1);
+const lc = c => COLORS[c].name.toLocaleLowerCase(LANG);
+const cap = x => x[0].toLocaleUpperCase(LANG) + x.slice(1);
 function buildOrder(){
   H = N === 3 ? holdMatrix(hold.f, hold.t) : I3;
   const rel = [I3, rotM(1,-90), rotM(1,-180), rotM(1,90), rotM(0,90), rotM(0,-90)];
@@ -2966,26 +2988,11 @@ function buildOrder(){
     const cells = [];
     for(let r=0;r<N;r++) for(let c=0;c<N;c++) cells.push(E.at(mulv(Pt,[coord(c),-coord(r),1]).map(x => Math.round(x) || 0), n.map(x => x || 0)));
     if(N === 2){
-      const T2 = [
-        [`Side 1: hold your cube with any side facing you`, `A side with some white on it is a good place to start. Remember which side is on top, then copy the side facing you.`],
-        [`Turn the whole cube to the left`, `The right side swings around to the front. Keep the same side on top.`],
-        [`Turn it left again`, `Same move as before. The top stays on top.`],
-        [`One more turn to the left`, `The top is still on top. After this side, we'll do the top and bottom.`],
-        [`Now the top side faces you`, `Turn left once more so side 1 faces you again, then tip the top of the cube toward you.`],
-        [`Last one! The bottom side faces you`, `Tip the cube toward you twice more, so the side that was on the bottom now faces you.`],
-      ][k];
-      return {pose:P, front:null, top:null, cells, title:T2[0], sub:T2[1]};
+      return {pose:P, front:null, top:null, cells, title:t('side2.' + k + '.t'), sub:t('side2.' + k + '.s')};
     }
     const front = colorAt(P,[0,0,1]), top = colorAt(P,[0,1,0]);
-    const T = [
-      [`Side 1: ${CHIP(front)} facing you, ${CHIP(top)} on top`, `Exactly the way you're holding it now. Copy the side that's facing you.`],
-      [`Turn the whole cube to the left so ${CHIP(front)} faces you`, `The right side swings around to the front. ${cap(lc(top))} stays on top.`],
-      [`Turn it left again so ${CHIP(front)} faces you`, `Same move as before. ${cap(lc(top))} is still on top.`],
-      [`One more turn to the left so ${CHIP(front)} faces you`, `${cap(lc(top))} is still on top. After this side, we'll do the top and bottom.`],
-      [`Now ${CHIP(front)} faces you, with ${CHIP(top)} on top`, `Turn left once more so ${lc(hold.f)} faces you again, then tip the top of the cube toward you. ${cap(lc(front))} ends up facing you and ${lc(top)} points up.`],
-      [`Last one! ${CHIP(front)} faces you, with ${CHIP(top)} on top`, `Tip the cube toward you twice more. ${cap(lc(front))} ends up facing you and ${lc(top)} points up.`],
-    ][k];
-    return {pose:P, front, top, cells, title:T[0], sub:T[1]};
+    const v = {F:CHIP(front), T:CHIP(top), front:lc(front), Front:cap(lc(front)), top:lc(top), Top:cap(lc(top)), first:lc(hold.f)};
+    return {pose:P, front, top, cells, title:t('side3.' + k + '.t', v), sub:t('side3.' + k + '.s', v)};
   });
   buildThumbs();
 }
@@ -3230,23 +3237,24 @@ function buildGrid(){
   grid.classList.toggle('g2', N === 2);
   for(let k=0;k<E.NN;k++){
     const b = document.createElement('button');
-    b.className = 'st'; b.dataset.k = k; b.innerHTML = '<span class="ghost"></span><span class="rm" title="Remove this color" aria-label="Remove this color"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>';
+    b.className = 'st'; b.dataset.k = k; b.innerHTML = '<span class="ghost"></span><span class="rm" title="' + t('paint.remove') + '" aria-label="' + t('paint.remove') + '"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>';
     grid.appendChild(b);
   }
 }
 buildGrid();
-palette.innerHTML = ORDER.map(c => `<button class="chip" data-c="${c}" title="${COLORS[c].name} (key ${c})"><span class="sw" style="background:${COLORS[c].hex}"></span><span class="nm">${COLORS[c].name}</span><span class="ct" data-ct="${c}">0/9</span></button>`).join('')
-  + `<button class="chip" data-c="X" title="Eraser (key X)"><span class="sw" style="background:${GRAY};color:#fff">?</span><span class="nm">Erase</span><span class="ct"><kbd>X</kbd></span></button>`;
-function buildThumbs(){ thumbs.innerHTML = PAINT_ORDER.map((s,i) => `<button class="thumb" data-i="${i}" title="Side ${i+1}"><span class="mini" style="grid-template-columns:repeat(${N},1fr)">${'<i></i>'.repeat(E.NN)}</span>${s.front ? COLORS[s.front].name : 'Side '+(i+1)}</button>`).join(''); }
+palette.innerHTML = ORDER.map(c => `<button class="chip" data-c="${c}" title="${t('paint.keyTitle', {name: COLORS[c].name, key: c})}"><span class="sw" style="background:${COLORS[c].hex}"></span><span class="nm">${COLORS[c].name}</span><span class="ct" data-ct="${c}">0/9</span></button>`).join('')
+  + `<button class="chip" data-c="X" title="${t('paint.eraserTitle')}"><span class="sw" style="background:${GRAY};color:#fff">?</span><span class="nm">${t('paint.erase')}</span><span class="ct"><kbd>X</kbd></span></button>`;
+function buildThumbs(){ thumbs.innerHTML = PAINT_ORDER.map((s,i) => `<button class="thumb" data-i="${i}" title="${t('paint.side', {n: i+1})}"><span class="mini" style="grid-template-columns:repeat(${N},1fr)">${'<i></i>'.repeat(E.NN)}</span>${s.front ? COLORS[s.front].name : t('paint.side', {n: i+1})}</button>`).join(''); }
 
 function setBrush(c){ brush = c; $$('.chip', palette).forEach(ch => ch.classList.toggle('sel', ch.dataset.c === c)); grid.style.setProperty('--brush', c==='X' ? GRAY : COLORS[c].hex); grid.classList.toggle('erasing', c==='X'); }
 
 function renderPaint(){
   const s = PAINT_ORDER[sideIdx], cells = s.cells;
-  $('#side-count').textContent = `Side ${sideIdx+1} of 6`;
+  $('#side-count').textContent = t('paint.sideCount', {n: sideIdx+1});
+  $('#side-count').dataset.side = sideIdx+1;
   $('#instr-title').innerHTML = s.title;
   $('#instr-sub').textContent = s.sub;
-  $('#hold-badges').innerHTML = s.front ? `<span>${chip(s.front)}&nbsp;facing you</span><span>${chip(s.top)}&nbsp;on top</span>` : '';
+  $('#hold-badges').innerHTML = s.front ? `<span>${t('paint.badgeFront', {c: chip(s.front)})}</span><span>${t('paint.badgeTop', {c: chip(s.top)})}</span>` : '';
   $('#hold-badges').hidden = !s.front;
   $$('.st', grid).forEach((b,k) => {
     const c = colors[cells[k]];
@@ -3255,7 +3263,7 @@ function renderPaint(){
     b.classList.toggle('center', k===CK());
     b.classList.toggle('bad', bad.has(cells[k]));
     b.classList.toggle('scanned', !!(Scan.data[cells[k]] && c && k !== CK()));
-    b.setAttribute('aria-label', k===CK() ? `Center: ${COLORS[c].name} (fixed)` : `Square ${k+1}: ${c ? COLORS[c].name : 'not set yet'}`);
+    b.setAttribute('aria-label', k===CK() ? t('paint.ariaCenter', {c: COLORS[c].name}) : t('paint.ariaSquare', {n: k+1, c: c ? COLORS[c].name : t('paint.notSet')}));
   });
   // counts
   const cnt = {}; ORDER.forEach(c => cnt[c] = 0); colors.forEach(c => c && cnt[c]++);
@@ -3272,9 +3280,9 @@ function renderPaint(){
   const nb = $('#next-side');
   const left = cells.filter(i => !colors[i]).length;
   nb.disabled = left > 0;
-  nb.title = left ? `Fill in the ${left} gray square${left>1?'s':''} first` : '';
-  nb.textContent = sideIdx === 5 ? 'Find my solution →' : 'Next side →';
-  $('#left-note').textContent = left ? `${left} square${left>1?'s':''} left to fill before you can go on` : 'This side is done ✓';
+  nb.title = left ? t('paint.fillFirst', {n: left}) : '';
+  nb.textContent = sideIdx === 5 ? t('paint.find') : t('paint.next');
+  $('#left-note').textContent = left ? t('paint.left', {n: left}) : t('paint.sideDone');
   $('#left-note').classList.toggle('ok', !left);
   $('#prev-side').style.visibility = sideIdx ? 'visible' : 'hidden';
   paintCube.state = colors.slice(); paintCube.paint();
@@ -3319,7 +3327,7 @@ palette.addEventListener('click', e => { const ch = e.target.closest('.chip'); i
 thumbs.addEventListener('click', e => { const t = e.target.closest('.thumb'); if(t) goSide(+t.dataset.i); });
 $('#prev-side').onclick = () => goSide(sideIdx-1);
 $('#next-side').onclick = () => { if(sideIdx < 5) { hideMsg(); goSide(sideIdx+1); } else checkAndSolve(); };
-$('#undo').onclick = () => { if(undoStack.length){ colors = undoStack.pop(); renderPaint(); save(); } else toast('Nothing to undo'); };
+$('#undo').onclick = () => { if(undoStack.length){ colors = undoStack.pop(); renderPaint(); save(); } else toast(t('paint.nothingUndo')); };
 $('#clear-side').onclick = () => { snapshot(); const o = PAINT_ORDER[sideIdx].cells; for(let k=0;k<E.NN;k++) if(k!==CK()){ colors[o[k]] = null; delete Scan.data[o[k]]; } renderPaint(); save(); };
 document.addEventListener('keydown', e => {
   if(e.target.closest && e.target.closest('input,textarea')) return;
@@ -3336,20 +3344,22 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function msg(kind, html){ const m = $('#paint-msg'); m.className = 'msg ' + kind; m.innerHTML = html; m.hidden = false; }
+// key: a language-independent name for the message (analytics reads it from data-key).
+function msg(kind, html, key){ const m = $('#paint-msg'); m.className = 'msg ' + kind; m.dataset.key = key || ''; m.innerHTML = html; m.hidden = false; }
 function hideMsg(){ $('#paint-msg').hidden = true; }
 
 function checkAndSolve(){
   bad = new Set();
   const missing = PAINT_ORDER.map((s,i) => s.cells.some(j => !colors[j]) ? i : -1).filter(i=>i>=0);
   if(missing.length){
-    msg('warn', `<b>A few squares are still gray.</b>Finish ${missing.map(i=>'side '+(i+1)+(PAINT_ORDER[i].front ? ' ('+lc(PAINT_ORDER[i].front)+')' : '')).join(', ')} first.`);
+    msg('warn', t('chk.missing', {list: missing.map(i => PAINT_ORDER[i].front ? t('chk.sideColor', {n: i+1, c: lc(PAINT_ORDER[i].front)}) : t('chk.sideN', {n: i+1})).join(t('list.sep'))}), 'missing_squares');
     goSide(missing[0]); return;
   }
   const cnt = {}; ORDER.forEach(c => cnt[c] = 0); colors.forEach(c => cnt[c]++);
   const off = ORDER.filter(c => cnt[c] !== E.NN);
   if(off.length){
-    msg('warn', `<b>The color counts don't add up yet.</b>A ${N}×${N} cube has exactly ${E.NN} squares of each color, but you have ${off.map(c=>`${cnt[c]} ${COLORS[c].name.toLowerCase()}`).join(', ')}. ${off.includes('R')&&off.includes('O') ? 'Red and orange are easy to mix up, especially in dim light. ' : ''}${off.includes('W')&&off.includes('Y') ? 'White and yellow can look alike, too. ' : ''}Look at the counts under each color to spot the extra one.`);
+    msg('warn', t('chk.counts', {size: N + '×' + N, nn: E.NN, list: off.map(c => t('chk.countItem', {n: cnt[c], c: lc(c)})).join(t('list.sep')),
+      ro: off.includes('R') && off.includes('O') ? t('chk.redOrange') + SP_ : '', wy: off.includes('W') && off.includes('Y') ? t('chk.whiteYellow') + SP_ : ''}), 'color_count');
     renderPaint(); return;
   }
   if(N === 2) return checkAndSolve2();
@@ -3361,10 +3371,10 @@ function checkAndSolve(){
       problems.forEach(p => p.facelets.forEach(i => bad.add(i)));
       const first = Math.min(...[...bad].map(i => PAINT_ORDER.findIndex(s => s.cells.includes(i))));
       const kind = pieceIssue.kind.includes('orner') ? 'corner' : 'edge';
-      msg('warn', `<b>Some squares can't all be right.</b>The highlighted squares form a ${kind} piece whose colors don't exist together on a real cube (or that piece shows up twice). One of them was most likely tapped with the wrong color. Check the red-outlined squares against your cube. The little side previews show which sides to look at.`);
+      msg('warn', t(kind === 'corner' ? 'chk.badCorner' : 'chk.badEdge'), 'impossible_piece');
       goSide(first); return;
     }
-    msg('warn', `<b>So close!</b>Every color is accounted for, but this exact arrangement can't be solved. That usually means one corner or edge has two of its colors swapped, or a side was copied while holding the cube a different way. Flip through each side once more and compare it with your cube. If the cube was ever taken apart or had stickers peeled off, it may have been put back together wrong.`);
+    msg('warn', t('chk.close3'), 'unsolvable_arrangement');
     renderPaint(); return;
   }
   hideMsg(); renderPaint();
@@ -3388,11 +3398,11 @@ function checkAndSolve2(){
   if(problems.length){
     problems.forEach(p => p.facelets.forEach(j => bad.add(toPaint[j])));
     const first = Math.min(...[...bad].map(i => PAINT_ORDER.findIndex(s => s.cells.includes(i))));
-    msg('warn', `<b>Some squares can't all be right.</b>The highlighted squares form a corner whose colors don't exist together on a real cube (or that corner shows up twice). One of them was most likely tapped with the wrong color. Check the red-outlined squares against your cube. The little side previews show which sides to look at.`);
+    msg('warn', t('chk.badCorner2'), 'impossible_piece');
     goSide(first); return;
   }
   if(co.reduce((a,b)=>a+b,0) % 3){
-    msg('warn', `<b>So close!</b>Every color is accounted for, but this exact arrangement can't be solved. That usually means one corner was entered with its colors in the wrong order, or a side was copied while holding the cube a different way. Flip through each side once more and compare it with your cube. If the cube was ever taken apart, a corner may have been put back twisted.`);
+    msg('warn', t('chk.close2'), 'unsolvable_arrangement');
     renderPaint(); return;
   }
   hideMsg(); renderPaint();
@@ -3406,24 +3416,16 @@ solveCube.fixed = true; solveCube.cube.style.transition = 'none';
 let moves = [], before = [], mIdx = 0, solvedState = null;
 const card = $('#move-card');
 
-const DESC = {
-  R:{name:'right side', c:'R', cw:'Turn the right side up, away from you', ccw:'Turn the right side down, toward you'},
-  L:{name:'left side', c:'O', cw:'Turn the left side down, toward you', ccw:'Turn the left side up, away from you'},
-  U:{name:'top layer', c:'W', cw:'Turn the top layer to the left', ccw:'Turn the top layer to the right'},
-  D:{name:'bottom layer', c:'Y', cw:'Turn the bottom layer to the right', ccw:'Turn the bottom layer to the left'},
-  F:{name:'front face', c:'G', cw:'Turn the front face clockwise', ccw:'Turn the front face counter-clockwise'},
-  B:{name:'back face', c:'B', cw:'Turn the back face so its top row slides left', ccw:'Turn the back face so its top row slides right'},
-};
+// Each turn in words: mv.<face>.cw / .ccw / .half, and which side that is (by its center color, or on a 2x2 by position).
 function describe(m, color){
-  const d = DESC[m[0]], half = m[1]==='2', prime = m[1]==="'";
-  const cap = d.name[0].toUpperCase() + d.name.slice(1);
-  let text = half ? `Turn the ${d.name} twice<span class="twice half">½ turn · 180°</span>` : `${prime ? d.ccw : d.cw}<span class="twice">¼ turn · 90°</span>`;
-  let sub = color ? `The ${d.name} is the one with the ${chip(color)} center. ` : (N === 2 ? `The ${d.name} is the ${m[0]==='U' ? 'top' : m[0]==='R' ? 'right-hand' : 'front'} half of the cube. ` : '');
-  if(half) sub += '<b>A half turn:</b> two quarter turns in a row, so the side ends up upside-down from where it started. Either direction works.';
-  else if(m[0]==='F') sub += prime ? 'Like turning a steering wheel to the left. <b>Just one quarter turn.</b>' : 'Like turning a steering wheel to the right. <b>Just one quarter turn.</b>';
-  else if(m[0]==='B') sub += 'It\'s the side facing away from you. Reach around and turn it <b>one quarter turn</b>, watching the top row.';
-  else sub += '<b>Just one quarter turn</b>, so the side ends up sideways from where it started.';
-  return {text, sub, cap};
+  const f = m[0], half = m[1]==='2', prime = m[1]==="'";
+  let text = half ? `${t('mv.' + f + '.half')}<span class="twice half">${t('mv.halfTag')}</span>` : `${t('mv.' + f + (prime ? '.ccw' : '.cw'))}<span class="twice">${t('mv.quarterTag')}</span>`;
+  let sub = color ? t('mv.' + f + '.which', {c: chip(color)}) + SP_ : (N === 2 ? t('mv2.' + f) + SP_ : '');
+  if(half) sub += t('mv.subHalf');
+  else if(f==='F') sub += t(prime ? 'mv.subFccw' : 'mv.subFcw');
+  else if(f==='B') sub += t('mv.subB');
+  else sub += t('mv.subQuarter');
+  return {text, sub};
 }
 function icon(m){
   const f = m[0], half = m[1]==='2', prime = m[1]==="'";
@@ -3445,7 +3447,7 @@ function icon(m){
     B: prime ? A(22,xl,92,xl) : A(98,xl,28,xl),
   };
   arrow = dirMap[f];
-  return `<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>${cells.join('')}${arrow}${half ? '<g><rect x="70" y="84" width="46" height="30" rx="10" fill="#B4231B"/><text x="93" y="105" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">×2</text></g>' : '<g><rect x="70" y="84" width="46" height="30" rx="10" fill="var(--ink)"/><text x="93" y="105" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">×1</text></g>'}${f==='B' ? '<text x="60" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent)" font-family="system-ui">BACK</text>' : ''}</svg>`;
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>${cells.join('')}${arrow}${half ? '<g><rect x="70" y="84" width="46" height="30" rx="10" fill="#B4231B"/><text x="93" y="105" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">×2</text></g>' : '<g><rect x="70" y="84" width="46" height="30" rx="10" fill="var(--ink)"/><text x="93" y="105" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">×1</text></g>'}${f==='B' ? `<text x="60" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent)" font-family="system-ui">${t('mv.backIcon')}</text>` : ''}</svg>`;
 }
 
 async function startSolve(letters){
@@ -3462,7 +3464,7 @@ async function startSolve(letters){
   started = false;
   $('#turn-badge').hidden = true;
   solveCube.setState(startColors);
-  card.innerHTML = `<div class="loading"><div class="spinner"></div>Working out the shortest way back…</div>`;
+  card.innerHTML = `<div class="loading"><div class="spinner"></div>${t('solve.working')}</div>`;
   const solvedLetters = E.FACES.map(f => f.repeat(E.NN)).join('');
   if(letters === solvedLetters){ moves = []; before = [startColors.slice()]; mIdx = 0; return renderDone(true); }
   let sol;
@@ -3470,10 +3472,10 @@ async function startSolve(letters){
     if(N === 3) sol = await Solver.solve(letters);
     else { await new Promise(r => setTimeout(r, 60)); sol = Solver2.solve(letters.split('')).join(' '); }
   }
-  catch(err){ card.innerHTML = `<div class="msg warn"><b>Something went wrong while solving.</b>${String(err.message||err)}</div>`; return; }
+  catch(err){ card.innerHTML = `<div class="msg warn"><b>${t('solve.error')}</b>${String(err.message||err)}</div>`; return; }
   moves = sol.trim().split(/\s+/).filter(Boolean);
   const check = E.apply(letters.split(''), moves).join('');
-  if(check !== solvedLetters){ card.innerHTML = `<div class="msg warn"><b>We couldn't find a solution for these colors.</b>Please go back and double-check each side.</div>`; return; }
+  if(check !== solvedLetters){ card.innerHTML = `<div class="msg warn">${t('solve.noSolution')}</div>`; return; }
   before = [startColors.slice()];
   moves.forEach((m,i) => before.push(E.apply(before[i], [m])));
   mIdx = 0; renderReady();
@@ -3481,21 +3483,25 @@ async function startSolve(letters){
 let started = false;
 function renderHoldbar(){
   $('.holdbar .mini-cube').style.display = N === 3 ? '' : 'none';
-  if(N === 2){ $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now</b>, the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name. The corner at the back, bottom left never moves, which makes it a handy anchor.`; return; }
-  const f = colorAt(SP,[0,0,1]), t = colorAt(SP,[0,1,0]), r = colorAt(SP,[1,0,0]);
-  $('#mc-top').setAttribute('fill', COLORS[t].hex); $('#mc-front').setAttribute('fill', COLORS[f].hex); $('#mc-right').setAttribute('fill', COLORS[r].hex);
-  $('#holdtext').innerHTML = `<b>Keep holding your cube just like you are now: ${chip(f)} facing you and ${chip(t)} on top</b> (${chip(r)} on the right), the same as the cube in the picture. Don't turn the whole cube. Only turn the side we name.`;
+  if(N === 2){ $('#holdtext').innerHTML = t('solve.hold2'); return; }
+  const f = colorAt(SP,[0,0,1]), tp = colorAt(SP,[0,1,0]), r = colorAt(SP,[1,0,0]);
+  $('#mc-top').setAttribute('fill', COLORS[tp].hex); $('#mc-front').setAttribute('fill', COLORS[f].hex); $('#mc-right').setAttribute('fill', COLORS[r].hex);
+  $('#holdtext').innerHTML = t('solve.hold3', {f: chip(f), t: chip(tp), r: chip(r)});
 }
+// Switching language mid-solve: the new page picks up at the same turn (see the handoff at boot).
+let pendingTurn = null;
 function renderReady(){
+  if(pendingTurn != null && pendingTurn < moves.length){ mIdx = pendingTurn; pendingTurn = null; started = true; renderMove(false); return; }
+  pendingTurn = null;
   $('#turn-count').hidden = true;
   $('#strip-card').hidden = true;
-  const f = N === 3 && colorAt(SP,[0,0,1]), t = N === 3 && colorAt(SP,[0,1,0]);
+  const f = N === 3 && colorAt(SP,[0,0,1]), tp = N === 3 && colorAt(SP,[0,1,0]);
   card.innerHTML = `
-    <div class="move-top"><span>Ready? · ${moves.length} turns to go</span></div>
-    <div class="move-text" style="margin-top:12px">Keep your cube exactly how you're holding it now.</div>
-    <div class="move-sub">${N === 3 ? `${chip(f)} facing you and ${chip(t)} on top, just like` : 'The same way as'} the last side you entered and the cube in the picture. Each turn will tell you which side to twist.</div>
+    <div class="move-top" data-total="${moves.length}"><span>${t('ready.top', {n: moves.length})}</span></div>
+    <div class="move-text" style="margin-top:12px">${t('ready.text')}</div>
+    <div class="move-sub">${N === 3 ? t('ready.sub3', {f: chip(f), t: chip(tp)}) : t('ready.sub2')}</div>
     <div class="solve-actions">
-      <button class="btn primary grow" id="r-go"><span class="lg">I'm holding it like this. Show me the first turn →</span><span class="sm">Show me the first turn →</span></button>
+      <button class="btn primary grow" id="r-go"><span class="lg">${t('ready.go')}</span><span class="sm">${t('ready.goShort')}</span></button>
     </div>`;
   $('#r-go').onclick = beginSolve;
 }
@@ -3504,18 +3510,18 @@ function renderMove(animate){
   if(mIdx >= moves.length) return renderDone(false);
   const m = moves[mIdx], um = N === 3 ? userMove(m) : m, d = describe(um, N === 3 ? CENTER[m[0]] : null);
   card.innerHTML = `
-    <div class="counter"><div class="counter-main">Turn <b>${mIdx+1}</b> of ${moves.length}</div><div class="counter-side"><span>${moves.length-mIdx-1 ? (moves.length-mIdx-1)+' more after this' : 'Last turn!'}</span><span class="notation" title="Cube notation">${um}</span></div></div>
+    <div class="counter"><div class="counter-main" data-i="${mIdx+1}" data-n="${moves.length}">${t('turn.of', {i: `<b>${mIdx+1}</b>`, n: moves.length})}</div><div class="counter-side"><span>${moves.length-mIdx-1 ? t('turn.more', {n: moves.length-mIdx-1}) : t('turn.last')}</span><span class="notation" title="${t('turn.notation')}">${um}</span></div></div>
     <div class="move-row"><div class="move-icon">${icon(um)}</div><div><div class="move-text">${d.text}</div><div class="move-sub">${d.sub}</div></div></div>
     <div class="progress"><i style="width:${(mIdx/moves.length*100).toFixed(1)}%"></i></div>
     <div class="solve-actions">
-      <button class="btn" id="m-back" ${mIdx===0?'disabled style="opacity:.4"':''}>← Back</button>
-      <button class="btn" id="m-again" aria-label="Show me again">↻ <span class="lg">Show me again</span><span class="sm">Again</span></button>
-      <button class="btn primary grow" id="m-next">${mIdx === moves.length-1 ? 'Done, last turn ✓' : '<span class="lg">Done, next turn →</span><span class="sm">Next turn →</span>'}</button>
+      <button class="btn" id="m-back" ${mIdx===0?'disabled style="opacity:.4"':''}>${t('turn.back')}</button>
+      <button class="btn" id="m-again" aria-label="${t('turn.again')}">↻ <span class="lg">${t('turn.again')}</span><span class="sm">${t('turn.againShort')}</span></button>
+      <button class="btn primary grow" id="m-next">${mIdx === moves.length-1 ? t('turn.doneLast') : `<span class="lg">${t('turn.doneNext')}</span><span class="sm">${t('turn.next')}</span>`}</button>
     </div>
     `;
   const sc = $('#strip-card'); sc.hidden = false;
-  sc.innerHTML = `<div class="strip-head"><b>All ${moves.length} turns</b><span>Tap one only if you want to jump to it</span></div>
-    <div class="strip">${moves.map((x,i)=>`<button data-i="${i}" class="${i<mIdx?'done':i===mIdx?'now':''}" title="Jump to turn ${i+1}"><small>${i+1}</small>${N === 3 ? userMove(x) : x}</button>`).join('')}</div>`;
+  sc.innerHTML = `<div class="strip-head"><b>${t('strip.all', {n: moves.length})}</b><span>${t('strip.tap')}</span></div>
+    <div class="strip">${moves.map((x,i)=>`<button data-i="${i}" class="${i<mIdx?'done':i===mIdx?'now':''}" title="${t('strip.jump', {n: i+1})}"><small>${i+1}</small>${N === 3 ? userMove(x) : x}</button>`).join('')}</div>`;
   $('#m-back').onclick = prevMove; $('#m-next').onclick = nextMove; $('#m-again').onclick = () => playCurrent();
   $$('.strip button', sc).forEach(b => b.onclick = () => { mIdx = +b.dataset.i; renderMove(true); });
   if(animate) playCurrent(); else solveCube.setState(before[mIdx]);
@@ -3529,14 +3535,15 @@ function playCurrent(){
   const half = m[1]==='2';
   badge.hidden = false;
   badge.className = 'turn-badge' + (half ? ' half' : '');
-  badge.innerHTML = half ? '<b>Half turn · 180°</b><span>Turn it twice. Watch for both turns</span>' : '<b>Quarter turn · 90°</b><span>Get ready…</span>';
+  const HB = `<b>${t('badge.half')}</b>`, QB = `<b>${t('badge.quarter')}</b>`;
+  badge.innerHTML = half ? `${HB}<span>${t('badge.halfIntro')}</span>` : `${QB}<span>${t('badge.ready')}</span>`;
   const count = $('#turn-count'); count.hidden = !half; count.className = 'turn-count'; count.innerHTML = '<span>×2</span><small>180°</small>';
   playTimer = setTimeout(() => solveCube.animateFull(m, (i,n) => {
-    badge.innerHTML = n===2 ? `<b>Half turn · 180°</b><span>Turn ${i} of 2${i===1 ? ', keep watching' : ''}</span>` : '<b>Quarter turn · 90°</b><span>One turn</span>';
-    if(n===2){ count.innerHTML = `<span>${i}</span><small>of 2</small>`; count.className = 'turn-count'; void count.offsetWidth; count.className = 'turn-count pop'; }
+    badge.innerHTML = n===2 ? `${HB}<span>${t(i === 1 ? 'badge.half1' : 'badge.half2')}</span>` : `${QB}<span>${t('badge.one')}</span>`;
+    if(n===2){ count.innerHTML = `<span>${i}</span><small>${t('badge.of2')}</small>`; count.className = 'turn-count'; void count.offsetWidth; count.className = 'turn-count pop'; }
   }).then(ok => {
     if(!ok) return;
-    badge.innerHTML = half ? '<b>Half turn · 180°</b><span>Done: turned twice</span>' : '<b>Quarter turn · 90°</b><span>Done: turned once</span>';
+    badge.innerHTML = half ? `${HB}<span>${t('badge.doneTwice')}</span>` : `${QB}<span>${t('badge.doneOnce')}</span>`;
     if(half){ count.innerHTML = '<span>✓</span><small>180°</small>'; }
   }), 600);
 }
@@ -3549,14 +3556,14 @@ function renderDone(already){
   $('#turn-badge').hidden = true;
   solveCube.setState(E.apply(before[0], moves));
   try{ localStorage.removeItem(storeKey()); }catch(e){}
-  card.innerHTML = `<div class="celebrate">
+  card.innerHTML = `<div class="celebrate" data-already="${already ? 'yes' : 'no'}" data-turns="${moves.length}">
     <div style="font-size:48px">🎉</div>
-    <h2>Whew! All solved.</h2>
-    <p class="solved-count" hidden>Yours is one of <b></b> cubes solved with Whewbiks</p>
-    <p>${already ? 'Good news: the colors you entered are already a solved cube. Nothing to do!' : `That took ${moves.length} turns. Every side should now be one solid color.`}</p>
+    <h2>${t('done.h')}</h2>
+    <p class="solved-count" hidden>${t('done.count')}</p>
+    <p>${already ? t('done.already') : t('done.took', {n: moves.length})}</p>
     <div class="solve-actions" style="justify-content:center">
-      ${moves.length ? '<button class="btn" id="d-back">← Review last turn</button>' : ''}
-      <button class="btn primary" id="d-new">Solve another cube</button>
+      ${moves.length ? `<button class="btn" id="d-back">${t('done.review')}</button>` : ''}
+      <button class="btn primary" id="d-new">${t('done.again')}</button>
     </div></div>`;
   if($('#d-back')) $('#d-back').onclick = () => { mIdx = moves.length-1; renderMove(true); };
   $('#d-new').onclick = () => { colors = blank(); undoStack = []; bad = new Set(); startHold(); };
@@ -3582,7 +3589,8 @@ function startPaint(fresh){
 }
 $('#go').onclick = () => startHold();
 $$('[data-pick]').forEach(b => b.onclick = () => { setType(+b.dataset.pick); heroLoop(); });
-$('#resume').onclick = () => { isDemo = false; const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); };
+function resume(){ isDemo = false; const d = load(); if(!d || (N === 3 && (!d.hold || d.hold.f !== 'W'))){ startHold(); return false; } colors = d.colors; if(N === 3) hold = d.hold; buildOrder(); startPaint(false); return true; }
+$('#resume').onclick = resume;
 $('#demo').onclick = () => {
   isDemo = true; Scan.reset();
   const all = ['U','R','F','D','L','B'].flatMap(f => [f, f+"'", f+'2']);
@@ -3593,7 +3601,7 @@ $('#demo').onclick = () => {
   colors = E.apply(solved, scr); undoStack = [];
   hold = {f:'W', t:'B'}; buildOrder();
   startPaint(false); goSide(0);
-  msg('info', `<b>We filled in a pretend scrambled cube for you.</b>Flip through the six sides to see how it works, change any square you like, or jump straight to the answer.<br><button class="btn primary small" id="demo-solve">Find the solution →</button>`);
+  msg('info', `${t('demo.msg')}<br><button class="btn primary small" id="demo-solve">${t('demo.solve')}</button>`, 'demo');
   $('#demo-solve').onclick = checkAndSolve;
 };
 $('#home').onclick = () => { $('#resume').hidden = !hasProgress(load()); show('start'); };
@@ -3616,11 +3624,11 @@ function renderHold(){
   $$('#screen-hold .pick').forEach(p => $$('.swatch', p).forEach(b => b.classList.toggle('sel', pick[p.dataset.slot] === b.dataset.c)));
   const m = $('#hold-msg'); let ok = false, html = '';
   if(pick.f && pick.t){
-    if(pick.f === pick.t) html = `The front and top can't both be ${lc(pick.f)}. Every middle square is a different color.`;
-    else if(opposite(pick.f, pick.t)) html = `${cap(lc(pick.f))} and ${lc(pick.t)} are on opposite sides of the cube, so they can't be the front and the top at the same time. Take another look at the top.`;
+    if(pick.f === pick.t) html = t('hold.same', {c: lc(pick.f)});
+    else if(opposite(pick.f, pick.t)) html = t('hold.opposite', {A: cap(lc(pick.f)), a: lc(pick.f), b: lc(pick.t)});
     else {
       const exp = rightOf(pick.f, pick.t);
-      if(pick.r && pick.r !== exp) html = `With ${chip(pick.f)} facing you and ${chip(pick.t)} on top, the middle square on the right should be ${chip(exp)}. Take another look. Make sure you're checking the right-hand side, not the left.`;
+      if(pick.r && pick.r !== exp) html = t('hold.wrongRight', {f: chip(pick.f), t: chip(pick.t), r: chip(exp)});
       else if(pick.r) ok = true;
     }
   }
@@ -3676,7 +3684,7 @@ const Scan = (() => {
     return {top, right};
   }
   const rightColor = s => N === 3 ? colorAt(s.pose, [1,0,0]) : null;
-  const sideWord = () => mirror ? 'left' : 'right'; // a mirrored preview shows the cube's right side on the left
+  const sideWord = () => mirror ? 'left' : 'right'; // a mirrored preview shows the cube's right side on the left (a key: scan.left / scan.right)
   function renderEdges(){
     const s = PAINT_ORDER[sideIdx]; if(!s) return;
     const {top, right} = edgeCells(s.pose);
@@ -3686,9 +3694,9 @@ const Scan = (() => {
     tr_.innerHTML = (mirror ? top.slice().reverse() : top).map(st).join('');
     rr.innerHTML = right.map(st).join('');
     const rc = rightColor(s);
-    $('#scan-top-lab').innerHTML = s.top ? `Top${chip(s.top)}` : 'Top';
-    $('#scan-right-lab').innerHTML = rc ? `${cap(sideWord())}${chip(rc)}` : cap(sideWord());
-    $('#scan-face').innerHTML = s.front ? `${chip(s.front)} faces the camera` : `Side ${sideIdx + 1} faces the camera`;
+    $('#scan-top-lab').innerHTML = s.top ? `${t('scan.top')}${chip(s.top)}` : t('scan.top');
+    $('#scan-right-lab').innerHTML = rc ? `${t('scan.' + sideWord())}${chip(rc)}` : t('scan.' + sideWord());
+    $('#scan-face').innerHTML = s.front ? t('scan.faces', {c: chip(s.front)}) : t('scan.facesN', {n: sideIdx + 1});
     net.classList.toggle('mirror', mirror);
     tipKey = '';
   }
@@ -3699,8 +3707,8 @@ const Scan = (() => {
   function normalTip(){
     const s = PAINT_ORDER[sideIdx], rc = rightColor(s);
     setTip('n' + sideIdx + mirror, (s.top && rc
-      ? `Keep ${chip(s.top)} on top and ${chip(rc)} on the ${sideWord()}. `
-      : 'Keep the same side on top. ') + 'When the dots match your cube, tap “Use these colors.”');
+      ? t(mirror ? 'scan.keepL' : 'scan.keepR', {t: chip(s.top), r: chip(rc)}) + SP_
+      : t('scan.keepSame') + SP_) + t('scan.whenMatch'));
   }
 
   // ----- Between sides: which way to turn the cube, shown on a small cube -----
@@ -3708,12 +3716,12 @@ const Scan = (() => {
   function turnPlan(from, to){
     const A = PAINT_ORDER[from], B = PAINT_ORDER[to], P0 = PAINT_ORDER[0].pose;
     // With a selfie camera or webcam the side being read points away from you, so name moves by the camera.
-    const left = mirror ? 'Turn the cube so the side on your left swings to the camera' : 'Turn the whole cube to the left';
-    const tip = mirror ? 'Tip the top toward the camera' : 'Tip the top toward you';
+    const left = t(mirror ? 'turnp.leftM' : 'turnp.left');
+    const tip = t(mirror ? 'turnp.tipM' : 'turnp.tip');
     if(to === from + 1 && to <= 3) return { steps: [left], poses: [A.pose, B.pose] };
-    if(to === 4 && from === 3) return { steps: [mirror ? 'Turn it that way once more' : 'Turn it to the left once more', tip], poses: [A.pose, P0, B.pose] };
-    if(to === 5 && from === 4) return { steps: [mirror ? 'Tip the top toward the camera two times' : 'Tip the cube toward you two times'], poses: [A.pose, roundM(mul(rotM(0,180), P0)), B.pose] };
-    return { steps: ['Turn the cube to the next side'], poses: [A.pose, B.pose] };
+    if(to === 4 && from === 3) return { steps: [t(mirror ? 'turnp.onceMoreM' : 'turnp.onceMore'), tip], poses: [A.pose, P0, B.pose] };
+    if(to === 5 && from === 4) return { steps: [t(mirror ? 'turnp.twiceM' : 'turnp.twice')], poses: [A.pose, roundM(mul(rotM(0,180), P0)), B.pose] };
+    return { steps: [t('turnp.next')], poses: [A.pose, B.pose] };
   }
   async function playTurn(poses, tok){
     const lis = $$('li', $('#turn-steps')), multi = lis.length > 1;
@@ -3734,21 +3742,21 @@ const Scan = (() => {
   function showTurn(from, to){
     const plan = turnPlan(from, to), B = PAINT_ORDER[to];
     turning = true; const tok = ++turnTok;
-    $('#turn-saved').textContent = `✓ Side ${from + 1} saved`;
+    $('#turn-saved').textContent = t('turnp.saved', {n: from + 1});
     const ol = $('#turn-steps');
     ol.classList.toggle('multi', plan.steps.length > 1);
-    ol.innerHTML = plan.steps.map(t => `<li class="on">${t}</li>`).join('');
+    ol.innerHTML = plan.steps.map(x => `<li class="on">${x}</li>`).join('');
     const rc = rightColor(B);
     $('#turn-next').innerHTML = B.front
-      ? `Then ${CHIP(B.front)} faces the camera, with ${CHIP(B.top)} on top and ${CHIP(rc)} on the ${sideWord()}.`
-      : (to <= 3 ? 'Keep the same side on top.' : 'Follow the little cube.');
+      ? t(mirror ? 'turnp.thenL' : 'turnp.thenR', {f: CHIP(B.front), t: CHIP(B.top), r: CHIP(rc)})
+      : (to <= 3 ? t('scan.keepSame') : t('turnp.follow'));
     turnBox.hidden = false;
     if(!turnCube) turnCube = new Cube3D($('#cube-turn'), {pitch: 24, yaw: -34, n: N});
     else if(turnCube.n !== N) turnCube.build(N);
     turnCube.resize(); turnCube.state = colors.slice(); turnCube.paint();
     $('#scan-go').hidden = true; turnedBtn.hidden = false;
-    turnedBtn.textContent = `I turned it. Scan side ${to + 1}`;
-    setTip('t' + to, B.front ? `Turn your cube so ${chip(B.front)} faces the camera, then tap “I turned it.”` : 'Turn your cube like the little cube shows, then tap “I turned it.”');
+    turnedBtn.textContent = t('turnp.turnedBtn', {n: to + 1});
+    setTip('t' + to, B.front ? t('turnp.tipColor', {c: chip(B.front)}) : t('turnp.tipCube'));
     playTurn(plan.poses, tok);
   }
   function endTurn(){
@@ -3766,18 +3774,17 @@ const Scan = (() => {
     buildOverlay(); renderEdges(); normalTip();
   }
   async function start(){
-    if(!can){ toast('Your browser can’t open the camera here. Tap the colors instead.'); return; }
+    if(!can){ toast(t('scan.noBrowser')); return; }
     document.body.classList.add('scanning');
-    $('#scan').hidden = false; $('#scan-wait').hidden = false; $('#scan-wait').textContent = 'Opening your camera…';
+    $('#scan').hidden = false; $('#scan-wait').hidden = false; $('#scan-wait').textContent = t('scan.opening');
     $('#scan-go').disabled = true; buildOverlay(); hist = []; live = null; offCenter = 0;
     endTurn(); renderEdges(); normalTip();
     try{
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
     }catch(e){
       stop();
-      msg('warn', e && e.name === 'NotAllowedError'
-        ? '<b>We couldn’t use your camera.</b>Your browser blocked it. You can allow the camera for this site in your browser settings and try again, or just tap the colors.'
-        : '<b>We couldn’t find a camera.</b>No problem: tap a color, then tap the squares.');
+      const blocked = e && e.name === 'NotAllowedError';
+      msg('warn', t(blocked ? 'scan.blocked' : 'scan.noCamera'), blocked ? 'camera_blocked' : 'no_camera');
       return;
     }
     if(!document.body.classList.contains('scanning')){ stream.getTracks().forEach(t => t.stop()); stream = null; return; }
@@ -3846,8 +3853,8 @@ const Scan = (() => {
       const alike = {R:'O', O:'R', W:'Y', Y:'W'};
       offCenter = seen !== side.front && alike[side.front] !== seen ? offCenter + 1 : 0;
     }
-    if(glare) setTip('g', 'Shiny glare on a square (yellow outline). Tilt the cube a little or move away from the light.', true);
-    else if(offCenter >= 8) setTip('c' + seen + sideIdx, `The middle square looks ${lc(seen)}. Turn your cube so ${chip(side.front)} is in the middle, with ${chip(side.top)} on top.`, true);
+    if(glare) setTip('g', t('scan.glare'), true);
+    else if(offCenter >= 8) setTip('c' + seen + sideIdx, t('scan.offCenter', {seen: lc(seen), f: chip(side.front), t: chip(side.top)}), true);
     else normalTip();
     $('#scan-go').disabled = hist.length < 3; // a few steady frames first, so a snap right after turning isn't blurry
   }
@@ -3875,7 +3882,7 @@ const Scan = (() => {
       const from = sideIdx;
       goSide(from + 1);
       showTurn(from, from + 1);
-    } else { stop(); toast('Saved. Check the squares, then find your solution.'); }
+    } else { stop(); toast(t('scan.saved')); }
   }
   const allScanned = () => PAINT_ORDER.every(s => s.cells.every((i, k) => k === CK() || data[i]));
 
@@ -3889,7 +3896,7 @@ const Scan = (() => {
     let changed = 0;
     idx.forEach((i, n) => { if(colors[i] !== fixed[n]){ colors[i] = fixed[n]; changed++; } });
     renderPaint(); save();
-    msg('info', `<b>All 6 sides scanned.</b>${changed ? `We double-checked the colors across the whole cube and fixed ${changed} square${changed > 1 ? 's' : ''}. ` : ''}Flip through the sides below to check them against your cube. Tap any square to fix it, then find your solution.<br><button class="btn primary small" id="scan-solve">Find my solution →</button>`);
+    msg('info', `<b>${t('scan.allH')}</b>${changed ? t('scan.fixed', {n: changed}) + SP_ : ''}${t('scan.allBody')}<br><button class="btn primary small" id="scan-solve">${t('paint.find')}</button>`, 'scan_all_sides');
     $('#scan-solve').onclick = checkAndSolve;
   }
 
@@ -3913,7 +3920,7 @@ const SolvedCounter = (() => {
   const live = /(^|\.)whewbiks\.com$/.test(location.hostname);
   function render(v){
     if(typeof v !== 'number' || v < SHOW_AT) return;
-    $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString('en-US'); });
+    $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString(LANG); });
   }
   function call(path){
     if(!live || !window.fetch) return;
@@ -3959,13 +3966,24 @@ const mqPhone = matchMedia('(max-width: 860px)');
 function placeThumbs(){ const t = $('#thumbs'); (mqPhone.matches ? $('.workbench') : $('.instr')).appendChild(t); }
 (mqPhone.addEventListener ? mqPhone.addEventListener('change', placeThumbs) : mqPhone.addListener(placeThumbs)); placeThumbs();
 
-window.__whew = { order: () => PAINT_ORDER, userMove: m => userMove(m), type: () => N };
+window.__whew = { order: () => PAINT_ORDER, userMove: m => userMove(m), type: () => N, lang: LANG,
+  // What the language picker hands to the page in the new language, so the visitor carries on where they were.
+  state: () => ({ screen, n: N, demo: isDemo, side: sideIdx, turn: screen === 'solve' && started ? mIdx : null }) };
 // boot
 (() => {
   setType(hashType() === 2 ? 2 : 3);
   clearHash();
   show('start');
   Solver.start();
+  let h = null;
+  try{ h = JSON.parse(sessionStorage.getItem('whewbiks-handoff')); sessionStorage.removeItem('whewbiks-handoff'); }catch(e){}
+  if(!h || !/^(hold|paint|solve)$/.test(h.screen)) return;
+  if(h.n === 2 || h.n === 3) setType(h.n);
+  if(h.screen === 'hold'){ startHold(); return; }
+  if(!hasProgress(load()) || !resume()) return;
+  isDemo = !!h.demo;
+  if(h.side >= 0 && h.side <= 5) goSide(h.side);
+  if(h.screen === 'solve' && !PAINT_ORDER.some(s => s.cells.some(j => !colors[j]))){ pendingTurn = h.turn; checkAndSolve(); }
 })();
 })();
 

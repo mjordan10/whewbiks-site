@@ -8,7 +8,16 @@ The repo root is the live site (GitHub Pages, branch `main`, custom domain from 
 | `node _build/build-blog.js` | After adding or editing a post in `_build/posts/`. Rebuilds /blog/, the audience pages, feed.xml and sitemap.xml. |
 | `node _build/build-site.js` | After changing the solver (`_build/solver.html`), topic pages (`content.js`), shared layout (`lib.js`) or CSS. Rebuilds the home page, topic pages, 404, robots, icons and sitemap. Run build-blog.js after it. |
 
-The solver itself is developed elsewhere (project files `whewbiks/src`, built with `build.js`). To ship a new solver, copy its built index.html to `_build/solver.html` and run both builds.
+The solver itself is developed elsewhere (project files `whewbiks/src`, built with `build.js`). To ship a new solver, copy its built `dist/index.html` to `_build/solver.html` and `dist/i18n/*.html` to `_build/solver-i18n/`, then run both builds.
+
+## Languages
+The solver page exists in the 10 most spoken languages (Ethnologue 2025): English at `/`, and `/zh/ /hi/ /es/ /ar/ /fr/ /bn/ /pt/ /ru/ /id/`. Guides and the blog stay English.
+- Solver texts: `whewbiks/src/i18n/<code>.js` in project files (one key per text, English in `en.js`). A missing key falls back to English and the build warns. Arabic is right to left (`dir="rtl"`); the cube, grids and camera view stay left to right.
+- The page around the solver (title, description, the "Whew" line, how it works, FAQ, footer): `_build/i18n-home.js`. English stays in `build-site.js`.
+- Picker, flags, the "view in your language?" bar and hreflang links: `_build/i18n.js`. The picker is plain links, on every page (solver header and the site header). Picking a language on the solver carries the visitor's place (side, or turn while solving) to the new page. Nothing redirects automatically.
+- Every language version carries hreflang links to all 10 plus x-default (`/`). The sitemap picks the language pages up on its own.
+- Analytics: all languages report into the same GA4 property. `site_language` is pushed with the page facts and sent with every event; picking a language sends `language_select` (language_selected, link_location: picker or suggest_bar). The solver is read through language-free data attributes, so its events fire the same in every language.
+- New language: add `src/i18n/<code>.js` in the solver, add it to `LANGS` and `UI` in `i18n.js` (with a flag in `FLAGS`), and add its home text to `i18n-home.js`.
 
 Never delete `CNAME` (whewbiks.com) or `.nojekyll`.
 
