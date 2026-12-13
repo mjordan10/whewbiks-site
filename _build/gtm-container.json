@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-12-13 00:53:05",
+  "exportTime": "2026-12-13 06:19:42",
   "containerVersion": {
     "accountId": "0",
     "containerId": "0",
@@ -735,7 +735,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete|language_select)$"
+                "value": "^(internal_link_click|rss_click|faq_open|scroll_depth|article_complete|language_select|affiliate_click)$"
               }
             ]
           }

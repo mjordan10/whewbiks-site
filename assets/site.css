@@ -76,6 +76,15 @@ a{color:var(--accent);font-weight:600}
 .site-head .btn.small{white-space:nowrap}
 @media (max-width:600px){.site-head .lang-pick .caret{display:none}.site-head .lang-pick>summary{padding:5px 8px;gap:4px}}
 @media (max-width:420px){.site-head .btn.small{padding:9px 10px;font-size:13px}.site-head .logo{font-size:20px;gap:7px}.site-head .logo-mark{width:30px;height:30px}.head-right{gap:6px}}
+/* Amazon affiliate links (shop.js) */
+.aff-note{font-size:.85rem;color:var(--muted,#5b6470);background:#fff;border-radius:10px;padding:8px 12px;margin:10px 0 18px;border:1px dashed #cfd6dd}
+.shop-box{background:#fff;border-radius:18px;padding:16px 20px;margin:24px 0;box-shadow:var(--shadow);border-top:4px solid #FFD500}
+.shop-box .shop-h{margin:0 0 8px}
+.shop-box ul{margin:0;padding-left:20px}
+.shop-box li{margin:0 0 10px}
+.shop-box li span{color:var(--muted,#5b6470);font-size:.92rem}
+.shop-box .shop-note{margin:6px 0 0;font-size:.82rem;color:var(--muted,#5b6470)}
+.amz-mark{font-size:.75em;color:var(--muted,#5b6470);white-space:nowrap}
 
 .lang-pick{position:relative;flex:none}
 .lang-pick>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;background:var(--card,#fff);border-radius:999px;padding:6px 12px 6px 9px;box-shadow:var(--shadow);font-weight:700;font-size:14px;color:var(--ink);user-select:none;min-height:36px}

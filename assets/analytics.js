@@ -62,6 +62,10 @@
     var href = a.getAttribute('href') || '';
     var url;
     try { url = new URL(href, location.href); } catch (err) { return; }
+    if (a.hasAttribute('data-amz')) { // Amazon affiliate links (shop.js): which pick, where on the page
+      send('affiliate_click', { link_text: a.getAttribute('data-amz'), link_location: a.closest('.shop-box') ? 'shop_box' : 'inline', link_url: location.pathname });
+      return;
+    }
     if (url.origin !== location.origin) return; // outbound links: GA4 enhanced measurement records these
     var area = linkArea(a);
     if (/^#(3x3|2x2)$/.test(url.hash) && url.pathname === '/') {
