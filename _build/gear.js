@@ -41,7 +41,7 @@ const PRODUCTS = [
     why: "It's the real thing, in the box people recognize, and it's sold almost everywhere. Perfect when the gift itself is part of the fun.",
     know: "It's slower and stiffer than a speed cube and has no magnets, so it's easier to overshoot a turn. For learning or practice, the MoYu above is easier on the hands." },
   { id: 'yj_mgc_2x2', name: 'YJ MGC 2×2', badge: 'Best for small hands', bestFor: 'Younger kids, first-timers who want a quick win', price: 'about $17 to $21', type: '2×2, magnetic',
-    amazon: 'YJ MGC 2x2 magnetic',
+    amazon: 'YJ MGC 2x2 magnetic', asin: 'B07QL8L3XF', // Michael opened this listing and confirmed it, Dec 13 2026
     why: 'A 2×2 has only corners, so it feels much less overwhelming, and it fits small hands. It turns light and smooth, and Whewbiks solves any 2×2 in 11 turns or fewer.',
     know: 'Cubers rate the YJ MGC as a solid 2×2 at a fair price. Once 2×2 feels easy, a 3×3 is the natural next step.' },
   { id: 'qiyi_m_pro', name: 'QiYi M Pro 3×3', badge: 'Also great', bestFor: 'A second choice if the MoYu is sold out', price: 'about $16', type: '3×3, magnetic',
