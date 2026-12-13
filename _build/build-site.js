@@ -4,6 +4,7 @@
 const L = require('./lib.js');
 const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today, gtmHead, gtmBody, analyticsScript } = L;
 const { PAGES, FAQ_CORE, HOWTO_USE } = require('./content.js');
+const I18N = require('./i18n.js'), HOMES = require('./i18n-home.js');
 const TODAY = today();
 
 const APP = {
@@ -103,33 +104,77 @@ const homeCss = `
 .faq details p{margin:0 0 14px}
 .site-foot{border-top:1.5px solid var(--line);margin-top:10px;padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 .site-foot p{margin:6px auto;max-width:720px}
+.foot-label{font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}.foot-label .flag{border-radius:2px}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:14px}
 .foot-links a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
 .foot-links a:hover{color:var(--accent)}
 @media (max-width:860px){.seo-cards{grid-template-columns:1fr}.seo{font-size:16px}}
+@media (max-width:860px){header.top .lang-pick{order:2}}
+@media (max-width:600px){header.top .lang-pick .caret{display:none}header.top .lang-pick>summary{padding:5px 8px;gap:4px;min-height:34px}header.top .cube-switch button{padding:7px 11px}header.top{gap:8px}}
+@media (max-width:400px){header.top .logo{font-size:20px;gap:6px}header.top .logo-mark{width:28px;height:28px}header.top{gap:6px}}
 @media (max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1.brand-h1{order:-2;margin-bottom:4px}.hero-scene{order:-1;margin-bottom:8px}}
 `;
 
-function buildHome(html) {
-  const must = (re, what) => { if (!re.test(html)) throw new Error('home: ' + what + ' not found'); };
-  must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(HOME.title)}</title>`);
+// The same solver page in another language: what the home page says around the solver, from i18n-home.js.
+function homeContentFor(lang) {
+  const H = HOMES[lang], en = I18N.byCode.en;
+  return `
+    <section class="seo" aria-labelledby="seo-how">
+      <p class="seo-summary">${H.summary}</p>
+      <h2 id="seo-how">${H.howH}</h2>
+      <ol class="seo-steps">
+        ${H.steps.map(([b, t], i) => `<li id="step-${i + 1}"><b>${b}</b> ${t}</li>`).join('\n        ')}
+      </ol>
+      <h2>${H.whyH}</h2>
+      <ul>
+        ${H.why.map(t => `<li>${t}</li>`).join('\n        ')}
+      </ul>
+      <h2>${H.faqH}</h2>
+      ${faqHtml(H.faq).replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>')}
+    </section>`;
+}
+function footerFor(lang) {
+  const F = HOMES[lang].foot;
+  return `<footer class="site-foot">
+  <p class="foot-label">${F.guides} <span aria-hidden="true">${I18N.flagSvg('en')}</span></p>
+  <nav aria-label="${esc(F.guides)}" class="foot-links" lang="en">${L.NAV.map(([h, t]) => `<a href="${h}" hreflang="en">${t}</a>`).join('')}<a href="/blog/feed.xml">RSS</a></nav>
+  <p>${F.about}</p>
+  <p class="tm" lang="en">Not affiliated with Rubik's Brand Ltd. Rubik's Cube® is a registered trademark of Rubik's Brand Ltd., used here only to describe the puzzle.</p>
+  <p class="tm">${F.tm}</p>
+  <p>© ${today().slice(0, 4)} Whewbiks</p>
+</footer>`;
+}
+
+// lang: 'en' for the main home page at /, or a language code for /<code>/ (solver built in that language).
+function buildHome(html, lang = 'en') {
+  const L1 = I18N.byCode[lang], H = lang === 'en' ? HOME : HOMES[lang];
+  const url = ORIGIN + L1.path;
+  const must = (re, what) => { if (!re.test(html)) throw new Error(`home (${lang}): ${what} not found`); };
+  must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(H.title)}</title>`);
   html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
   must(/<meta name="description"[^>]*>/, 'description');
-  const graph = [ORG, WEBSITE, APP,
-    { '@type': 'WebPage', '@id': ORIGIN + '/#page', url: ORIGIN + '/', name: HOME.title, description: HOME.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, dateModified: TODAY },
-    faqLd(FAQ_CORE), howtoLd(HOWTO_USE, ORIGIN + '/')];
-  html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: HOME.title, desc: HOME.desc, url: ORIGIN + '/' }) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
-  must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + '</style>');
-  must(/<meta charset="utf-8">\n?/, 'charset'); html = html.replace(/<meta charset="utf-8">\n?/, () => '<meta charset="utf-8">\n' + gtmHead({ page_type: 'solver', content_group: 'Solver' }));
+  const page = { '@type': 'WebPage', '@id': url + '#page', url, name: H.title, description: H.desc, inLanguage: L1.tag, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, dateModified: TODAY };
+  const graph = lang === 'en'
+    ? [ORG, WEBSITE, { ...APP, availableLanguage: I18N.LANGS.map(l => l.tag) }, page, faqLd(FAQ_CORE), howtoLd(HOWTO_USE, ORIGIN + '/')]
+    : [ORG, WEBSITE, page, { ...faqLd(H.faq), inLanguage: L1.tag }];
+  html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: H.title, desc: H.desc, url, locale: L1.locale }) + '\n' + I18N.hreflangLinks(ORIGIN) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
+  must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + I18N.pickerCss + '</style>');
+  must(/<meta charset="utf-8">\n?/, 'charset'); html = html.replace(/<meta charset="utf-8">\n?/, () => '<meta charset="utf-8">\n' + gtmHead({ page_type: 'solver', content_group: 'Solver', site_language: lang }));
   must(/<\/head>/, '/head'); html = html.replace('</head>', () => analyticsScript() + '</head>');
   must(/<body[^>]*>\n?/, 'body'); html = html.replace(/<body[^>]*>\n?/, m => m.replace(/\n?$/, '\n') + gtmBody());
+  // The language picker sits in the solver's header, after the 3x3 / 2x2 switch.
+  must(/(<div class="cube-switch"[\s\S]*?<\/div>)/, 'cube switch');
+  html = html.replace(/(<div class="cube-switch"[\s\S]*?<\/div>)/, m => m + '\n    ' + I18N.pickerHtml(lang));
   must(/<h1>[\s\S]*?<\/h1>/, 'h1');
-  html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1 class="brand-h1"><em>Whew</em><span class="h1-sub">Your place to quickly solve a Rubik's Cube without algorithms.</span></h1>`);
+  html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1 class="brand-h1"><em>Whew</em><span class="h1-sub">${lang === 'en' ? "Your place to quickly solve a Rubik's Cube without algorithms." : H.h1sub}</span></h1>`);
   must(/(<section class="how">[\s\S]*?<\/section>)/, 'how section');
-  html = html.replace(/(<section class="how">[\s\S]*?<\/section>)/, (m) => m + homeContent);
+  html = html.replace(/(<section class="how">[\s\S]*?<\/section>)/, (m) => m + (lang === 'en' ? homeContent : homeContentFor(lang)));
   must(/<footer>[\s\S]*?<\/footer>/, 'footer');
-  html = html.replace(/<footer>[\s\S]*?<\/footer>/, () => footerHtml());
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error('home must have exactly one h1');
+  html = html.replace(/<footer>[\s\S]*?<\/footer>/, () => lang === 'en' ? footerHtml() : footerFor(lang));
+  must(/<\/body>/, '/body'); html = html.replace('</body>', () => I18N.pickerScript(lang) + '\n</body>');
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`home (${lang}) must have exactly one h1`);
+  const want = `<html lang="${L1.tag}"`;
+  if (!html.startsWith('<!DOCTYPE html>\n' + want)) throw new Error(`home (${lang}): expected ${want}`);
   return html;
 }
 
@@ -144,6 +189,7 @@ const page404 = layout({ title: 'Page not found | Whewbiks', desc: "We couldn't 
 // ---------- write ----------
 const w = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
 w('index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver.html'), 'utf8')));
+for (const l of I18N.LANGS) if (l.code !== 'en') w(l.code + '/index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver-i18n', l.code + '.html'), 'utf8'), l.code));
 for (const p of PAGES) w(p.path.replace(/^\//, '') + 'index.html', pageHtml(p));
 w('404.html', page404);
 w('llms.txt', `# Whewbiks
@@ -159,9 +205,13 @@ ${PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')
 
 ## Blog
 - [Whewbiks blog](${ORIGIN}/blog/): guides for beginners, parents and intermediate solvers
+
+## Languages
+The solver is available in ${I18N.LANGS.length} languages (guides and blog are in English):
+${I18N.LANGS.map(l => `- [${l.en} (${l.name})](${ORIGIN}${l.path})`).join('\n')}
 `);
 
-w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8'));
+w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8') + I18N.pickerCss);
 w('assets/analytics.js', fs.readFileSync(path.join(__dirname, 'analytics.js'), 'utf8'));
 w('CNAME', 'whewbiks.com\n');
 w('.nojekyll', '');

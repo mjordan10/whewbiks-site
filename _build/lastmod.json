@@ -1,106 +1,142 @@
 {
  "/2x2-solver/": {
-  "hash": "32141751fb4a82d78991d98cfb8f29afeb2dffab",
-  "date": "2026-12-12"
+  "hash": "df3769938d89e6a70a2fa432b314cb1811990962",
+  "date": "2026-12-13"
+ },
+ "/ar/": {
+  "hash": "1ae6bc7046c6e86b5b5e36e9c2048b26f6a0170b",
+  "date": "2026-12-13"
  },
  "/beginners/": {
-  "hash": "d2dc1c928e7df1906036a06391dba8b8f4328393",
-  "date": "2026-12-12"
+  "hash": "1c6b571390faffe76b65336c94e35d4637643c57",
+  "date": "2026-12-13"
  },
  "/blog/2-look-oll-for-beginners/": {
-  "hash": "c336eed3bfb2bc3efb8bd457e53e3fd7297a22bf",
-  "date": "2026-12-12"
+  "hash": "2e3d2dcc8b4840577b6cbec21ea61d292561768e",
+  "date": "2026-12-13"
  },
  "/blog/2-look-pll-last-layer-faster/": {
-  "hash": "2b99e780e278588756c7882acd9ec339b0e3231f",
-  "date": "2026-12-12"
+  "hash": "65cfe2540ea2e3a1e925e7004f056552613f9603",
+  "date": "2026-12-13"
  },
  "/blog/beginners/": {
-  "hash": "576d1758163972618cc96004fb22b8743c33b075",
-  "date": "2026-12-12"
+  "hash": "3ff8c5d46237f8a78cb34a490d196ea3dd6be483",
+  "date": "2026-12-13"
  },
  "/blog/easiest-way-to-solve-a-rubiks-cube-for-kids/": {
-  "hash": "f548ffaa80569a643b2d96f72fc2ec5bf1eacff6",
-  "date": "2026-12-12"
+  "hash": "11270a408ef95bd7100c481abbeab68b94a4a387",
+  "date": "2026-12-13"
  },
  "/blog/first-rubiks-cube-solve-what-to-expect/": {
-  "hash": "1fa2cba3877f50ae5c4d5a230477f4d79d6d0db5",
-  "date": "2026-12-12"
+  "hash": "61b61ce184956aecc13bd63278abe8e51b0bda88",
+  "date": "2026-12-13"
  },
  "/blog/": {
-  "hash": "3b9efe64304c9fef6c35dc602711c54ce56ad0cf",
-  "date": "2026-12-12"
+  "hash": "2a4995e1b0bf55d34cf687724300dda940e04508",
+  "date": "2026-12-13"
  },
  "/blog/intermediate/": {
-  "hash": "d9f633af463b054a76c56b6ca9bc4b98ee60351b",
-  "date": "2026-12-12"
+  "hash": "caea8cacef98bfb88912aa3d41d8b254a97d8964",
+  "date": "2026-12-13"
  },
  "/blog/my-kid-scrambled-their-rubiks-cube/": {
-  "hash": "eb20ec3b886af49059f569b296456a0b93a34390",
-  "date": "2026-12-12"
+  "hash": "c9c647bfc8a38be94152de723934d3530433e461",
+  "date": "2026-12-13"
  },
  "/blog/parents/": {
-  "hash": "de95297786adddd57f7c9b9586e0c57d9c7d0827",
-  "date": "2026-12-12"
+  "hash": "ef7e54eb68e346c7af5026a955f41c149081ec20",
+  "date": "2026-12-13"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
-  "hash": "0c94d86ecba090a2d85752b020a8ecd11fe342f4",
-  "date": "2026-12-12"
+  "hash": "6be49d0f811ade337654d2529a0ebd7178e4a4f7",
+  "date": "2026-12-13"
  },
  "/blog/rubiks-cube-notation-explained/": {
-  "hash": "bab9131be0557c71467cf11380673c6d85100fb1",
-  "date": "2026-12-12"
+  "hash": "a5fe9f0db0fdbe237a60fb452a3040b5d39bcba8",
+  "date": "2026-12-13"
  },
  "/blog/rubiks-cube-pieces-centers-edges-corners/": {
-  "hash": "e3333af403f39505f539e57c3280d265af0056e8",
-  "date": "2026-12-12"
+  "hash": "aabb5848e16ae7e64e3561526a21d47a9986da7a",
+  "date": "2026-12-13"
  },
  "/blog/rubiks-cube-red-orange-white-yellow-mix-ups/": {
-  "hash": "ed78fb4c16db034396dc073368072b76a63d7a41",
-  "date": "2026-12-12"
+  "hash": "98842db425a81c95678d77caeb29555945cf9076",
+  "date": "2026-12-13"
  },
  "/blog/rubiks-cube-stuck-hard-to-turn/": {
-  "hash": "e6a6b6ff0b598074a902b60335bd1cfe7a3fc344",
-  "date": "2026-12-12"
+  "hash": "9f3dd7a0b5208ada8996f7ef9a583146fcab2003",
+  "date": "2026-12-13"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
-  "hash": "5296d3d320579a0954472f69c69dc224ed3c07cf",
-  "date": "2026-12-12"
+  "hash": "7b25fe17827f8ae83f46068d44bdebbc5a0f27ba",
+  "date": "2026-12-13"
  },
  "/blog/took-rubiks-cube-apart-put-back-together/": {
-  "hash": "065ff430516aacc1d5ca0010c84dde3e867630d7",
-  "date": "2026-12-12"
+  "hash": "653bbb9e64ed08b5a84a580828d935b9c18b6513",
+  "date": "2026-12-13"
+ },
+ "/bn/": {
+  "hash": "b346a36488e4e06aaa9ccb057e5b26d75f206868",
+  "date": "2026-12-13"
+ },
+ "/es/": {
+  "hash": "ce9baca94d63598a498a3a4b6fc6da23de1cd1e6",
+  "date": "2026-12-13"
  },
  "/faq/": {
-  "hash": "cda5489579e0fbf2dea4f55171083965ed0dd5c8",
-  "date": "2026-12-12"
+  "hash": "c92cf4631b20115bad6e4f7644086a31f3c1a1ad",
+  "date": "2026-12-13"
+ },
+ "/fr/": {
+  "hash": "1f39103db0c7ac6208218a00d002fa47ad48a204",
+  "date": "2026-12-13"
+ },
+ "/hi/": {
+  "hash": "4dc7f2ef30d772b892e57a4658e9090ca005a4e9",
+  "date": "2026-12-13"
  },
  "/how-to-solve-a-rubiks-cube/": {
-  "hash": "deadcb84917b9ab735ce2532c44ed873f8f3af1c",
-  "date": "2026-12-12"
+  "hash": "4d583cf331f568b68944126d7a9cce65dc9e3fcc",
+  "date": "2026-12-13"
+ },
+ "/id/": {
+  "hash": "40ea7a7ccd3df414795d03928eeb5f410b627994",
+  "date": "2026-12-13"
  },
  "/": {
-  "hash": "b43a0f426ebe7ffde6e2888f8b7d04800eacbe69",
+  "hash": "1ba3d539c5afd678c13503d52ca4393d7d01eafb",
+  "date": "2026-12-13"
+ },
+ "/pt/": {
+  "hash": "104458eac65ebfaac3e7c03f9babcc0fe3f46f96",
   "date": "2026-12-13"
  },
  "/reset-rubiks-cube/": {
-  "hash": "1a39caeb861b6fa549b4d43925242b8f2d97ff0d",
-  "date": "2026-12-12"
+  "hash": "c5ca9d7093a3fa0af45bb3664a5ce6d1fb381633",
+  "date": "2026-12-13"
+ },
+ "/ru/": {
+  "hash": "db5aa1805fb1a45f807fd84d647a479fda0ea30f",
+  "date": "2026-12-13"
  },
  "/rubiks-cube-for-kids/": {
-  "hash": "733b645ade275cc7c29f76554fce42a1392b2643",
-  "date": "2026-12-12"
+  "hash": "b738e628a1ff331de8db701866b65fb896021ad8",
+  "date": "2026-12-13"
  },
  "/rubiks-cube-for-parents/": {
-  "hash": "db200bef670522f5b2ce19223cbe714609e93f11",
-  "date": "2026-12-12"
+  "hash": "addfced1e9cd69108472907e93cb18585d5145b6",
+  "date": "2026-12-13"
  },
  "/rubiks-cube-solver-no-algorithms/": {
-  "hash": "923b886840d57084393f409a2aacc9d6a796f23d",
-  "date": "2026-12-12"
+  "hash": "f21e585667ebaaa8687ae3d1930ae6e64756dde8",
+  "date": "2026-12-13"
  },
  "/solve-scrambled-rubiks-cube/": {
-  "hash": "433fdbd7fa35b955397f16d760c6b9e0155a4967",
-  "date": "2026-12-12"
+  "hash": "17653d0cb90f5799035f224a8aad7dab8d97960c",
+  "date": "2026-12-13"
+ },
+ "/zh/": {
+  "hash": "8c4f5bfba19cb2e775f4c98c62a64dcc3f5cd4c4",
+  "date": "2026-12-13"
  }
 }
