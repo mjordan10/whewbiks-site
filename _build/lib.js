@@ -30,6 +30,20 @@ const NAV = [['/', 'Solver'], ...TOPICS, ['/blog/', 'Blog']];
 // ---------- Analytics: Google Tag Manager, which sends to GA4 ----------
 // Put the container ID here (GTM-XXXXXXX) and rebuild. Empty = no tags on any page.
 const GTM_ID = 'GTM-W9ZNTX6B';
+// Don't count our own visits. Sets window.whewbiksNoTrack, which keeps GTM (so GA4), analytics.js and the
+// solve counter off, when either:
+// - the browser is automated (Playwright, Puppeteer, Selenium set navigator.webdriver; headless Chrome, Lighthouse):
+//   Claude's tests, screenshots and the daily funnel check never count;
+// - this browser opted out: open any page with ?notrack once (stored in localStorage and a cookie, refreshed on
+//   every visit since Safari drops script-set storage after 7 days without a visit). ?track turns counting back on.
+// Either link shows a short note saying what happened, then the ?notrack/?track is taken out of the address bar.
+const NO_TRACK = `<script>(function(w,d){var K='whewbiks_notrack',q=w.location.search,m=/[?&](no)?track(=[^&]*)?(&|$)/.exec(q),off=false,n=w.navigator||{};
+function set(on){try{on?w.localStorage.setItem(K,'1'):w.localStorage.removeItem(K)}catch(e){}d.cookie=K+'='+(on?'1;max-age=34560000':';max-age=0')+';path=/;SameSite=Lax'+(w.location.protocol=='https:'?';Secure':'')}
+if(m)set(!!m[1]);try{off=w.localStorage.getItem(K)=='1'}catch(e){}off=off||/(^|; )whewbiks_notrack=1/.test(d.cookie);if(off&&!m)set(true);
+if(off||n.webdriver||/HeadlessChrome|Headless|Lighthouse|PhantomJS|Puppeteer|Playwright/i.test(n.userAgent||''))w.whewbiksNoTrack=true;
+if(m){try{var u=new URL(w.location.href);u.searchParams.delete('notrack');u.searchParams.delete('track');w.history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+d.addEventListener('DOMContentLoaded',function(){var b=d.createElement('div');b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#0E7C6B;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:center;cursor:pointer';
+b.textContent=m[1]?'Done! Your visits on this browser won\\u2019t be counted in Whewbiks analytics.':'Done! Your visits on this browser are counted in Whewbiks analytics again.';b.onclick=function(){b.remove()};d.body.appendChild(b);setTimeout(function(){b.remove()},8000)})}})(window,document);</script>`;
 // Page facts every event carries (sent to GTM before the container loads). No personal data.
 // site_language: the page's language (en, es, zh...). Every language reports into the same GA4 property; this is
 // what reports filter by. GTM sends it with every event (see make-gtm-container.js).
@@ -37,8 +51,9 @@ function gtmHead(page = {}) {
   if (!GTM_ID) return '';
   const ctx = Object.fromEntries(Object.entries({ site_language: 'en', ...page }).filter(([, v]) => v != null && v !== ''));
   return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push(${JSON.stringify(ctx).replace(/</g, '\\u003c')});</script>
+${NO_TRACK}
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
+<script>if(!window.whewbiksNoTrack)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
 <!-- End Google Tag Manager -->
 `;
 }

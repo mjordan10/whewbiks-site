@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"site_language":"fr","page_type":"solver","content_group":"Solver"});</script>
+<script>(function(w,d){var K='whewbiks_notrack',q=w.location.search,m=/[?&](no)?track(=[^&]*)?(&|$)/.exec(q),off=false,n=w.navigator||{};
+function set(on){try{on?w.localStorage.setItem(K,'1'):w.localStorage.removeItem(K)}catch(e){}d.cookie=K+'='+(on?'1;max-age=34560000':';max-age=0')+';path=/;SameSite=Lax'+(w.location.protocol=='https:'?';Secure':'')}
+if(m)set(!!m[1]);try{off=w.localStorage.getItem(K)=='1'}catch(e){}off=off||/(^|; )whewbiks_notrack=1/.test(d.cookie);if(off&&!m)set(true);
+if(off||n.webdriver||/HeadlessChrome|Headless|Lighthouse|PhantomJS|Puppeteer|Playwright/i.test(n.userAgent||''))w.whewbiksNoTrack=true;
+if(m){try{var u=new URL(w.location.href);u.searchParams.delete('notrack');u.searchParams.delete('track');w.history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+d.addEventListener('DOMContentLoaded',function(){var b=d.createElement('div');b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#0E7C6B;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:center;cursor:pointer';
+b.textContent=m[1]?'Done! Your visits on this browser won\u2019t be counted in Whewbiks analytics.':'Done! Your visits on this browser are counted in Whewbiks analytics again.';b.onclick=function(){b.remove()};d.body.appendChild(b);setTimeout(function(){b.remove()},8000)})}})(window,document);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W9ZNTX6B');</script>
+<script>if(!window.whewbiksNoTrack)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W9ZNTX6B');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Résoudre un Rubik's Cube étape par étape, sans algorithme | Whewbiks</title>
@@ -4037,12 +4044,13 @@ const Scan = (() => {
 })();
 
 // ---------- Cubes-solved counter ----------
-// Counts real finished solves (not the pretend cube) on whewbiks.com only. It sends no cube data, just +1.
+// Counts real finished solves (not the pretend cube) on whewbiks.com only, never from tests or opted-out browsers. It sends no cube data, just +1.
 // The number stays hidden until it reaches SHOW_AT. Free counter service: abacus.jasoncameron.dev (no cookies).
 let isDemo = false, counted = false;
 const SolvedCounter = (() => {
   const API = 'https://abacus.jasoncameron.dev', KEY = 'whewbiks-com/cubes-solved', SHOW_AT = 10000;
-  const live = /(^|\.)whewbiks\.com$/.test(location.hostname);
+  // whewbiksNoTrack: set in the page head for automated browsers (tests) and for the owner's ?notrack opt-out.
+  const live = /(^|\.)whewbiks\.com$/.test(location.hostname) && !window.whewbiksNoTrack;
   function render(v){
     if(typeof v !== 'number' || v < SHOW_AT) return;
     $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString(LANG); });
