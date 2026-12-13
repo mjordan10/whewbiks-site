@@ -6,7 +6,7 @@
 // data-affiliate-placeholder so they're easy to find. Every affiliate link gets rel="sponsored nofollow" and
 // data-affiliate (the program) + data-product, which analytics.js sends as the affiliate_click event.
 const AFFILIATE = {
-  amazonTag: '', // Amazon Associates tracking ID, like whewbiks-20
+  amazonTag: 'whewbiks-20', // Amazon Associates tracking ID, like whewbiks-20
 };
 // Amazon's Operating Agreement doesn't allow showing Amazon prices that weren't fetched live from its API,
 // so pages show typical prices from US cube shops, with the date they were checked, never Amazon's.
@@ -14,18 +14,23 @@ const AFFILIATE = {
 const L = require('./lib.js');
 const { ORIGIN, SOLVE3, SOLVE2, esc } = L;
 
-const amazonLink = q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q) + (AFFILIATE.amazonTag ? '&tag=' + encodeURIComponent(AFFILIATE.amazonTag) : '');
+// A product with an asin links to its exact Amazon page; otherwise the link is an Amazon search for p.amazon.
+const amazonLink = p => {
+  const tag = AFFILIATE.amazonTag ? encodeURIComponent(AFFILIATE.amazonTag) : '';
+  if (p.asin) return 'https://www.amazon.com/dp/' + p.asin + (tag ? '?tag=' + tag : '');
+  return 'https://www.amazon.com/s?k=' + encodeURIComponent(p.amazon) + (tag ? '&tag=' + tag : '');
+};
 // One affiliate link. location says where on the page it sits (sent with the click event).
 function buy(p, label, location, cls = 'btn primary') {
   const placeholder = AFFILIATE.amazonTag ? '' : ' data-affiliate-placeholder="amazon"';
-  return `<a class="${cls}" href="${esc(amazonLink(p.amazon))}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="amazon" data-product="${p.id}" data-location="${location}"${placeholder}>${label}</a>`;
+  return `<a class="${cls}" href="${esc(amazonLink(p))}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="amazon" data-product="${p.id}" data-location="${location}"${placeholder}>${label}</a>`;
 }
 const disclosureHtml = () => `<p class="note disclosure"><b>How we keep Whewbiks free:</b> the store links on this page are affiliate links. If you buy through one, Whewbiks may earn a small commission, and you pay the same price.${AFFILIATE.amazonTag ? ' As an Amazon Associate, Whewbiks earns from qualifying purchases.' : ''} We pick cubes on how easy they are for beginners, not on what they pay.</p>`;
 
 const CHECKED = 'December 13, 2026';
 const PRODUCTS = [
   { id: 'moyu_rs3m_v5', name: 'MoYu RS3 M V5', badge: 'Best first cube', bestFor: 'Most beginners, older kids, teens and adults', price: 'about $9 to $16', type: '3×3, magnetic',
-    amazon: 'MoYu RS3M V5 magnetic 3x3',
+    amazon: 'MoYu RS3M V5 magnetic 3x3', asin: 'B0FHB4BCV7', // from Michael's own Associates link, Dec 13 2026
     why: "It turns smoothly, the magnets make each layer click into place, and it costs about the same as a toy-store cube. Cubers often call it the default first speed cube, and it's the one we'd hand a beginner first.",
     know: "It's stickerless (the colors are the plastic itself), so nothing peels off. Some versions come with a little tool for adjusting how tight it feels. You can ignore it, since the out-of-the-box setting is fine." },
   { id: 'rubiks_original_3x3', name: "The original Rubik's Cube 3×3", badge: 'Classic gift', bestFor: 'Gifts, nostalgia, a cube that looks like the one you grew up with', price: 'about $10 to $18', type: '3×3, no magnets',
