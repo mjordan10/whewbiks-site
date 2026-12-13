@@ -3912,12 +3912,13 @@ const Scan = (() => {
 })();
 
 // ---------- Cubes-solved counter ----------
-// Counts real finished solves (not the pretend cube) on whewbiks.com only. It sends no cube data, just +1.
+// Counts real finished solves (not the pretend cube) on whewbiks.com only, never from tests or opted-out browsers. It sends no cube data, just +1.
 // The number stays hidden until it reaches SHOW_AT. Free counter service: abacus.jasoncameron.dev (no cookies).
 let isDemo = false, counted = false;
 const SolvedCounter = (() => {
   const API = 'https://abacus.jasoncameron.dev', KEY = 'whewbiks-com/cubes-solved', SHOW_AT = 10000;
-  const live = /(^|\.)whewbiks\.com$/.test(location.hostname);
+  // whewbiksNoTrack: set in the page head for automated browsers (tests) and for the owner's ?notrack opt-out.
+  const live = /(^|\.)whewbiks\.com$/.test(location.hostname) && !window.whewbiksNoTrack;
   function render(v){
     if(typeof v !== 'number' || v < SHOW_AT) return;
     $$('.solved-count').forEach(el => { el.hidden = false; $('b', el).textContent = v.toLocaleString(LANG); });

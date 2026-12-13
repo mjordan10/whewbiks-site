@@ -10,6 +10,8 @@
  */
 (function () {
   'use strict';
+  // Automated browsers (tests) and browsers opted out with ?notrack send nothing; see NO_TRACK in lib.js.
+  if (window.whewbiksNoTrack) return;
   var dl = window.dataLayer = window.dataLayer || [];
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var once = {};
