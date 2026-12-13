@@ -45,7 +45,7 @@ const PRODUCTS = [
     why: 'A 2×2 has only corners, so it feels much less overwhelming, and it fits small hands. It turns light and smooth, and Whewbiks solves any 2×2 in 11 turns or fewer.',
     know: 'Cubers rate the YJ MGC as a solid 2×2 at a fair price. Once 2×2 feels easy, a 3×3 is the natural next step.' },
   { id: 'qiyi_m_pro', name: 'QiYi M Pro 3×3', badge: 'Also great', bestFor: 'A second choice if the MoYu is sold out', price: 'about $16', type: '3×3, magnetic',
-    amazon: 'QiYi M Pro 3x3 magnetic',
+    amazon: 'QiYi M Pro 3x3 magnetic', // no asin: the M Pro had no clear Amazon listing on Dec 13 2026, so Michael kept the tagged search
     why: 'Another smooth, magnetic beginner cube from one of the big speed cube brands, in the same price range as the MoYu.',
     know: 'For a total beginner, the difference between the two is small. Buy whichever is in stock.' },
   { id: 'gan_356_m', name: 'GAN 356 (magnetic)', badge: 'If they get hooked', bestFor: 'Someone who already solves and wants a smoother cube', price: 'about $30', type: '3×3, magnetic',
