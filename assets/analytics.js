@@ -121,7 +121,7 @@
     var p = $('.pick-card.on');
     return p ? p.getAttribute('data-pick') + 'x' + p.getAttribute('data-pick') : undefined;
   }
-  var run = { demo: false, mode: null, scannedSide: false, sidesScanned: 0, sidesTapped: 0, total: 0, maxTurn: 0, t0: 0, solveT0: 0 };
+  var run = { demo: false, mode: null, scannedSide: 0, sidesScanned: 0, sidesTapped: 0, total: 0, maxTurn: 0, t0: 0, solveT0: 0 };
   function base(extra) {
     var o = { cube_type: cubeType(), is_demo: run.demo ? 'yes' : 'no' };
     for (var k in extra) o[k] = extra[k];
@@ -141,7 +141,13 @@
     'hold-std': function () { send('solver_hold_default', base()); },
     'hold-go': function () { send('solver_hold_confirmed', base()); },
     'scan-start': function () { send('scan_start', base({ side_number: sideNumber() })); },
-    'scan-go': function () { run.scannedSide = true; send('scan_capture', base({ side_number: sideNumber() })); },
+    // A capture moves on to the next side by itself (no Next tap), so the side counts as done here.
+    'scan-go': function () {
+      var n = sideNumber();
+      send('scan_capture', base({ side_number: n }));
+      run.sidesScanned++; run.scannedSide = n;
+      send('solver_side_complete', base({ side_number: n, input_method: 'camera' }));
+    },
     'scan-stop': function () { send('scan_cancel', base({ side_number: sideNumber() })); },
     'scan-flip': function () { send('scan_switch_camera', base()); },
     'prev-side': function () { send('solver_previous_side', base({ side_number: sideNumber() })); },
@@ -149,13 +155,16 @@
     'clear-side': function () { send('solver_clear_side', base({ side_number: sideNumber() })); },
     'next-side': function () {
       var n = sideNumber();
-      if (run.scannedSide) run.sidesScanned++; else run.sidesTapped++;
-      send('solver_side_complete', base({ side_number: n, input_method: run.scannedSide ? 'camera' : 'tap' }));
-      run.scannedSide = false;
-      if (n === 6) send('solver_check_cube', base({ check_source: 'next_side', sides_scanned: run.sidesScanned, sides_tapped: run.sidesTapped }));
+      // Side 6 scanned and then Next tapped: it was already counted as a camera side when it was captured.
+      if (run.scannedSide !== n) { run.sidesTapped++; send('solver_side_complete', base({ side_number: n, input_method: 'tap' })); }
+      run.scannedSide = 0;
+      if (n === 6) {
+        lastMsg = ''; // the same problem found again on a new check still counts
+        send('solver_check_cube', base({ check_source: 'next_side', sides_scanned: run.sidesScanned, sides_tapped: run.sidesTapped }));
+      }
     },
-    'demo-solve': function () { send('solver_check_cube', base({ check_source: 'demo_message' })); },
-    'scan-solve': function () { send('solver_check_cube', base({ check_source: 'scan_message' })); },
+    'demo-solve': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'demo_message' })); },
+    'scan-solve': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'scan_message' })); },
     'r-go': function () { run.solveT0 = Date.now(); send('solve_turns_start', base({ total_turns: run.total })); },
     'm-back': function () { send('solve_turn_back', base()); },
     'm-again': function () { send('solve_turn_replay', base()); },
