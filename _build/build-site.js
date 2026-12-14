@@ -151,6 +151,10 @@ function buildHome(html, lang = 'en') {
   const L1 = I18N.byCode[lang], H = lang === 'en' ? HOME : HOMES[lang];
   const url = ORIGIN + L1.path;
   const must = (re, what) => { if (!re.test(html)) throw new Error(`home (${lang}): ${what} not found`); };
+  // The inlined cube.js has a Node fallback, `this.Cube || require('./cube')`. In the browser
+  // this.Cube is always set, but Googlebot reads './cube' as a link and reports /cube as a 404.
+  html = html.replace(/this\.Cube \|\| require\('\.\/cube'\)/g, 'this.Cube');
+  if (/require\(\s*['"]\.{1,2}\//.test(html)) throw new Error(`home (${lang}): a relative require('./...') is left in the solver; Google crawls it as a link`);
   must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(H.title)}</title>`);
   html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
   must(/<meta name="description"[^>]*>/, 'description');
