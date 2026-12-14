@@ -52,7 +52,9 @@
     if (a.closest('article, .article, .seo')) return 'body';
     return 'other';
   }
-  document.addEventListener('click', function (e) {
+  // Middle-clicks open a link in a new tab without a "click" event, so they go through the same handler.
+  function onLink(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     if (a.closest('.lang-pick, .lang-suggest')) {
@@ -78,7 +80,9 @@
     } else if (url.pathname !== location.pathname || !url.hash) {
       send('internal_link_click', { link_text: text(a.querySelector('h2, h3') || a), link_location: area, link_url: url.pathname });
     }
-  }, true);
+  }
+  document.addEventListener('click', onLink, true);
+  document.addEventListener('auxclick', onLink, true);
 
   // FAQ and help panels (<details>). "toggle" doesn't bubble, so listen in the capture phase.
   document.addEventListener('toggle', function (e) {
