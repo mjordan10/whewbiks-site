@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 13 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>How to solve a 2x2 cube for the first time</title>
+    <link>https://whewbiks.com/blog/how-to-solve-a-2x2-cube-first-time/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/how-to-solve-a-2x2-cube-first-time/</guid>
+    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>Got a 2x2 mini cube and no idea where to start? Why it feels harder than it looks, how to read its colors, and how to solve it in 11 turns or fewer.</description>
+  </item>
   <item>
     <title>The best first Rubik's cube for kids, by age</title>
     <link>https://whewbiks.com/blog/best-first-rubiks-cube-for-kids-by-age/</link>
