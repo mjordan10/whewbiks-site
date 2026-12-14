@@ -165,6 +165,8 @@
     },
     'demo-solve': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'demo_message' })); },
     'scan-solve': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'scan_message' })); },
+    // "Check again", offered on every side while a cube-check problem is open
+    'recheck': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'check_again', side_number: sideNumber() })); },
     'r-go': function () { run.solveT0 = Date.now(); send('solve_turns_start', base({ total_turns: run.total })); },
     'm-back': function () { send('solve_turn_back', base()); },
     'm-again': function () { send('solve_turn_replay', base()); },
@@ -204,12 +206,16 @@
     [/couldn.t find a camera/i, 'scan_error', 'no_camera'],
     [/all 6 sides scanned/i, 'scan_all_sides', null],
   ];
-  var pm = $('#paint-msg'), lastMsg = '';
+  var pm = $('#paint-msg'), lastMsg = '', lastKey = '';
   if (pm) new MutationObserver(function () {
-    if (pm.hidden) { lastMsg = ''; return; }
+    if (pm.hidden) { lastMsg = ''; lastKey = ''; return; }
     var head = text(pm.querySelector('b')), key = pm.getAttribute('data-key');
     if (!head || head === lastMsg) return;
-    lastMsg = head;
+    // The color-count message updates live while someone fixes squares: going from "add up now" back to
+    // "don't add up" isn't a new check, so it isn't counted again.
+    var relive = key === 'color_count' && lastKey === 'count_fixed';
+    lastMsg = head; lastKey = key || '';
+    if (relive) return;
     if (key) {
       var k = KEYED[key];
       if (k) send(k[0], base(k[1] ? (k[0] === 'scan_error' ? { error_type: k[1] } : { issue_type: k[1] }) : {}));
