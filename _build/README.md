@@ -70,4 +70,4 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 (Remove an idea once its post exists.)
 - intermediate: look-ahead for F2L, intuitive F2L basics, cross on the bottom, full PLL vs 2-look, getting under 1 minute
 - beginners: how to hold a cube, how a cube solver works, cube terms glossary
-- parents: cube activities for classrooms and parties, what to do with a popped piece
+- parents: what to do with a popped piece
