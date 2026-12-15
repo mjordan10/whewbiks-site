@@ -13,6 +13,27 @@ const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Whewbiks'
 const ALT = ['Whew Cube', 'WhewCube', 'Phewbiks', 'Reset My Cube', 'Cube Reset'];
 const WEBSITE = { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'Whewbiks', alternateName: ALT, url: ORIGIN + '/', publisher: { '@id': ORIGIN + '/#org' } };
 
+// ---------- Answer-first blocks (for search engines and AI answer tools) ----------
+// Every guide, solver page and blog post opens with its main question and a two-sentence direct answer
+// (answerHtml, right under the H1), and the same pair leads the page's FAQPage structured data.
+// sentences(): counts sentences in English and the site's other languages (. ! ? 。 ！ ？ ।).
+const sentences = s => (strip(s).replace(/(\d)\.(\d)/g, '$1$2').replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Dr|St)\./gi, '$1').match(/[^.!?。！？।؟]+[.!?。！？।؟]+["”»)]*/g) || []).length;
+// Throws unless a page has a question and a direct answer of exactly two sentences.
+function checkAnswer(where, q, a) {
+  if (!q || !a) throw new Error(`${where}: needs a main question (q) and a two-sentence answer (answer)`);
+  if (!/[?？؟]\s*$/.test(strip(q))) throw new Error(`${where}: q must be a question ending in "?"`);
+  const n = sentences(a);
+  if (n !== 2) throw new Error(`${where}: answer must be exactly two sentences (found ${n}): ${strip(a)}`);
+}
+const answerHtml = (q, a, label = 'Quick answer') => `<div class="answer" id="quick-answer"><p class="answer-label">${esc(label)}</p><p class="answer-q">${q}</p><p class="answer-a">${a}</p></div>`;
+// FAQ list = [[question, answer]...]; answers may hold simple HTML (links), which structured data gets as text.
+// The page's main question comes first; a FAQ entry with the same question is dropped.
+const faqList = (q, a, faq = []) => [[q, a], ...faq.filter(([fq]) => strip(fq).toLowerCase() !== strip(q).toLowerCase())];
+const faqLd = (list, lang) => ({ '@type': 'FAQPage', ...(lang ? { inLanguage: lang } : {}), mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+// Visible FAQ. Pass faqList(...).slice(1): the main question is already shown in the answer box.
+const faqHtml = (list, h = 'h2') => `<div class="faq">${list.map(([q, a]) => `<details><summary><${h}>${esc(strip(q))}</${h}></summary><p>${/<a\s/.test(a) ? a : esc(a)}</p></details>`).join('')}</div>`;
+const speakable = { '@type': 'SpeakableSpecification', cssSelector: ['#quick-answer'] };
+
 // Topic pages (order = nav order). Keep in sync with content.js PAGES paths.
 const TOPICS = [
   ['/solve-scrambled-rubiks-cube/', 'Solve it now'],
@@ -165,4 +186,4 @@ function writeSitemap() {
   return urls;
 }
 
-module.exports = { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, today, esc, strip, ld, ORG, WEBSITE, TOPICS, NAV, headCommon, LOGO, footerHtml, layout, writeSitemap, GTM_ID, gtmHead, gtmBody, analyticsScript };
+module.exports = { sentences, checkAnswer, answerHtml, faqList, faqLd, faqHtml, speakable, fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, today, esc, strip, ld, ORG, WEBSITE, TOPICS, NAV, headCommon, LOGO, footerHtml, layout, writeSitemap, GTM_ID, gtmHead, gtmBody, analyticsScript };

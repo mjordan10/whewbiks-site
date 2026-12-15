@@ -49,7 +49,9 @@ const PAGES = [
   title: "Solve a Scrambled Rubik's Cube Now: Scan or Tap, Free | Whewbiks",
   desc: "Solve your scrambled Rubik's cube right now: scan it with your phone camera or tap in the colors, then follow 3D animated turns. About 20 moves. Free, no app.",
   h1: "Solve your scrambled Rubik's cube right now",
-  lead: "Whewbiks is a free online Rubik's cube solver. Scan your cube with your phone camera (or tap in the colors), then follow one animated, plain-English turn at a time. A 3×3 is usually solved in about 20 moves, a 2×2 in 11 or fewer, with no app, no sign-up and no algorithms.",
+  q: "How do I solve a scrambled Rubik's cube right now?",
+  answer: "Open Whewbiks, scan your cube with your phone camera or tap in its colors, and follow the animated turns one at a time. A 3×3 is usually solved in about 20 moves (a 2×2 in 11 or fewer), and most people are done in 5 to 10 minutes with no app, sign-up or algorithms.",
+  lead: "Whewbiks is a free online Rubik's cube solver that runs in any phone or computer browser. You show it your cube, and it does all the thinking.",
   howto: {
     name: "How to solve a scrambled Rubik's cube online with Whewbiks",
     description: 'Solve any scrambled 3x3 or 2x2 cube right now: enter the colors, then follow animated 3D turns.',
@@ -63,7 +65,6 @@ const PAGES = [
     ],
   },
   faq: [
-    ["Can I solve my scrambled Rubik's cube online right now?", "Yes. Open whewbiks.com, copy your cube's colors and follow the animated turns. It's free and works immediately in your browser, with no download or account. Most people are done in 5 to 10 minutes."],
     ["How many moves does the online solver need?", "A 3×3 is usually solved in about 20 moves using Kociemba's two-phase algorithm. A 2×2 is always solved in the shortest possible way, 11 moves or fewer."],
     ["Is there a Rubik's cube solver app?", "Whewbiks works as a web app. Open it in your phone's browser and add it to your home screen for one-tap access. Once it has loaded, it works offline, and nothing you enter leaves your device."],
     ["Do I need to know cube notation?", "No. Every turn is written in plain English (\"Turn the right side up, away from you\") and shown on an animated 3D cube with an arrow. The notation appears in small print only for people who already know it."],
@@ -111,8 +112,16 @@ __FAQ__
   title: "How to Solve a Rubik's Cube (Easiest Way, No Algorithms) | Whewbiks",
   desc: "How to solve a Rubik's cube the easy way: copy your cube's colors and follow one plain-English turn at a time. No algorithms, no memorizing. Free for beginners.",
   h1: "How to solve a Rubik's cube, the easiest way",
-  lead: "You don't need to memorize anything. Show Whewbiks your scrambled cube, then follow one simple turn at a time until every side is one color again.",
+  q: "What's the easiest way to solve a Rubik's cube?",
+  answer: "Let a solver do the thinking: copy your cube's colors into Whewbiks and follow one plain-English, animated turn at a time. There are no algorithms to memorize, and a 3×3 is usually solved in about 20 turns, in 5 to 10 minutes the first time.",
+  lead: "Most guides start with notation and memorized move sequences. This one starts with the scrambled cube in your hand.",
   howto: HOWTO_USE,
+  faq: [
+    ["Is it cheating to use a solver?", "Not at all. It's a tool, like a map. Plenty of people just want their kid's cube reset, and that's exactly what it's for."],
+    ["How many moves does it take to solve a Rubik's cube?", "Any 3×3 scramble can be solved in 20 moves or fewer, which was proved in 2010. Whewbiks usually finds a solution of about 20 turns, while the beginner method often takes 100 or more."],
+    ["Can I learn to solve a Rubik's cube without a solver?", "Yes. Most people learn the layer-by-layer beginner method, which has seven stages and a handful of memorized move sequences (algorithms). It usually takes a few evenings of practice, and our <a href=\"/beginners/\">beginner's guide</a> explains each stage."],
+    ["Does it work on a 2×2?", "Yes. Pick 2×2 in the solver, or see the <a href=\"/2x2-solver/\">2×2 solver</a>. Any 2×2 is solved in 11 turns or fewer."],
+  ],
   body: `
 <h2>The short answer</h2>
 <p>There are two ways to solve a Rubik's cube. You can <b>learn a method</b>: about seven stages and a handful of move sequences (called algorithms) that you practice until you remember them. Or you can <b>use a solver</b> that looks at your cube and tells you exactly which turns to make. Whewbiks is the second kind, built for people who have never solved a cube before.</p>
@@ -138,8 +147,7 @@ ${cta()}
 <p>Great! Solving with Whewbiks a few times is a gentle way to get used to turning the cube. When you're ready, our <a href="/beginners/">beginner's guide</a> explains the layer-by-layer method in plain words, including what each stage is trying to do.</p>
 
 <h2>Common questions</h2>
-<p><b>Is it cheating to use a solver?</b> Not at all. It's a tool, like a map. Plenty of people just want their kid's cube reset, and that's exactly what it's for.</p>
-<p><b>Does it work on a 2×2?</b> Yes. See the <a href="/2x2-solver/">2×2 solver</a>.</p>
+__FAQ__
 <p>More answers are in the <a href="/faq/">FAQ</a>.</p>
 `,
 },
@@ -148,7 +156,14 @@ ${cta()}
   title: "Rubik's Cube Solver With No Algorithms to Memorize | Whewbiks",
   desc: "A new, foolproof way to solve a Rubik's cube without learning algorithms. Copy the colors, follow plain-English turns, done. Free, built for first-timers.",
   h1: "A Rubik's cube solver with no algorithms to memorize",
-  lead: "Algorithms are why most people give up on the cube. Whewbiks is a new way to solve it: no notation, no memorizing, just one plain-English turn at a time.",
+  q: "Can you solve a Rubik's cube without learning algorithms?",
+  answer: "Yes. Copy your cube's colors into Whewbiks and it tells you one plain-English turn at a time, with an animated 3D cube, so there's nothing to memorize.",
+  lead: "Algorithms are why most people give up on the cube. Whewbiks is a new way to solve it, with no notation and no memorizing.",
+  faq: [
+    ["What is an algorithm on a Rubik's cube?", "It's a memorized sequence of turns, written in notation like R U R' U', that moves certain pieces without disturbing the rest. The beginner method uses several, and speed methods use dozens."],
+    ["How does Whewbiks find the solution without me knowing algorithms?", "A proven computer method does the work: Kociemba's two-phase algorithm for the 3×3, and a complete shortest-path search for the 2×2. You only follow the turns it gives you."],
+    ["Do I need to know cube notation like R and U?", "No. Every turn is written out in plain words and animated. The notation appears only in small print, for people who already know it."],
+  ],
   body: `
 <h2>What is an "algorithm" on a Rubik's cube?</h2>
 <p>An algorithm is a memorized sequence of turns, written in notation like <code>R U R' U'</code>, that moves certain pieces without messing up the rest. The standard beginner method uses several of them. Speed methods use dozens or even hundreds. Learning them takes practice, and forgetting one halfway through usually means starting over.</p>
@@ -175,6 +190,9 @@ ${cta()}
 <h2>Is it really easier than other solvers?</h2>
 <p>Other online solvers don't ask you to memorize anything either, but first-timers often get stuck before they start. It isn't clear that you need to turn the cube to each side in a certain order, the color picker sits far from the squares, and an all-white starting grid hides which squares you've already set. Whewbiks was designed around those exact frustrations, for <a href="/beginners/">absolute beginners</a>, <a href="/rubiks-cube-for-kids/">kids</a> and <a href="/rubiks-cube-for-parents/">parents</a>.</p>
 
+<h2>Questions about solving without algorithms</h2>
+__FAQ__
+
 <h2>Related</h2>
 <p><a href="/how-to-solve-a-rubiks-cube/">How to solve a Rubik's cube, step by step</a> · <a href="/reset-rubiks-cube/">Reset a scrambled cube</a> · <a href="/2x2-solver/">2×2 solver</a> · <a href="/faq/">FAQ</a></p>
 `,
@@ -184,7 +202,15 @@ ${cta()}
   title: "2x2 Solver: Solve a 2x2 Rubik's Cube in 11 Moves or Less | Whewbiks",
   desc: "Free 2x2 cube solver. Enter your mini cube's colors and follow the shortest possible solution, 11 turns or fewer, in plain English. No algorithms needed.",
   h1: "2×2 solver: solve your mini cube in 11 turns or fewer",
-  lead: "Whewbiks solves any 2×2 cube (also called the Pocket Cube or mini cube) using the shortest possible solution, explained one easy turn at a time.",
+  q: "How do I solve a 2×2 cube?",
+  answer: "Pick 2×2 in Whewbiks, copy the four colors on each of the six sides, and follow the turns it shows. It always finds the shortest possible solution, 11 turns or fewer, explained in plain words with an animated cube.",
+  lead: "The 2×2, also called the Pocket Cube or mini cube, is small but surprisingly easy to get lost on. Here's the quick way back to solved.",
+  faq: [
+    ["What's the most moves a 2×2 can need?", "Any 2×2 can be solved in 11 turns or fewer, counting half turns as one. Whewbiks always finds a solution that short."],
+    ["Does it matter how I hold the 2×2?", "No. A 2×2 has no fixed center squares, so hold it any way you like. Just keep the same side on top while you copy the colors."],
+    ["Is a 2×2 the same as a Pocket Cube or mini cube?", "Yes, those are all names for the 2×2×2 puzzle cube."],
+    ["Do I need to know notation?", "No. Every turn is written out in plain words."],
+  ],
   howto: {
     name: 'How to solve a 2x2 cube with Whewbiks',
     description: "Copy your 2x2 cube's colors and follow the shortest solution, one turn at a time.",
@@ -209,9 +235,7 @@ ${`<div class="cta-box"><p><b>Ready?</b> Open the 2×2 solver and start copying 
 <p>With no middle squares, there's nothing to tell you which color "belongs" on which side, which is why people often get lost on the mini cube. Whewbiks handles that for you. It checks that your colors make a real cube, and it keeps every instruction relative to the way you're holding it.</p>
 
 <h2>2×2 solver FAQ</h2>
-<p><b>What's the most moves a 2×2 can need?</b> Any 2×2 can be solved in 11 turns or fewer, counting half turns as one. Whewbiks always finds a solution that short.</p>
-<p><b>Is a 2×2 the same as a Pocket Cube or mini cube?</b> Yes, those are all names for the 2×2×2 puzzle cube.</p>
-<p><b>Do I need to know notation?</b> No. Every turn is written out in plain words.</p>
+__FAQ__
 
 <h2>Related</h2>
 <p><a href="/how-to-solve-a-rubiks-cube/">How to solve a 3×3 Rubik's cube</a> · <a href="/rubiks-cube-for-kids/">Cubes for kids</a> · <a href="/faq/">FAQ</a></p>
@@ -222,7 +246,9 @@ ${`<div class="cta-box"><p><b>Ready?</b> Open the 2×2 solver and start copying 
   title: "How to Reset a Rubik's Cube: Reset My Cube Fast, Free | Whewbiks",
   desc: "How to reset a Rubik's cube back to solved in minutes, even if you can't solve one. Free cube reset tool for 3x3 and 2x2. No algorithms, no taking it apart.",
   h1: "How to reset a Rubik's cube back to solved",
-  lead: "Kid handed you a hopeless-looking cube? Breathe. Whewbiks resets any scrambled 3×3 in about 20 turns (a 2×2 in 11 or fewer), and you don't need to know anything about cubes.",
+  q: "How do I reset a Rubik's cube?",
+  answer: "Copy your cube's colors into a reset tool like Whewbiks and follow the turns it gives you, one at a time. A scrambled 3×3 is back to solved in about 20 turns (a 2×2 in 11 or fewer), and you don't need to know how to solve a cube.",
+  lead: "Kid handed you a hopeless-looking cube? Breathe. You don't need to know anything about cubes, and you'll hand it back solved in minutes.",
   howto: {
     name: "How to reset a Rubik's cube back to solved",
     description: 'Get a scrambled 3x3 or 2x2 puzzle cube back to its solved state without learning any algorithms.',
@@ -287,7 +313,14 @@ __FAQ__
   title: "Rubik's Cube for Kids: The Easiest Solver to Use | Whewbiks",
   desc: "A kid-friendly Rubik's cube solver: big color buttons, gray squares, a 3D cube that shows every turn, and a confetti finish. No algorithms, free, no sign-up.",
   h1: "The easiest Rubik's cube solver for kids",
+  q: "What's the easiest way for a kid to solve a Rubik's cube?",
+  answer: "Use a solver made for kids, like Whewbiks: tap the cube's colors onto gray squares, then copy each turn after a 3D cube shows it. There are no algorithms to learn, and a 3×3 takes only about 20 turns.",
   lead: "Big buttons, friendly words and a spinning 3D cube that shows every move. Kids can solve their own cube, often on their very first try.",
+  faq: [
+    ["Is Whewbiks safe for kids?", "Yes. There's no account and no ads in the way, and nothing your child enters ever leaves the device. It even works offline once the page has loaded."],
+    ["Can young kids use it?", "If they can tell the six colors apart and tap a screen, they can usually follow along, especially with a grown-up reading the turns aloud. A 2×2 mini cube is an easier start for small hands."],
+    ["Will my kid learn to solve it on their own?", "Whewbiks is about getting the cube solved without frustration, but many kids start to notice patterns after a few solves. When they're curious about the \"real\" method, our <a href=\"/beginners/\">beginner's guide</a> explains it in kid-friendly steps."],
+  ],
   body: `
 ${cta()}
 <h2>Built so kids can do it themselves</h2>
@@ -303,11 +336,8 @@ ${cta()}
 <h2>Starting with a 2×2 mini cube?</h2>
 <p>The 2×2 is great for small hands, and Whewbiks always solves it in 11 turns or fewer. Try the <a href="/2x2-solver/">2×2 solver</a>.</p>
 
-<h2>Will my kid learn to solve it on their own?</h2>
-<p>Whewbiks is about getting the cube solved without frustration, but many kids start to notice patterns after a few solves. When they're curious about the "real" method, our <a href="/beginners/">beginner's guide</a> explains it in kid-friendly steps.</p>
-
-<h2>Safe and private</h2>
-<p>No account, no ads in the way, and nothing your child enters ever leaves the device. It even works offline once the page has loaded.</p>
+<h2>Questions parents ask</h2>
+__FAQ__
 
 <h2>Related</h2>
 <p><a href="/rubiks-cube-for-parents/">For parents</a> · <a href="/reset-rubiks-cube/">Reset a cube</a> · <a href="/faq/">FAQ</a></p>
@@ -318,6 +348,13 @@ ${cta()}
   title: "Rubik's Cube Help for Parents: Reset Your Kid's Cube | Whewbiks",
   desc: "For moms, dads and grandparents who can't solve a Rubik's cube: Whewbiks resets your kid's cube in minutes with easy, foolproof steps. Free, no algorithms.",
   h1: "Rubik's cube help for parents who can't solve one (yet)",
+  q: "How can I fix my kid's Rubik's cube if I can't solve one?",
+  answer: "Open Whewbiks on your phone, copy the cube's colors side by side, and follow the plain-English turns until it's solved. It takes about 20 turns and 5 to 10 minutes, with no algorithms, app or account.",
+  faq: [
+    ["Do I need to know anything about cubes?", "No. The page shows you how to hold the cube for every side and checks your colors before it solves, so all you do is follow instructions."],
+    ["What if I get interrupted halfway?", "Your progress is saved on your device, so you can come back and pick up where you left off."],
+    ["Which cube should I buy my kid?", "A smooth magnetic 3×3 such as the MoYu RS3 M V5 is the easiest first cube, and a 2×2 suits younger kids. See <a href=\"/best-rubiks-cube-for-beginners/\">the best cubes for beginners</a>."],
+  ],
   lead: "Whewbiks exists because a parent was handed one too many scrambled cubes. If that's you, this is your shortcut to a solved cube and a happy kid.",
   body: `
 ${cta()}
@@ -336,6 +373,9 @@ ${cta()}
 <h2>Do it together</h2>
 <p>Let your child read the colors while you tap, or the other way around, then take turns making the moves. It's a nice way to show that a "broken" cube isn't broken at all, just a few steps from solved.</p>
 
+<h2>Parent questions</h2>
+__FAQ__
+
 <h2>Related</h2>
 <p><a href="/reset-rubiks-cube/">Reset a Rubik's cube</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/how-to-solve-a-rubiks-cube/">How to solve a Rubik's cube</a> · <a href="/best-rubiks-cube-for-beginners/">Best cube for beginners</a> · <a href="/faq/">FAQ</a></p>
 `,
@@ -345,6 +385,13 @@ ${cta()}
   title: "Rubik's Cube for Beginners: First-Timer's Guide | Whewbiks",
   desc: "A gentle Rubik's cube guide for absolute beginners and first-timers: how the cube works, the easiest way to solve it now, and how the beginner method works.",
   h1: "Rubik's cube for beginners: a first-timer's guide",
+  q: "How should an absolute beginner start with a Rubik's cube?",
+  answer: "Learn three facts first: the center squares never move, the cube is made of centers, edges and corners, and any scramble can be solved in about 20 turns. Then get your first solve with Whewbiks, which shows one plain-English turn at a time, and learn the layer-by-layer method later if you want to.",
+  faq: [
+    ["How long does it take a beginner to learn to solve a Rubik's cube?", "With the layer-by-layer method, most people need a few evenings of practice. With Whewbiks, a first solve takes about 5 to 10 minutes and nothing to learn."],
+    ["What's the easiest method to learn by heart?", "The layer-by-layer beginner method: white cross, white corners, middle layer, then the yellow cross, yellow edges and yellow corners. Stages 3 to 7 each use one short memorized sequence."],
+    ["Should a beginner start with a 2×2?", "It's a nice warm-up, since a 2×2 has only corners and fewer pieces to track. The <a href=\"/2x2-solver/\">2×2 solver</a> solves any 2×2 in 11 turns or fewer."],
+  ],
   lead: "Never solved a cube? Perfect. Here's how the cube works, the easiest way to solve it today, and what the classic beginner method involves if you want to learn it later.",
   body: `
 ${cta()}
@@ -378,6 +425,9 @@ ${cta()}
   <li>Don't worry about speed. Being smooth comes before being fast.</li>
 </ul>
 
+<h2>Beginner questions</h2>
+__FAQ__
+
 <h2>Related</h2>
 <p><a href="/rubiks-cube-solver-no-algorithms/">Why no algorithms</a> · <a href="/rubiks-cube-for-kids/">For kids</a> · <a href="/faq/">FAQ</a></p>
 `,
@@ -387,6 +437,8 @@ ${cta()}
   title: "Rubik's Cube Solver FAQ: Answers for Beginners | Whewbiks",
   desc: "Answers about solving a Rubik's cube with Whewbiks: no algorithms, free, 2x2 support, mistakes, privacy, how long it takes and more.",
   h1: "Whewbiks FAQ: solving a Rubik's cube, answered",
+  q: "What is Whewbiks?",
+  answer: "Whewbiks is a free online solver for 3×3 and 2×2 puzzle cubes, made for beginners, kids and parents. You scan or tap in your cube's colors, then follow animated, plain-English turns, with no algorithms, app or sign-up.",
   lead: "Everything people ask about using Whewbiks to solve a 3×3 or 2×2 cube.",
   faq: [...FAQ_CORE, ...FAQ_MORE],
   body: `__FAQ__

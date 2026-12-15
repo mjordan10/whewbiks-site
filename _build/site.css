@@ -85,3 +85,9 @@ a{color:var(--accent);font-weight:600}
 .shop-box li span{color:var(--muted,#5b6470);font-size:.92rem}
 .shop-box .shop-note{margin:6px 0 0;font-size:.82rem;color:var(--muted,#5b6470)}
 .amz-mark{font-size:.75em;color:var(--muted,#5b6470);white-space:nowrap}
+.answer{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-left:5px solid var(--accent);padding:14px 20px 16px;margin:4px 0 22px}
+.answer p{margin:0}
+.answer .answer-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.answer .answer-q{font-weight:800;font-size:18px;color:var(--ink);margin:2px 0 6px;line-height:1.35}
+.answer .answer-a{font-size:17px;color:#363d4d}
+[dir="rtl"] .answer{border-left:0;border-right:5px solid var(--accent)}
