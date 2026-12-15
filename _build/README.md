@@ -44,6 +44,14 @@ Mark `solve_success` as the key event in GA4 (real solves). `solver_start` can b
 ## Gear pages (affiliate links)
 Buying guides live in `_build/gear.js` (products, copy, page) and are built by `build-site.js`. Put the Amazon Associates tracking ID in `AFFILIATE.amazonTag` and run both builds. While it's empty, links still go to Amazon without a tracking ID and carry `data-affiliate-placeholder`. Affiliate links are Amazon searches, so they never point at a sold-out listing. Never show Amazon prices (Amazon's rules allow only prices fetched live from its API); show typical cube-shop prices with the date checked. Keep the one-line disclosure at the top, gear links off kids pages, and the solver free of store links.
 
+## Answer-first pages (for search engines and AI answer tools)
+Every guide, gear page, solver page (all 10 languages) and blog post opens with a **Quick answer** box under the H1: the page's main question (`q`) and a direct answer (`answer`) of exactly two sentences. The same pair leads the page's FAQPage structured data, followed by the page's FAQ (`faq`), which is also shown on the page. The builds fail if `q` or `answer` is missing or the answer isn't two sentences. Helpers live in `lib.js` (`checkAnswer`, `answerHtml`, `faqList`, `faqLd`, `faqHtml`); the quick answers are also listed in `llms.txt`.
+- Topic pages: `q`, `answer`, `faq` in `content.js`; put `__FAQ__` in the body where the questions go. Gear: `gear.js`. Solver pages: `HOME` in `build-site.js` and `q`, `label`, `answer`, `more` per language in `i18n-home.js`.
+- Write the answer in the site's plain, friendly tone, and only state what the page itself says.
+
+## IndexNow (instant pinging)
+`indexnow.js` holds the IndexNow key; `build-site.js` publishes it as `/<key>.txt`. After every GitHub Pages deploy, `.github/workflows/indexnow.yml` runs `tools/indexnow-ping.js`, which sends the pages that changed since the previous deploy to `api.indexnow.org` (Bing, Yandex, Seznam, Naver, Yep). To resend everything: Actions > IndexNow ping > Run workflow, tick "all". Don't change the key unless it leaks into something it shouldn't; it is public by design.
+
 ## Writing a blog post
 One file per post: `_build/posts/<slug>.html`. The format and rules are at the top of `build-blog.js`. The build fails loudly when a rule is broken.
 
@@ -52,6 +60,7 @@ One file per post: `_build/posts/<slug>.html`. The format and rules are at the t
 - One clear search intent per post. Before writing, read every existing post's title and keywords, and don't write a post that targets the same query or repeats the same advice. Pick a new angle or a new topic.
 - Use "Rubik's" only descriptively. Never use "For Dummies".
 - Accuracy matters. Any algorithm, recognition tip or cube fact must be correct. Check algorithms on a cube simulator before publishing (`_build/tools/cube_sim.py` has helpers).
+- Every post needs `q` (its main question) and `answer` (exactly two sentences answering it directly) in the front matter, plus 2 to 4 `faq` entries the post itself answers. See the top of `build-blog.js`.
 - Dates: `date` is the publish day (YYYY-MM-DD, America/Los_Angeles).
 
 ## Amazon affiliate links

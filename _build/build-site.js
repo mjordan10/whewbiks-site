@@ -2,7 +2,7 @@
 // robots, manifest, icons, CNAME. Then the sitemap. Run after changing the solver (_build/solver.html) or content.js.
 // Usage: node _build/build-site.js
 const L = require('./lib.js');
-const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today, gtmHead, gtmBody, analyticsScript } = L;
+const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, ld, ORG, WEBSITE, headCommon, LOGO, footerHtml, layout, today, gtmHead, gtmBody, analyticsScript, checkAnswer, answerHtml, faqList, faqLd, faqHtml, speakable } = L;
 const { PAGES, FAQ_CORE, HOWTO_USE } = require('./content.js');
 const I18N = require('./i18n.js'), HOMES = require('./i18n-home.js');
 const GEAR = require('./gear.js');
@@ -17,37 +17,40 @@ const APP = {
   audience: { '@type': 'Audience', audienceType: 'Beginners, kids and parents' },
   image: ORIGIN + '/og-image.png', publisher: { '@id': ORIGIN + '/#org' },
 };
-const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const howtoLd = (h, url) => ({
   '@type': 'HowTo', name: h.name, description: h.description, totalTime: h.totalTime,
   tool: [{ '@type': 'HowToTool', name: 'A scrambled 3x3 or 2x2 puzzle cube' }, { '@type': 'HowToTool', name: 'Whewbiks (free, in your web browser)' }],
   step: h.steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: url + '#step-' + (i + 1) })),
 });
-function faqHtml(list) {
-  return `<div class="faq">${list.map(([q, a]) => `<details><summary><h2>${esc(q)}</h2></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-}
 
 // ---------- Topic pages ----------
 function pageHtml(p) {
   const url = ORIGIN + p.path;
-  let body = p.body.replace('__FAQ__', p.faq ? faqHtml(p.faq) : '');
+  checkAnswer(p.path, p.q, p.answer);
+  const faq = faqList(p.q, p.answer, p.faq);
+  if (faq.length > 1 && !p.body.includes('__FAQ__')) throw new Error(`${p.path}: has faq entries but no __FAQ__ spot in the body`);
+  let body = p.body.replace('__FAQ__', faqHtml(faq.slice(1)));
   let n = 0;
   body = body.replace(/<ol class="steps-list">([\s\S]*?)<\/ol>/, (m, inner) => '<ol class="steps-list">' + inner.replace(/<li>/g, () => `<li id="step-${++n}">`) + '</ol>');
-  const graph = [{ '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' } }];
-  if (p.faq) graph.push(faqLd(p.faq));
+  const graph = [{ '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, speakable }];
+  graph.push(faqLd(faq));
   if (p.howto) graph.push(howtoLd(p.howto, url));
   return layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[strip(p.nav), url]], page: { page_type: 'guide', content_group: 'Guides' },
-    main: `<h1>${p.h1}</h1>\n  <p class="lead">${p.lead}</p>\n  ${body}\n  <p class="more-blog">More tips for beginners, parents and improving solvers are on the <a href="/blog/">Whewbiks blog</a>.</p>` });
+    main: `<h1>${p.h1}</h1>\n  ${answerHtml(p.q, p.answer)}\n  <p class="lead">${p.lead}</p>\n  ${body}\n  <p class="more-blog">More tips for beginners, parents and improving solvers are on the <a href="/blog/">Whewbiks blog</a>.</p>` });
 }
 
 // ---------- Home page ----------
 const HOME = {
   title: "Rubik's Cube Solver: How to Solve a Rubik's Cube | Whewbiks",
   desc: "Free Rubik's Cube solver for 3x3 and 2x2. How to solve a Rubik's cube with no algorithms: copy the colors, follow easy turns. Made for beginners and parents.",
+  q: "How do I solve a Rubik's cube without learning algorithms?",
+  answer: "Use Whewbiks, a free online Rubik's cube solver for 3×3 and 2×2 cubes. Scan your cube with your phone or webcam camera, or tap its colors onto squares that start gray, then follow animated 3D turns written in plain English.",
+  label: 'Quick answer',
 };
 const homeContent = `
     <section class="seo" aria-labelledby="seo-new">
-      <p class="seo-summary"><b>Whewbiks is a free online Rubik's cube solver for 3×3 and 2×2 cubes.</b> Scan your cube with your phone or webcam camera, or tap its colors onto squares that start gray, then follow animated 3D turns written in plain English. A scrambled 3×3 is usually solved in about 20 moves, a 2×2 in 11 or fewer. No app, no sign-up and no algorithms to memorize. <a href="/solve-scrambled-rubiks-cube/">Solve a scrambled cube right now →</a></p>
+      ${answerHtml(HOME.q, HOME.answer, HOME.label)}
+      <p>A scrambled 3×3 is usually solved in about 20 moves, a 2×2 in 11 or fewer. No app, no sign-up and no algorithms to memorize. <a href="/solve-scrambled-rubiks-cube/">Solve a scrambled cube right now →</a></p>
       <h2 id="seo-new">A new way to solve a Rubik's cube: no algorithms to memorize</h2>
       <p>Most guides on <a href="/how-to-solve-a-rubiks-cube/">how to solve a Rubik's cube</a> ask you to learn notation and memorize move sequences called algorithms. Whewbiks doesn't. You show it your scrambled cube, and this free Rubik's cube solver tells you <b>one turn at a time</b>, in plain English, with an animated 3D cube. It's the easiest, most foolproof way for beginners, first-timers, kids and parents to get a cube back to solved, usually in about 20 turns on a 3×3 and 11 or fewer on a <a href="/2x2-solver/">2×2</a>.</p>
 
@@ -91,7 +94,7 @@ const homeCss = `
 .seo h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;line-height:1.2;margin:36px 0 10px}
 .seo p,.seo li{color:#363d4d}
 .seo a{color:var(--accent);font-weight:600}
-.seo-summary{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin:0 0 8px}\n.seo-steps{padding-left:22px}.seo-steps li{margin:8px 0}
+.answer{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-left:5px solid var(--accent);padding:14px 20px 16px;margin:4px 0 22px}\n.answer p{margin:0}\n.answer .answer-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}\n.answer .answer-q{font-weight:800;font-size:18px;color:var(--ink);margin:2px 0 6px;line-height:1.35}\n.answer .answer-a{font-size:17px;color:#363d4d}\n[dir="rtl"] .answer{border-left:0;border-right:5px solid var(--accent)}\n.seo-steps{padding-left:22px}.seo-steps li{margin:8px 0}
 .seo ul{padding-left:20px}.seo ul li{margin:6px 0}
 .seo-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .seo-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;text-decoration:none}
@@ -121,7 +124,8 @@ function homeContentFor(lang) {
   const H = HOMES[lang], en = I18N.byCode.en;
   return `
     <section class="seo" aria-labelledby="seo-how">
-      <p class="seo-summary">${H.summary}</p>
+      ${answerHtml(H.q, H.answer, H.label)}
+      <p>${H.more}</p>
       <h2 id="seo-how">${H.howH}</h2>
       <ol class="seo-steps">
         ${H.steps.map(([b, t], i) => `<li id="step-${i + 1}"><b>${b}</b> ${t}</li>`).join('\n        ')}
@@ -158,10 +162,11 @@ function buildHome(html, lang = 'en') {
   must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(H.title)}</title>`);
   html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
   must(/<meta name="description"[^>]*>/, 'description');
-  const page = { '@type': 'WebPage', '@id': url + '#page', url, name: H.title, description: H.desc, inLanguage: L1.tag, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, dateModified: TODAY };
+  const page = { '@type': 'WebPage', '@id': url + '#page', url, name: H.title, description: H.desc, inLanguage: L1.tag, speakable, isPartOf: { '@id': ORIGIN + '/#website' }, about: { '@id': ORIGIN + '/#app' }, dateModified: TODAY };
   const graph = lang === 'en'
-    ? [ORG, WEBSITE, { ...APP, availableLanguage: I18N.LANGS.map(l => l.tag) }, page, faqLd(FAQ_CORE), howtoLd(HOWTO_USE, ORIGIN + '/')]
-    : [ORG, WEBSITE, page, { ...faqLd(H.faq), inLanguage: L1.tag }];
+    ? [ORG, WEBSITE, { ...APP, availableLanguage: I18N.LANGS.map(l => l.tag) }, page, faqLd(faqList(H.q, H.answer, FAQ_CORE)), howtoLd(HOWTO_USE, ORIGIN + '/')]
+    : [ORG, WEBSITE, page, faqLd(faqList(H.q, H.answer, H.faq), L1.tag)];
+  checkAnswer(`home (${lang})`, H.q, H.answer);
   html = html.replace(/<meta name="description"[^>]*>/, () => headCommon({ title: H.title, desc: H.desc, url, locale: L1.locale }) + '\n' + I18N.hreflangLinks(ORIGIN) + '\n' + ld({ '@context': 'https://schema.org', '@graph': graph }));
   must(/<\/style>/, 'style'); html = html.replace('</style>', () => homeCss + I18N.pickerCss + '</style>');
   must(/<meta charset="utf-8">\n?/, 'charset'); html = html.replace(/<meta charset="utf-8">\n?/, () => '<meta charset="utf-8">\n' + gtmHead({ page_type: 'solver', content_group: 'Solver', site_language: lang }));
@@ -209,6 +214,9 @@ w('llms.txt', `# Whewbiks
 ## Guides
 ${PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}
 
+## Quick answers
+${[...PAGES, ...GEAR.PAGES].map(p => `- [${strip(p.q)}](${ORIGIN}${p.path}): ${strip(p.answer)}`).join('\n')}
+
 ## Buying guides
 ${GEAR.PAGES.map(p => `- [${strip(p.h1)}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}
 
@@ -223,6 +231,8 @@ ${I18N.LANGS.map(l => `- [${l.en} (${l.name})](${ORIGIN}${l.path})`).join('\n')}
 w('assets/site.css', fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8') + I18N.pickerCss);
 w('assets/analytics.js', fs.readFileSync(path.join(__dirname, 'analytics.js'), 'utf8'));
 w('CNAME', 'whewbiks.com\n');
+const INDEXNOW = require('./indexnow.js');
+w(INDEXNOW.KEY + '.txt', INDEXNOW.KEY);
 w('.nojekyll', '');
 w('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 w('site.webmanifest', JSON.stringify({ name: "Whewbiks Rubik's Cube Solver", short_name: 'Whewbiks', start_url: '/', display: 'standalone', background_color: '#FBF7F0', theme_color: '#0E7C6B', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));

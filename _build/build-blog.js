@@ -5,13 +5,18 @@
 // <!--
 // {"title": "...(≤65 chars, keyword first)", "desc": "...(120-160 chars)", "h1": "...", "lead": "1-2 sentences",
 //  "date": "YYYY-MM-DD", "audience": "beginners|parents|intermediate", "keywords": ["..."],
-//  "related": ["other-slug"], "topics": ["/reset-rubiks-cube/"]}
+//  "related": ["other-slug"], "topics": ["/reset-rubiks-cube/"],
+//  "q": "The post's main question?", "answer": "Exactly two sentences that answer it directly.",
+//  "faq": [["Short follow-up question?", "1 to 3 sentence answer."], ...]}
+// q + answer are required: they show in a "Quick answer" box under the H1 and lead the FAQPage structured data,
+// which is what search engines and AI answer tools quote. Add 2 to 4 faq entries that the post itself answers
+// (shown at the end as "Quick questions"). Plain text only, no links or algorithms that aren't in the post.
 // -->
 // then the body HTML: <h2>, <p>, <ol class="steps-list">, <ul>, <table>, <span class="alg">, <div class="note">.
 // No <h1> in the body. Put <!--cta--> where the mid-post solver call to action should go (one is added at the end too).
 const L = require('./lib.js');
 const SHOP = require('./shop.js'); // Amazon affiliate links: <a amz="key"> and <!--shop:keys--> (see shop.js)
-const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, layout, TOPICS } = L;
+const { fs, path, ROOT, ORIGIN, SOLVE3, SOLVE2, esc, strip, layout, TOPICS, checkAnswer, answerHtml, faqList, faqLd, faqHtml, speakable } = L;
 const POSTS_DIR = path.join(__dirname, 'posts');
 const BLOG = path.join(ROOT, 'blog');
 
@@ -46,6 +51,9 @@ const posts = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.html')).map(f =
   if (/<h1[\s>]/i.test(body)) err('body must not contain <h1>');
   if (words < 600 || words > 1300) err(`word count ${words} outside 600-1300`);
   for (const t of p.topics || []) if (!TOPIC_NAME[t]) err('unknown topic page ' + t);
+  try { checkAnswer('q/answer', p.q, p.answer); } catch (e) { err(e.message); }
+  if (p.faq && (!Array.isArray(p.faq) || p.faq.some(x => !Array.isArray(x) || x.length !== 2 || !/\?\s*$/.test(x[0])))) err('faq must be [["question?", "answer"], ...]');
+  if ((p.faq || []).length > 5) err('faq: at most 5 questions');
   p.shop = SHOP.render(body);
   p.shop.errors.forEach(err);
   return p;
@@ -85,16 +93,19 @@ function postPage(p) {
     articleSection: AUD[p.audience].label, keywords: (p.keywords || []).join(', '), wordCount: p.words, isPartOf: { '@id': ORIGIN + '/blog/#blog' },
   };
   const mins = Math.max(3, Math.round(p.words / 220));
+  const faq = faqList(p.q, p.answer, p.faq);
   return layout({
-    title: p.title, desc: p.desc, url: p.url, type: 'article', graph: [article], active: p.path,
+    title: p.title, desc: p.desc, url: p.url, type: 'article', graph: [{ ...article, speakable }, faqLd(faq)], active: p.path,
     page: { page_type: 'blog_post', content_group: 'Blog', blog_audience: p.audience, post_slug: p.slug, post_date: p.date },
     crumbs: [['Blog', ORIGIN + '/blog/'], [AUD[p.audience].label, ORIGIN + `/blog/${p.audience}/`], [strip(p.h1), p.url]],
     extraHead: `<meta property="article:published_time" content="${p.date}">\n<meta property="article:modified_time" content="${p.updated || p.date}">\n<meta property="article:author" content="Whewbiks">\n<meta property="article:section" content="${AUD[p.audience].label}">\n`,
     main: `<article>
   <h1>${p.h1}</h1>
   <div class="post-meta">${tagLink(p.audience)}<span>By Whewbiks</span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ''}<span>${mins} min read</span></div>${p.shop.used ? '\n  ' + SHOP.DISCLOSURE : ''}
+  ${answerHtml(p.q, p.answer)}
   <p class="lead">${p.lead}</p>
   ${body}
+  ${faq.length > 1 ? `<h2>Quick questions</h2>\n  ${faqHtml(faq.slice(1))}` : ''}
   ${ctaBox(p.audience)}
   ${topics ? `<p><b>Related guides:</b> ${topics}</p>` : ''}
 </article>

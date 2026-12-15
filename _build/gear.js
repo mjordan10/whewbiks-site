@@ -99,6 +99,8 @@ const PAGES = [{
   title: "Best Rubik's Cube for Beginners (2026): 5 Easy Picks | Whewbiks",
   desc: "The best Rubik's cube for beginners, kids and gifts: 5 easy-turning picks with typical prices, who each one suits, and what to skip. Picked by Whewbiks.",
   h1: "The best Rubik's cube for beginners",
+  q: "Which Rubik's cube should a beginner buy?",
+  answer: "For most beginners, the MoYu RS3 M V5: a smooth magnetic 3×3 that costs about $9 to $16 at US cube shops. For younger kids the YJ MGC 2×2 is an easier first win, and the original Rubik's Cube is the classic gift.",
   lead: "The right cube makes a first solve much easier. Here are five cubes that turn smoothly, cost little, and suit beginners, kids and gift buyers, plus the one thing that matters most when you choose.",
   body: () => `
 ${disclosureHtml()}
@@ -141,22 +143,20 @@ __FAQ__
 `,
 }];
 
-function faqHtml(list) {
-  return `<div class="faq">${list.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-}
 
 // Returns [[relativePath, html]] for every gear page.
 function buildGear() {
   return PAGES.map(p => {
     const url = ORIGIN + p.path;
+    L.checkAnswer(p.path, p.q, p.answer);
     const graph = [
-      { '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' } },
+      { '@type': 'WebPage', '@id': url + '#page', url, name: p.title, description: p.desc, isPartOf: { '@id': ORIGIN + '/#website' }, speakable: L.speakable },
       { '@type': 'ItemList', name: p.h1, itemListElement: PRODUCTS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: url + '#' + x.id.replace(/_/g, '-') })) },
-      { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      L.faqLd(L.faqList(p.q, p.answer, FAQ)),
     ];
     const html = L.layout({ title: p.title, desc: p.desc, url, graph, active: p.path, crumbs: [[p.nav, url]],
       page: { page_type: 'gear', content_group: 'Gear' }, extraHead: CSS,
-      main: `<h1>${p.h1}</h1>\n  <p class="lead">${p.lead}</p>\n  ${p.body().replace('__FAQ__', faqHtml(FAQ))}` });
+      main: `<h1>${p.h1}</h1>\n  ${L.answerHtml(p.q, p.answer)}\n  <p class="lead">${p.lead}</p>\n  ${p.body().replace('__FAQ__', L.faqHtml(FAQ, 'h3'))}` });
     return [p.path.replace(/^\//, '') + 'index.html', html];
   });
 }
