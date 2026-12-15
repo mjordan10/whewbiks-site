@@ -24,9 +24,9 @@ const amazonLink = p => {
   return 'https://www.amazon.com/s?k=' + encodeURIComponent(p.amazon) + (tag ? '&tag=' + tag : '');
 };
 // One affiliate link. location says where on the page it sits (sent with the click event).
-function buy(p, label, location, cls = 'btn primary') {
+function buy(p, label, location, cls = 'btn primary', extra = '') {
   const placeholder = AFFILIATE.amazonTag ? '' : ' data-affiliate-placeholder="amazon"';
-  return `<a class="${cls}" href="${esc(amazonLink(p))}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="amazon" data-product="${p.id}" data-location="${location}"${placeholder}>${label}</a>`;
+  return `<a class="${cls}"${extra} href="${esc(amazonLink(p))}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="amazon" data-product="${p.id}" data-location="${location}"${placeholder}>${label}</a>`;
 }
 const disclosureHtml = () => `<p class="note disclosure"><b>How we keep Whewbiks free:</b> the store links on this page are affiliate links. If you buy through one, Whewbiks may earn a small commission, and you pay the same price.${AFFILIATE.amazonTag ? ' As an Amazon Associate, Whewbiks earns from qualifying purchases.' : ''} We pick cubes on how easy they are for beginners, not on what they pay.</p>`;
 
@@ -53,6 +53,46 @@ const PRODUCTS = [
     why: "GAN makes many of the cubes top speedcubers use. The 356 is its lower-priced line, and it feels noticeably more polished than a budget cube.",
     know: "You don't need it for a first cube. Spend the extra only once someone is solving often." },
 ];
+// PICTURES: Amazon only allows its product photos through its Creators API (needs 10 qualifying sales in 30 days),
+// never downloaded, screenshotted or hot-linked. Until then each pick shows a drawn picture of its cube: inline SVG,
+// no extra requests, about 1 KB each. `look`: n = cube size, stickers = black body with stickers (else stickerless),
+// faces = [top, left, right] colors.
+const LOOK = {
+  moyu_rs3m_v5:        { n: 3, faces: ['W', 'G', 'R'] },
+  rubiks_original_3x3: { n: 3, stickers: true, faces: ['W', 'R', 'B'] },
+  yj_mgc_2x2:          { n: 2, faces: ['W', 'O', 'G'] },
+  qiyi_m_pro:          { n: 3, faces: ['Y', 'B', 'O'] },
+  gan_356_m:           { n: 3, faces: ['W', 'B', 'R'] },
+};
+PRODUCTS.forEach(p => { p.look = LOOK[p.id]; });
+const COLORS = { W: '#F5F5F2', Y: '#FFD500', R: '#D7262B', O: '#FF7A00', G: '#12A150', B: '#1B5FD6' };
+// An isometric cube: top, left and right faces, each n×n. Left and right are shaded so the cube reads as 3D.
+function cubeSymbol(id, look) {
+  const n = look.n, f = v => +v.toFixed(1);
+  const faces = [ // [origin, axis A, axis B, shade]
+    [[11, 27.5], [39, -22.5], [39, 22.5], 0],
+    [[11, 27.5], [39, 22.5], [0, 45], 0.14],
+    [[50, 50], [39, -22.5], [0, 45], 0.28],
+  ];
+  const gap = look.stickers ? 0.09 : 0.035;
+  let tiles = '';
+  faces.forEach(([o, a, b, shade], k) => {
+    const pts = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const q = [[i + gap, j + gap], [i + 1 - gap, j + gap], [i + 1 - gap, j + 1 - gap], [i + gap, j + 1 - gap]]
+        .map(([u, v]) => f(o[0] + a[0] * u / n + b[0] * v / n) + ',' + f(o[1] + a[1] * u / n + b[1] * v / n));
+      pts.push('M' + q.join('L') + 'Z');
+    }
+    const d = pts.join('');
+    tiles += `<path d="${d}" fill="${COLORS[look.faces[k]]}"/>` + (shade ? `<path d="${d}" fill="#000" opacity="${shade}"/>` : '');
+  });
+  const body = look.stickers ? '#16181D' : '#2B2F38';
+  return `<symbol id="cube-${id}" viewBox="0 0 100 100"><path d="M50 4L90 27V73L50 96L10 73V27Z" fill="${body}" stroke="${body}" stroke-width="3" stroke-linejoin="round"/>${tiles}</symbol>`;
+}
+// Each drawing is defined once per page and reused by the quick table and the pick card.
+const cubeDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${PRODUCTS.map(p => cubeSymbol(p.id, p.look)).join('')}</svg>`;
+const cubeSvg = p => `<svg viewBox="0 0 100 100"><use href="#cube-${p.id}"/></svg>`;
+
 const P = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 
 const FAQ = [
@@ -64,8 +104,9 @@ const FAQ = [
 
 function card(p, n) {
   return `<section class="pick" id="${p.id.replace(/_/g, '-')}">
-  <p class="pick-badge">${n}. ${p.badge}</p>
-  <h3>${p.name}</h3>
+  <div class="pick-head"><div><p class="pick-badge">${n}. ${p.badge}</p>
+  <h3>${p.name}</h3></div>
+  ${buy(p, cubeSvg(p), 'pick_image', 'pick-img', ' tabindex="-1" aria-hidden="true"')}</div>
   <dl class="pick-facts"><div><dt>Best for</dt><dd>${p.bestFor}</dd></div><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Typical price</dt><dd>${p.price}</dd></div></dl>
   <p><b>Why we like it:</b> ${p.why}</p>
   <p><b>Good to know:</b> ${p.know}</p>
@@ -78,6 +119,13 @@ const CSS = `<style>
 .quick .btn{padding:7px 12px;font-size:14px;border-radius:10px}
 .pick{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;margin:16px 0}
 .pick h3{font-size:22px;letter-spacing:-.3px;margin:2px 0 10px}
+.pick-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
+.pick-img{flex:none;width:96px;height:96px;display:block;transition:transform .15s}
+.pick-img:hover{transform:scale(1.05) rotate(-2deg)}
+.pick-img svg,.qimg svg{width:100%;height:100%;display:block}
+.qimg{float:left;width:44px;height:44px;margin:2px 10px 2px 0}
+.qtxt{display:block;overflow:hidden}
+.quick td:first-child{min-width:150px}
 .pick-badge{margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--accent)}
 .pick-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
 .pick-facts div{background:var(--bg);border-radius:12px;padding:8px 12px}
@@ -85,7 +133,7 @@ const CSS = `<style>
 .pick-facts dd{margin:2px 0 0;font-weight:600;font-size:15px}
 .disclosure{font-size:15px}
 .price-note{font-size:14px;color:var(--muted)}
-@media (max-width:600px){.pick-facts{grid-template-columns:1fr 1fr}.pick-facts div:first-child{grid-column:1/-1}.quick th:nth-child(2),.quick td:nth-child(2){display:none}}
+@media (max-width:600px){.pick-img{width:76px;height:76px}.pick-facts{grid-template-columns:1fr 1fr}.pick-facts div:first-child{grid-column:1/-1}.quick th:nth-child(2),.quick td:nth-child(2){display:none}}
 </style>
 `;
 
@@ -103,12 +151,13 @@ const PAGES = [{
   answer: "For most beginners, the MoYu RS3 M V5: a smooth magnetic 3×3 that costs about $9 to $16 at US cube shops. For younger kids the YJ MGC 2×2 is an easier first win, and the original Rubik's Cube is the classic gift.",
   lead: "The right cube makes a first solve much easier. Here are five cubes that turn smoothly, cost little, and suit beginners, kids and gift buyers, plus the one thing that matters most when you choose.",
   body: () => `
+${cubeDefs()}
 ${disclosureHtml()}
 <h2>Quick picks</h2>
 <table class="quick">
   <thead><tr><th>Cube</th><th>Best for</th><th>Typical price</th><th></th></tr></thead>
   <tbody>
-${PRODUCTS.map(p => `    <tr><td><a href="#${p.id.replace(/_/g, '-')}">${p.name}</a><br><small>${p.badge}</small></td><td>${p.bestFor}</td><td>${p.price}</td><td>${buy(p, 'Amazon', 'quick_table', 'btn')}</td></tr>`).join('\n')}
+${PRODUCTS.map(p => `    <tr><td><span class="qimg" aria-hidden="true">${cubeSvg(p)}</span><span class="qtxt"><a href="#${p.id.replace(/_/g, '-')}">${p.name}</a><br><small>${p.badge}</small></span></td><td>${p.bestFor}</td><td>${p.price}</td><td>${buy(p, 'Amazon', 'quick_table', 'btn')}</td></tr>`).join('\n')}
   </tbody>
 </table>
 <p class="price-note">Typical prices are from US cube shops, checked ${CHECKED}. Prices change, so check the store for today's price.</p>
