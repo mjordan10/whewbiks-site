@@ -254,6 +254,8 @@
           if (run.maxTurn / n * 100 < q && i / n * 100 >= q) send('solve_progress', base({ percent_complete: q, turn_number: i, total_turns: n }));
         });
         run.maxTurn = i;
+        // Reaching the last turn is not the same as finishing: the finish only counts once "Done" is tapped.
+        if (i === n) sendOnce('last' + (run.t0 || 0), 'solve_last_turn', base({ total_turns: n }));
       }
       return;
     }
@@ -282,6 +284,13 @@
     send('solve_success', { cube_type: d.cube || cubeType(), is_demo: 'no', already_solved: 'no', total_turns: d.turns,
       seconds_turning: run.solveT0 ? Math.round((Date.now() - run.solveT0) / 1000) : undefined,
       seconds_total: run.t0 ? Math.round((Date.now() - run.t0) / 1000) : undefined, start_mode: run.mode || undefined });
+  });
+
+  // Leaving mid-solve (phone locked, app switched, tab closed) before the finish screen: shows where people stop.
+  // Once per solve run and turn, so locking the phone twice on the same turn counts once.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden' || lastScreen !== 'solve' || !run.maxTurn || !run.solveT0) return;
+    sendOnce('left' + (run.t0 || 0) + '_' + run.maxTurn, 'solve_left_page', base({ turn_reached: run.maxTurn, total_turns: run.total }));
   });
 
   // Keyboard turns (arrow keys) count like the buttons.
