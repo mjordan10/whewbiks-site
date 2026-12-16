@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Intuitive F2L for beginners: pair a corner and edge, then insert</title>
+    <link>https://whewbiks.com/blog/intuitive-f2l-for-beginners/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/intuitive-f2l-for-beginners/</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Intermediate</category>
+    <description>Intuitive F2L for beginners: learn to pair a corner with its edge and insert them together, with 5 simple cases checked on a simulator. No long list to memorize.</description>
+  </item>
   <item>
     <title>Rubik's cube activities for kids: 8 classroom and party ideas</title>
     <link>https://whewbiks.com/blog/rubiks-cube-activities-for-kids-classroom-party/</link>

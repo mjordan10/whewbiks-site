@@ -44,12 +44,16 @@
   "date": "2026-12-15"
  },
  "/blog/": {
-  "hash": "0118048246905eaf9a5ed5507df084b283f39635",
-  "date": "2026-12-15"
+  "hash": "fc5df9d22ac57321177ebfe672dd9de153905b53",
+  "date": "2026-12-16"
  },
  "/blog/intermediate/": {
-  "hash": "dfa578e7178cb4ae3e40ac8719a33f8d1758b722",
-  "date": "2026-12-13"
+  "hash": "aaf5b151557ad64fec4e75d395dc591f508a81c3",
+  "date": "2026-12-16"
+ },
+ "/blog/intuitive-f2l-for-beginners/": {
+  "hash": "fb3f58daf3b1436fca7c1fc32a1ffc753f4ad4c6",
+  "date": "2026-12-16"
  },
  "/blog/my-kid-scrambled-their-rubiks-cube/": {
   "hash": "dd8e54df9f1d840a0b5ab76dcffcb1167f0c3425",

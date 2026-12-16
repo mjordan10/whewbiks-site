@@ -1,0 +1,67 @@
+<!--
+{"title": "Intuitive F2L for Beginners: Pair and Insert Without Memorizing",
+ "desc": "Intuitive F2L for beginners: learn to pair a corner with its edge and insert them together, with 5 simple cases checked on a simulator. No long list to memorize.",
+ "h1": "Intuitive F2L for beginners: pair a corner and edge, then insert",
+ "lead": "If you already solve the first two layers one piece at a time, F2L is the next step. You join each white corner to its middle-layer edge on top, then drop both in with three or four turns.",
+ "date": "2026-12-16", "audience": "intermediate",
+ "keywords": ["intuitive f2l", "f2l for beginners", "how to do f2l", "rubik's cube f2l", "first two layers rubik's cube faster", "f2l pairs", "beginner f2l cases"],
+ "related": ["rubiks-cube-finger-tricks-r-u-r-u", "2-look-oll-for-beginners", "rubiks-cube-notation-explained"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/rubiks-cube-solver-no-algorithms/"],
+ "q": "What is intuitive F2L on a Rubik's cube?",
+ "answer": "Intuitive F2L means solving the first two layers by pairing each white corner with its matching middle edge in the top layer and inserting them together. You learn a few short moves and understand why they work, instead of memorizing 41 algorithms.",
+ "faq": [["How many moves do I need to learn for intuitive F2L?", "Five short sequences cover the basic cases in this guide: R U R', F' U' F, U R U' R', U' F' U F and R U' R'. Every other case is set up into one of these."], ["What do I do if a piece is stuck in the wrong slot?", "Turn that slot to the front right and do R U R'. It lifts both pieces into the top layer without touching the cross or the other slots."], ["Do I need F2L to use Whewbiks?", "No. The solver finishes any cube with no algorithms. F2L is optional learning for people who already solve on their own and want to get faster."]]
+}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms. This guide is for people who already solve on their own and want a faster way through the first two layers.</div>
+
+<h2>What F2L changes</h2>
+<p>The usual beginner method solves the first two layers in two passes. First you put in the four white corners, then you go back and put in the four middle edges. Every edge insert is a long eight-move sequence.</p>
+<p>F2L (first two layers) does both at once. For each slot, you find the white corner and the edge that belong there, join them into a little two-piece block on top, and drop the block in. A slot often takes three or four turns instead of a dozen.</p>
+<p>"Intuitive" means you learn the idea, not a list. Speedcubers know 41 F2L cases by heart, but you don't need any of that to get most of the benefit. Five short moves and a bit of thinking cover nearly everything.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li><b>Solve the white cross on the bottom.</b> Hold it with white on the bottom and yellow on top from now on. F2L only works if you can see the top layer while you solve.</li>
+  <li><b>Know the letters.</b> R, U and F, with or without an apostrophe. If they're new, read <a href="/blog/rubiks-cube-notation-explained/">Rubik's cube notation explained</a>. Quick reminder: <span class="alg">U</span> turns the top to the left.</li>
+  <li><b>Work on the front right slot.</b> Whichever slot you're filling, turn the whole cube so that slot is at the front right. Every move in this guide is written for that spot.</li>
+</ul>
+
+<h2>The idea: make a pair, then insert it</h2>
+<p>A finished slot is a white corner sitting on top of its edge, both showing the same two side colors. So that's what you build on top first: the corner and edge side by side, with their matching colors lined up. That's the pair.</p>
+<p>Then you insert the pair as one block. Lift the empty slot up with one turn, slide the pair over it with a top turn, and bring the slot back down. That three-move shape, out, across, back, is the whole trick. It's also why your cross never breaks: the slot always comes back to where it started.</p>
+
+<h2>Five cases to learn first</h2>
+<p>In every case below, the corner and its edge are both in the top layer, and the empty slot is at the front right. We checked each one on a cube simulator: it fills the slot and leaves the cross and the other slots alone.</p>
+<table>
+  <tr><th>What you see on top</th><th>Do</th></tr>
+  <tr><td>Corner above the slot, white facing right. Edge at the back of the top, its top color matches the front center.</td><td><span class="alg">R U R'</span></td></tr>
+  <tr><td>Corner above the slot, white facing you. Edge on the left of the top, its top color matches the right center.</td><td><span class="alg">F' U' F</span></td></tr>
+  <tr><td>Corner above the slot, white facing you. Edge just to its right, its side color matches the right center.</td><td><span class="alg">U R U' R'</span></td></tr>
+  <tr><td>Corner above the slot, white facing right. Edge just in front of it, its front color matches the front center.</td><td><span class="alg">U' F' U F</span></td></tr>
+  <tr><td>A ready-made pair at the front left of the top, white facing left, both front stickers the right center's color.</td><td><span class="alg">R U' R'</span></td></tr>
+</table>
+<p>Notice the pattern. The 3-move cases join and insert in one go. The 4-move cases start with a U turn that splits the pieces just enough so they meet in the slot.</p>
+<!--cta-->
+
+<h2>When it doesn't look like a case</h2>
+<p>Most of the time the pieces won't line up neatly. That's where the "intuitive" part comes in. Your goal is to move one piece without moving the other, until you reach one of the five cases.</p>
+<ol class="steps-list">
+  <li><b>Turn the top first.</b> A single U, U' or U2 often turns a messy spot into a case from the table. Try that before anything else.</li>
+  <li><b>White facing up?</b> Turn the top so the corner sits above the empty slot, then do <span class="alg">R U2 R'</span>. Now the white sticker faces the side, and you can look for a case again.</li>
+  <li><b>A piece stuck in a slot?</b> Turn the cube so that slot is at the front right and do <span class="alg">R U R'</span>. It lifts both of that slot's pieces into the top layer without touching the cross or the other slots.</li>
+  <li><b>Pieces joined the wrong way?</b> If the corner and edge are side by side but the colors don't match, split them up with the same out, across, back idea, then rejoin them the right way round.</li>
+</ol>
+<p>Don't worry about doing it in the fewest moves. Early on, any route that keeps the cross intact is a good route. Speed comes from recognizing cases, and that comes from repetition.</p>
+
+<h2>A practice plan</h2>
+<ol class="steps-list">
+  <li><b>Learn the table on a solved cube.</b> Do each sequence backwards to create the case, look at it, then solve it. Ten times each.</li>
+  <li><b>Then do real solves.</b> Solve the cross, then fill all four slots with pairs. Allow yourself to be slow, and look for the next pair while you insert the current one.</li>
+  <li><b>Keep your old method handy.</b> If you get lost, fall back to corner then edge for that slot. Mixing methods is fine while you learn.</li>
+  <li><b>Smooth out the moves.</b> Most of these sequences are R and U turns, which is exactly what <a href="/blog/rubiks-cube-finger-tricks-r-u-r-u/">finger tricks for R U R' U'</a> trains.</li>
+</ol>
+<p>Expect a week or two before pairs feel natural. Most people see their first two layers get noticeably faster after a few dozen solves, mainly because the long edge insert is gone.</p>
+
+<h2>What comes next</h2>
+<p>Once F2L is comfortable, the last layer is where the rest of your time goes. <a href="/blog/2-look-oll-for-beginners/">2-look OLL</a> makes the top yellow in two steps, and <a href="/blog/2-look-pll-last-layer-faster/">2-look PLL</a> finishes the cube. Together they cut a beginner solve time a lot.</p>
+<p>And if you'd rather skip all of this today, that's fine too. The <a href="/rubiks-cube-solver-no-algorithms/">no-algorithm solver</a> will finish any cube from wherever it is, one plain-English turn at a time.</p>
