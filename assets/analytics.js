@@ -254,7 +254,8 @@
           if (run.maxTurn / n * 100 < q && i / n * 100 >= q) send('solve_progress', base({ percent_complete: q, turn_number: i, total_turns: n }));
         });
         run.maxTurn = i;
-        // Reaching the last turn is not the same as finishing: the finish only counts once "Done" is tapped.
+        // Reaching the last turn is not the same as finishing: the finish counts once "Done" is tapped, or (since 2026-12-16)
+        // when the solver opens the finish screen by itself 7 seconds after the last turn has played.
         if (i === n) sendOnce('last' + (run.t0 || 0), 'solve_last_turn', base({ total_turns: n }));
       }
       return;
