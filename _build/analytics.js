@@ -287,6 +287,13 @@
       seconds_total: run.t0 ? Math.round((Date.now() - run.t0) / 1000) : undefined, start_mode: run.mode || undefined });
   });
 
+  // Back on the same turn after the phone reloaded the page mid-solve (since 2026-12-17 the solver remembers the turn).
+  document.addEventListener('whewbiks:resumed', function (e) {
+    var d = e.detail || {};
+    run.maxTurn = d.turn || 0; run.total = d.turns || run.total; if (!run.solveT0) run.solveT0 = Date.now();
+    send('solve_resumed', base({ turn_reached: d.turn, total_turns: d.turns }));
+  });
+
   // Leaving mid-solve (phone locked, app switched, tab closed) before the finish screen: shows where people stop.
   // Once per solve run and turn, so locking the phone twice on the same turn counts once.
   document.addEventListener('visibilitychange', function () {
