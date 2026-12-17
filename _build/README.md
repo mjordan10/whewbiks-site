@@ -36,7 +36,7 @@ Events:
 | Entering colors | `solver_side_complete` (side_number, input_method: tap or camera), `solver_previous_side`, `solver_undo`, `solver_clear_side`, `solver_check_cube`, `solver_check_issue` (issue_type) |
 | Camera | `scan_start`, `scan_capture`, `scan_cancel`, `scan_switch_camera`, `scan_error` (error_type), `scan_all_sides` |
 | Solving | `solve_ready` (total_turns), `solve_turns_start`, `solve_progress` (25, 50, 75%), `solve_last_turn` (reached the final turn), `solve_left_page` (left or locked the phone mid-solve before finishing; turn_reached, total_turns), `solve_resumed` (the page reloaded mid-solve and the solver put the visitor back on the same turn; turn_reached, total_turns), `solve_turn_back`, `solve_turn_replay`, `solve_keyboard_used`, `solve_complete` (total_turns, seconds; also fires for demos and already-solved cubes), `solve_success` (real solves only, fired by the solver at the same moment as the public solve counter; total_turns, seconds), `solve_review_last_turn`, `solver_help_open`, `solver_reenter_colors`, `solver_home` |
-| Affiliate links | `affiliate_click` (affiliate_program, product_name, link_location: quick_table or pick_card on gear pages, shop_box or inline in blog posts, link_text, link_url). Mark it as a key event in GA4. |
+| Affiliate links | `affiliate_click` (affiliate_program, product_name, link_location: quick_table, pick_card or pick_image (the cube drawing) on gear pages, shop_box or inline in blog posts, link_text, link_url). Mark it as a key event in GA4. |
 | Site and blog | `solver_cta_click` (cta_location: header, cta_mid_post, cta_end_of_post...), `internal_link_click` (link_location), `faq_open`, `scroll_depth` (25/50/75/90), `article_complete`, `rss_click`. GA4 enhanced measurement adds page views, outbound clicks and engagement time. |
 
 Mark `solve_success` as the key event in GA4 (real solves). `solver_start` can be a second one.
@@ -69,5 +69,5 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
 - intermediate: look-ahead for F2L, cross on the bottom, full PLL vs 2-look, getting under 1 minute
-- beginners: how to hold a cube, how a cube solver works, cube terms glossary
+- beginners: how to hold a cube, cube terms glossary
 - parents: what to do with a popped piece
