@@ -1,0 +1,54 @@
+<!--
+{"title": "How Does a Rubik's Cube Solver Work? A Plain-English Look Inside",
+ "desc": "What a cube solver does with your colors: how it checks them, how it finds about 20 turns out of 43 quintillion positions, and why it isn't cheating.",
+ "h1": "How does a Rubik's cube solver work?",
+ "lead": "You type in some colors, and a moment later a website knows exactly how to fix your cube. It can feel like a magic trick. Here's what actually happens, step by step, with no math degree needed.",
+ "date": "2026-12-17", "audience": "beginners",
+ "keywords": ["how does a rubik's cube solver work", "rubik's cube solver explained", "how do rubik's cube solvers find the solution", "is using a rubik's cube solver cheating", "kociemba algorithm explained", "how many positions does a rubik's cube have"],
+ "related": ["rubiks-cube-pieces-centers-edges-corners", "took-rubiks-cube-apart-put-back-together", "first-rubiks-cube-solve-what-to-expect"],
+ "topics": ["/rubiks-cube-solver-no-algorithms/", "/how-to-solve-a-rubiks-cube/", "/2x2-solver/"],
+ "q": "How does a Rubik's cube solver work?",
+ "answer": "It turns the colors you enter into a map of every piece, checks that the map describes a real cube, and then searches for a short series of turns that takes that cube back to solved. Whewbiks uses Kociemba's two-phase method for the 3×3 and a complete shortest-path table for the 2×2, then writes each turn in plain words for the way you're holding the cube.",
+ "faq": [["Is using a Rubik's cube solver cheating?", "No. It's a tool, like a map or a recipe. Many people just want a cube reset, and plenty of solvers use one to learn what a short solution looks like."], ["How many positions does a Rubik's cube have?", "A 3×3 has about 43 quintillion positions (43,252,003,274,489,856,000). A 2×2 has 3,674,160."], ["Why does the solver say my cube is impossible?", "Usually one color was entered wrong, often red and orange. If every color is right, a piece was probably put back twisted or flipped after the cube came apart."]]
+}
+-->
+<div class="note"><b>The short version:</b> a solver does three jobs. It reads your colors and works out where every piece is, it checks that those pieces make a real cube, and it searches for a short way back to solved. Then it tells you the turns one at a time.</div>
+
+<h2>Step 1: Your colors become a map of pieces</h2>
+<p>To you, a scrambled cube is 54 colored squares. To a solver, it's 20 moving pieces: 8 corners and 12 edges. The 6 center squares never move, so they tell the solver which color belongs on which side.</p>
+<p>When you copy a side, the solver doesn't just store "red, blue, blue." It groups the squares into pieces. The corner where the top, front and right sides meet might be white, green and red. That one corner belongs in exactly one place on a solved cube, so the solver now knows where it is and where it needs to go.</p>
+<p>Do that for every piece and you have a complete map of the scramble. If you want to know more about the three kinds of pieces, our guide to <a href="/blog/rubiks-cube-pieces-centers-edges-corners/">centers, edges and corners</a> explains them.</p>
+
+<h2>Step 2: It checks that your cube is real</h2>
+<p>Before searching for anything, a good solver makes sure the map makes sense. A single wrong square can describe a cube that doesn't exist, and no amount of searching will solve it. Whewbiks checks a few things:</p>
+<ul>
+  <li><b>Color counts.</b> A 3×3 has exactly nine squares of each color. Eight blues and ten greens means one square was entered wrong.</li>
+  <li><b>Real pieces.</b> Every corner and edge has to be a combination that exists. A corner can't have red and orange on it, because those colors are on opposite sides.</li>
+  <li><b>No doubles.</b> Each piece exists once. Two white, green and red corners means one was misread.</li>
+  <li><b>Hidden rules.</b> Even with all the right pieces, a cube can be unsolvable if a corner is twisted in place or an edge is flipped. That only happens when a cube is taken apart and put back wrong.</li>
+</ul>
+<p>That last check matters more than you'd think. If you put a cube back together at random, only 1 in 12 ways can actually be solved by turning. Our guide on <a href="/blog/took-rubiks-cube-apart-put-back-together/">putting a cube back together</a> shows how to fix it if this happens to you.</p>
+
+<h2>Step 3: It searches for a short way home</h2>
+<p>This is the part that feels like magic. A 3×3 has 43,252,003,274,489,856,000 possible positions. That's about 43 quintillion. Trying every one would take far too long, even for a fast computer.</p>
+<p>So solvers use a shortcut. Whewbiks uses a well-known method called the two-phase algorithm, published by Herbert Kociemba in 1992. In plain words, it works like this:</p>
+<ol class="steps-list">
+  <li><b>Phase one: get the cube "tidy."</b> The solver looks for turns that leave every piece facing a sensible direction and put the four middle-layer edges somewhere in the middle layer. The cube still looks scrambled, but it's now in a much smaller family of positions.</li>
+  <li><b>Phase two: finish using only gentle turns.</b> From that tidy state, the solver only needs quarter turns of the top and bottom and half turns of the four sides. With so few choices, it can search the rest quickly.</li>
+  <li><b>Check the total.</b> It tries short phase-one answers first and stops as soon as both phases together fit in 22 turns or fewer.</li>
+</ol>
+<p>The result is usually around 20 turns, counting a half turn as one. That's close to the best possible: in 2010, researchers proved that every 3×3 scramble can be solved in 20 turns or fewer. For comparison, the beginner's layer-by-layer method often takes 100 turns or more.</p>
+<!--cta-->
+
+<h2>The 2×2 gets the perfect answer</h2>
+<p>A 2×2 is small enough to handle a different way. It has only 3,674,160 positions. When you ask the <a href="/2x2-solver/">2×2 solver</a> for a solution, Whewbiks first builds a table that records how far every one of those positions is from solved.</p>
+<p>Solving is then easy. From your position, it picks any turn that brings the cube one step closer, and repeats until it reaches zero. That always gives a shortest solution, and no 2×2 ever needs more than 11 turns.</p>
+
+<h2>Step 4: It translates the turns for your hands</h2>
+<p>A computer thinks in letters like R, U and F. Most people don't, and they shouldn't have to. This is where many solvers lose beginners, and where Whewbiks spends most of its effort.</p>
+<p>At the start, you hold the cube with the white center facing you and tap the colors of the top and right centers. That tells the solver exactly how the cube sits in your hands. Every turn can then be written for you: "Turn the right side up, away from you," with an arrow and a 3D cube showing the move. A half turn is marked clearly as two quarter turns, so you never wonder whether you went far enough.</p>
+<p>All of this runs inside your browser. Your cube's colors never leave your device.</p>
+
+<h2>Is it cheating to use a solver?</h2>
+<p>Not at all. Nobody calls it cheating to use a map in a new city. If your goal is a solved cube for a child, a solver is simply the quickest way to get there.</p>
+<p>If you'd like to learn to solve it yourself one day, following a solver a few times is a gentle start. You get used to holding the cube, turning layers cleanly and seeing it come together. Our guide to <a href="/blog/first-rubiks-cube-solve-what-to-expect/">your first solve</a> covers what that feels like, and the <a href="/how-to-solve-a-rubiks-cube/">how to solve page</a> points you to the classic method when you're ready. Either way, you never need an algorithm to use the solver. That's the whole idea behind a <a href="/rubiks-cube-solver-no-algorithms/">solver with no algorithms</a>.</p>

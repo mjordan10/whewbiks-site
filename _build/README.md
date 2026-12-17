@@ -69,5 +69,5 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
 - intermediate: look-ahead for F2L, cross on the bottom, full PLL vs 2-look, getting under 1 minute
-- beginners: how to hold a cube, how a cube solver works, cube terms glossary
+- beginners: how to hold a cube, cube terms glossary
 - parents: what to do with a popped piece
