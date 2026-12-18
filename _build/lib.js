@@ -180,7 +180,21 @@ function writeSitemap() {
   walk(ROOT);
   urls.sort((a, b) => a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b));
   const pri = u => u === '/' ? '1.0' : /^\/blog\/[^/]+\/$/.test(u) && !/^\/blog\/(beginners|parents|intermediate)\/$/.test(u) ? '0.7' : '0.8';
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${next[u].date}</lastmod><priority>${pri(u)}</priority></url>`).join('\n')}\n</urlset>\n`;
+  // Language versions of the solver also list each other (and x-default) in the sitemap, matching the hreflang
+  // links in their heads. Every language page must exist and carry the same set, or the build stops.
+  const langPaths = I18N.LANGS.map(l => l.path);
+  const alts = `${I18N.LANGS.map(l => `\n    <xhtml:link rel="alternate" hreflang="${l.tag}" href="${ORIGIN}${l.path}"/>`).join('')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/>\n  `;
+  const wantHead = I18N.hreflangLinks(ORIGIN);
+  for (const u of langPaths) {
+    if (!urls.includes(u)) throw new Error(`hreflang: language page ${u} is missing`);
+    const head = fs.readFileSync(path.join(ROOT, u, 'index.html'), 'utf8');
+    if (!head.includes(wantHead)) throw new Error(`hreflang: ${u} doesn't carry the full set of hreflang links`);
+    if (!head.includes(`<link rel="canonical" href="${ORIGIN}${u}">`)) throw new Error(`hreflang: ${u} canonical isn't itself`);
+  }
+  const entry = u => langPaths.includes(u)
+    ? `  <url><loc>${ORIGIN}${u}</loc><lastmod>${next[u].date}</lastmod><priority>${pri(u)}</priority>${alts}</url>`
+    : `  <url><loc>${ORIGIN}${u}</loc><lastmod>${next[u].date}</lastmod><priority>${pri(u)}</priority></url>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(entry).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
   fs.writeFileSync(store, JSON.stringify(next, null, 1));
   return urls;
