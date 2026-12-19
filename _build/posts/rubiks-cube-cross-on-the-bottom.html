@@ -1,0 +1,80 @@
+<!--
+{"title": "Rubik's Cube Cross on the Bottom: How to Solve It Without Flipping",
+ "desc": "Learn to solve the white cross on the bottom of a Rubik's cube: 6 edge cases checked on a simulator, how to keep placed edges safe, and a week-long practice plan.",
+ "h1": "How to solve the cross on the bottom of a Rubik's cube",
+ "lead": "Most beginners build the white cross on top, then flip the cube over. Solving it on the bottom saves that flip and lets you see your next pieces sooner. Here is how to make the switch without getting lost.",
+ "date": "2026-12-19", "audience": "intermediate",
+ "keywords": ["rubik's cube cross on the bottom", "how to solve the cross on the bottom", "white cross on bottom", "solve cross upside down", "rubik's cube cross faster", "cross on bottom for beginners", "rubik's cube cross tips"],
+ "related": ["intuitive-f2l-for-beginners", "rubiks-cube-finger-tricks-r-u-r-u", "rubiks-cube-notation-explained"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/rubiks-cube-solver-no-algorithms/"],
+ "q": "How do you solve the white cross on the bottom of a Rubik's cube?",
+ "answer": "Hold the cube with white on the bottom and bring each white edge down to sit under its matching side center, using short moves like F2 for an edge with white facing up and R' F R for an edge with white facing sideways. Track the edges by their side colors, since you can't see the white stickers easily, and practice by slowly moving more of the cross to the bottom.",
+ "faq": [["Why do speedcubers solve the cross on the bottom?", "It saves flipping the cube over after the cross, and it keeps the top layer in view, so you can spot the pieces for the first two layers while you finish the cross."], ["How many moves should the cross take?", "Every cross can be solved in 8 moves or fewer. If yours often take 12 or more, plan the first two edges before you start turning."], ["Do I need to learn this to use Whewbiks?", "No. The solver finishes any cube with no algorithms. Solving the cross on the bottom is optional learning for people who already solve on their own."]]
+}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms. This guide is for people who can already solve on their own and want a smoother start to every solve.</div>
+
+<h2>Why move the cross to the bottom</h2>
+<p>The beginner method usually has you make a white cross on top, where you can see it. Then you flip the cube so white is on the bottom and carry on with the corners or with F2L pairs.</p>
+<p>That flip costs more than it seems. You lose a second or two, and you lose track of every piece you spotted on the way. With the cross already on the bottom, you skip the flip and the top layer stays in view, which is exactly where your next pieces are waiting.</p>
+<p>It also makes <a href="/blog/intuitive-f2l-for-beginners/">intuitive F2L</a> much easier, because every pair you build lives in the top layer.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li><b>Know the letters.</b> This guide uses R, F, L and U, with or without an apostrophe. If they're new, read <a href="/blog/rubiks-cube-notation-explained/">Rubik's cube notation explained</a>. Quick reminder: <span class="alg">U</span> turns the top to the left, and <span class="alg">F</span> turns the front clockwise as you look at it.</li>
+  <li><b>Hold white on the bottom and yellow on top.</b> Keep it that way for the whole solve.</li>
+  <li><b>Read edges by their other color.</b> Each white edge has a second color: green, red, blue or orange. That color decides where the edge goes. A white and green edge belongs under the green center.</li>
+</ul>
+
+<h2>The basic move: put the slot in front</h2>
+<p>For each edge, turn the whole cube so the center of its other color faces you. Now the edge's home is the bottom front spot, right under that center. Every case below is written for that spot.</p>
+<p>The cross pieces you already placed are safe as long as you only turn the front face or turn the top, or you undo any other face you turn. That is why some cases below start with a side turn and end with its reverse.</p>
+
+<h2>Six cases to learn</h2>
+<p>In every case, the white and green edge is the one you're placing, the green center faces you, and the other three cross edges are already in place. We checked each one on a cube simulator: it places the edge and keeps the other three cross edges where they were.</p>
+<table>
+  <tr><th>Where the edge is</th><th>Do</th></tr>
+  <tr><td>Top front, white facing up</td><td><span class="alg">F2</span></td></tr>
+  <tr><td>Top right, white facing right</td><td><span class="alg">R' F R</span></td></tr>
+  <tr><td>Top front, white facing you</td><td><span class="alg">U' R' F R</span></td></tr>
+  <tr><td>Middle layer, front right, green facing you</td><td><span class="alg">F</span></td></tr>
+  <tr><td>Middle layer, front left, green facing you</td><td><span class="alg">F'</span></td></tr>
+  <tr><td>Middle layer, front right, white facing you</td><td><span class="alg">R U R' F2</span></td></tr>
+</table>
+<p>If a white edge sits in the top layer but somewhere else, turn the top first. A single U, U' or U2 brings it to the top front or top right, and then the table applies.</p>
+<!--cta-->
+
+<h2>When the edge is already on the bottom</h2>
+<p>Sometimes a white edge is on the bottom but in the wrong place, or in the right place with white facing out. Bring it back up and treat it as a top edge.</p>
+<ol class="steps-list">
+  <li><b>Turn the cube</b> so that edge is at the bottom front.</li>
+  <li><b>Do F2.</b> The edge comes up to the top front, and no other cross edge moves.</li>
+  <li><b>Find its home.</b> Turn the top until the edge sits above its own center, then turn the cube so that center faces you.</li>
+  <li><b>Use the table.</b> White facing up means F2. White facing you means U' R' F R.</li>
+</ol>
+<p>For the common flipped case, where the edge is in its home spot but white faces you, the whole fix is <span class="alg">F2 U' R' F R</span>. We checked that one too.</p>
+
+<h2>Plan the first two edges before you turn</h2>
+<p>The real speed in the cross comes from planning, not from turning fast. Every cross can be solved in 8 moves or fewer, so a 15 move cross means some moves were wasted.</p>
+<ul>
+  <li><b>Find all four white edges first.</b> Before any turn, look around the cube and note where each one is.</li>
+  <li><b>Plan two edges.</b> Work out the moves for the easiest edge, then the next one, in your head. Two is plenty to start with.</li>
+  <li><b>Use the fact that edges move together.</b> A single F2 can sometimes bring one edge home while lifting another into a good spot. Spotting that comes with practice.</li>
+  <li><b>Place edges relative to each other.</b> You don't have to match the side centers until the end. Two edges that are opposite each other on the bottom will line up with one bottom turn later.</li>
+</ul>
+
+<h2>A one week practice plan</h2>
+<ol class="steps-list">
+  <li><b>Days 1 and 2.</b> Build the cross on top as usual, then flip the cube and finish the last edge on the bottom. Use the table.</li>
+  <li><b>Days 3 and 4.</b> Place the last two edges on the bottom. Start each solve by making half the cross on top, then flip.</li>
+  <li><b>Days 5 to 7.</b> Do the whole cross on the bottom. It will feel slow. Keep at it for about 50 solves and it starts to feel normal.</li>
+</ol>
+<p>Peeking is fine at first. Tilt the cube toward you to check the white stickers. Over time you'll trust the side colors and stop looking.</p>
+<p>If your hands feel clumsy on R' F R, the turning half of our <a href="/blog/rubiks-cube-finger-tricks-r-u-r-u/">finger tricks guide</a> helps. Keep the grip loose and let the wrists do the work.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><b>Matching white but not the side color.</b> A cross with all white down but the wrong colors next to the centers isn't finished. Check that each edge's side color matches its center.</li>
+  <li><b>Breaking a placed edge.</b> If you turn R, L or B to move a piece, turn it back afterward, or you'll lift a cross edge out.</li>
+  <li><b>Rushing the start.</b> Spend a few seconds planning. That beats turning fast and fixing mistakes.</li>
+</ul>

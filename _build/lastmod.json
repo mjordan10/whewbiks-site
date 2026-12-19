@@ -52,12 +52,12 @@
   "date": "2026-12-15"
  },
  "/blog/": {
-  "hash": "7857f480eacceb4362737ba68b97e3d7ec41614a",
-  "date": "2026-12-18"
+  "hash": "5e7c705f0668dd35c1ee8e6387cf02d44265075c",
+  "date": "2026-12-19"
  },
  "/blog/intermediate/": {
-  "hash": "aaf5b151557ad64fec4e75d395dc591f508a81c3",
-  "date": "2026-12-16"
+  "hash": "9368a3411fdbd86611ee2f7f181d22f74a26e02b",
+  "date": "2026-12-19"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "fb3f58daf3b1436fca7c1fc32a1ffc753f4ad4c6",
@@ -74,6 +74,10 @@
  "/blog/rubiks-cube-activities-for-kids-classroom-party/": {
   "hash": "6c08042d809ebe1a7b44685734431d77e510e3a6",
   "date": "2026-12-15"
+ },
+ "/blog/rubiks-cube-cross-on-the-bottom/": {
+  "hash": "5243f5dfd31473949986f945dcea2835cbcb91db",
+  "date": "2026-12-19"
  },
  "/blog/rubiks-cube-finger-tricks-r-u-r-u/": {
   "hash": "61993a0b15db96c7124e49b167dcfba1db052c4c",

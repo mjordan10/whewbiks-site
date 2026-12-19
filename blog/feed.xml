@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 18 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>How to solve the cross on the bottom of a Rubik's cube</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-cross-on-the-bottom/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-cross-on-the-bottom/</guid>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Intermediate</category>
+    <description>Learn to solve the white cross on the bottom of a Rubik's cube: 6 edge cases checked on a simulator, how to keep placed edges safe, and a week-long practice plan.</description>
+  </item>
   <item>
     <title>How to clean a Rubik's cube without ruining it</title>
     <link>https://whewbiks.com/blog/how-to-clean-a-rubiks-cube/</link>
