@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 19 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Rubik's cube terms explained in plain English</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-terms-glossary/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-terms-glossary/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>What do F2L, OLL, PLL, algorithm, scramble and lockup mean? A plain-English glossary of Rubik's cube terms, grouped so beginners can find words fast.</description>
+  </item>
   <item>
     <title>How to solve the cross on the bottom of a Rubik's cube</title>
     <link>https://whewbiks.com/blog/rubiks-cube-cross-on-the-bottom/</link>
