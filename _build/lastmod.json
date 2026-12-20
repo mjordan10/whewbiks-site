@@ -24,8 +24,8 @@
   "date": "2026-12-15"
  },
  "/blog/beginners/": {
-  "hash": "bc71c1bc6bbc007005653aeedcbe03d520f08662",
-  "date": "2026-12-17"
+  "hash": "ceb7239c6daa98dacae08806ac03f235390f25db",
+  "date": "2026-12-20"
  },
  "/blog/best-first-rubiks-cube-for-kids-by-age/": {
   "hash": "5fda5a1c0923697f27d48255341b2c707f82e328",
@@ -52,8 +52,8 @@
   "date": "2026-12-15"
  },
  "/blog/": {
-  "hash": "5e7c705f0668dd35c1ee8e6387cf02d44265075c",
-  "date": "2026-12-19"
+  "hash": "c5da6fec0c2c57ebad56a57d0e51ccf6dd3adc8a",
+  "date": "2026-12-20"
  },
  "/blog/intermediate/": {
   "hash": "9368a3411fdbd86611ee2f7f181d22f74a26e02b",
@@ -102,6 +102,10 @@
  "/blog/rubiks-cube-stuck-hard-to-turn/": {
   "hash": "2150562e8b73b64589d6d5fb42aa4df82d3c0dc6",
   "date": "2026-12-15"
+ },
+ "/blog/rubiks-cube-terms-glossary/": {
+  "hash": "3592f2ea6b14b23762cac3f5ed839215e37f6336",
+  "date": "2026-12-20"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
   "hash": "f6eca43a09f11252b6f22a8b5b99261fc2644bc9",
