@@ -67,12 +67,11 @@ d.addEventListener('DOMContentLoaded',function(){var b=d.createElement('div');b.
 b.textContent=m[1]?'Done! Your visits on this browser won\\u2019t be counted in Whewbiks analytics.':'Done! Your visits on this browser are counted in Whewbiks analytics again.';b.onclick=function(){b.remove()};d.body.appendChild(b);setTimeout(function(){b.remove()},8000)})}})(window,document);</script>`;
 // Page facts every event carries (sent to GTM before the container loads). No personal data.
 // site_language: the page's language (en, es, zh...). Every language reports into the same GA4 property; this is
-// what reports filter by. GTM sends it with every event (see make-gtm-container.js). The gtag('set') copy is what
-// puts these facts on the Google tag's own page_view (its configuration settings alone don't reach that hit).
+// what reports filter by. GTM sends it with every event (see make-gtm-container.js).
 function gtmHead(page = {}) {
   if (!GTM_ID) return '';
   const ctx = Object.fromEntries(Object.entries({ site_language: 'en', ...page }).filter(([, v]) => v != null && v !== ''));
-  return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push(${JSON.stringify(ctx).replace(/</g, '\\u003c')});(function(){function g(){window.dataLayer.push(arguments)}g('set',${JSON.stringify(ctx).replace(/</g, '\\u003c')})})();</script>
+  return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push(${JSON.stringify(ctx).replace(/</g, '\\u003c')});</script>
 ${NO_TRACK}
 <!-- Google Tag Manager -->
 <script>if(!window.whewbiksNoTrack)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
