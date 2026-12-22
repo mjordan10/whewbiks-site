@@ -171,6 +171,8 @@
     'scan-solve': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'scan_message' })); },
     // "Check again", offered on every side while a cube-check problem is open
     'recheck': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'check_again', side_number: sideNumber() })); },
+    // "Fix it for me" on a side that was copied with the cube held another way: turns it and checks again
+    'turn-fix': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'turned_side_fix', side_number: sideNumber() })); },
     'r-go': function () { run.solveT0 = Date.now(); send('solve_turns_start', base({ total_turns: run.total })); },
     'm-back': function () { send('solve_turn_back', base()); },
     'm-again': function () { send('solve_turn_replay', base()); },
@@ -199,7 +201,7 @@
 
   // Messages under the color grid: what stopped someone, and camera problems.
   var KEYED = { missing_squares: ['solver_check_issue', 'missing_squares'], color_count: ['solver_check_issue', 'color_count'],
-    impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'],
+    impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'], side_turned: ['solver_check_issue', 'side_turned'],
     camera_blocked: ['scan_error', 'camera_blocked'], no_camera: ['scan_error', 'no_camera'], scan_all_sides: ['scan_all_sides', null] };
   var MSG = [
     [/still gray/i, 'solver_check_issue', 'missing_squares'],
