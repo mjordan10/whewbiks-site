@@ -547,6 +547,7 @@ body.scanning #grid, body.scanning .board-head .tip, body.scanning .palette, bod
 .lang-suggest .flag{box-shadow:0 0 0 1px rgba(255,255,255,.4)}
 @media (max-width:600px){.lang-pick .lang-cur{display:none}.lang-pick>summary{padding:6px 9px;gap:5px}}
 @media (max-width:360px){.lang-pick .caret{display:none}}
+.done-gear{margin:14px 0 0;font-size:15px;color:var(--muted)}.done-gear a{font-weight:600}
 </style>
 <script src="/assets/analytics.js" defer></script>
 </head>
@@ -3890,7 +3891,7 @@ function renderDone(already){
     <div class="solve-actions" style="justify-content:center">
       ${moves.length ? `<button class="btn" id="d-back">${t('done.review')}</button>` : ''}
       <button class="btn primary" id="d-new">${t('done.again')}</button>
-    </div></div>`;
+    </div>${!already && !isDemo ? '<p class="done-gear">Want a cube that turns more easily next time? <a href="/best-rubiks-cube-for-beginners/">See our cube picks</a>.</p>' : ''}</div>`;
   if($('#d-back')) $('#d-back').onclick = () => { mIdx = moves.length-1; renderMove(true); };
   $('#d-new').onclick = () => { colors = blank(); undoStack = []; bad = new Set(); startHold(); };
   if(!already){ confetti(); if(!isDemo && !counted){ counted = true; SolvedCounter.hit(); try{ document.dispatchEvent(new CustomEvent('whewbiks:solved', {detail:{cube: N + 'x' + N, turns: moves.length}})); }catch(e){} } }
