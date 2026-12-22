@@ -177,6 +177,14 @@ function buildHome(html, lang = 'en') {
   html = html.replace(/(<div class="cube-switch"[\s\S]*?<\/div>)/, m => m + '\n    ' + I18N.pickerHtml(lang));
   must(/<h1>[\s\S]*?<\/h1>/, 'h1');
   html = html.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1 class="brand-h1"><em>Whew</em><span class="h1-sub">${lang === 'en' ? "Your place to quickly solve a Rubik's Cube without algorithms." : H.h1sub}</span></h1>`);
+  // English only: one quiet line on the "All solved" screen pointing to the beginner gear page (our own page, no store
+  // links in the solver). Real solves only, not demos or already-solved cubes. Injected here so a new solver build keeps it.
+  if (lang === 'en') {
+    const doneRe = /(<button class="btn primary" id="d-new">\$\{t\('done\.again'\)\}<\/button>\s*<\/div>)(<\/div>`;)/;
+    if (!doneRe.test(html)) throw new Error('home (en): the solver done screen changed; move the cube picks line in build-site.js (search "done-gear")');
+    html = html.replace(doneRe, (m, a, b) => a + "${!already && !isDemo ? '<p class=\"done-gear\">Want a cube that turns more easily next time? <a href=\"/best-rubiks-cube-for-beginners/\">See our cube picks</a>.</p>' : ''}" + b);
+    html = html.replace('</style>', '.done-gear{margin:14px 0 0;font-size:15px;color:var(--muted)}.done-gear a{font-weight:600}\n</style>');
+  }
   must(/(<section class="how">[\s\S]*?<\/section>)/, 'how section');
   html = html.replace(/(<section class="how">[\s\S]*?<\/section>)/, (m) => m + (lang === 'en' ? homeContent : homeContentFor(lang)));
   must(/<footer>[\s\S]*?<\/footer>/, 'footer');
