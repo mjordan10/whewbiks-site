@@ -28,9 +28,11 @@
 - [How should an absolute beginner start with a Rubik's cube?](https://whewbiks.com/beginners/): Learn three facts first: the center squares never move, the cube is made of centers, edges and corners, and any scramble can be solved in about 20 turns. Then get your first solve with Whewbiks, which shows one plain-English turn at a time, and learn the layer-by-layer method later if you want to.
 - [What is Whewbiks?](https://whewbiks.com/faq/): Whewbiks is a free online solver for 3×3 and 2×2 puzzle cubes, made for beginners, kids and parents. You scan or tap in your cube's colors, then follow animated, plain-English turns, with no algorithms, app or sign-up.
 - [Which Rubik's cube should a beginner buy?](https://whewbiks.com/best-rubiks-cube-for-beginners/): For most beginners, the MoYu RS3 M V5: a smooth magnetic 3×3 that costs about $9 to $16 at US cube shops. For younger kids the YJ MGC 2×2 is an easier first win, and the original Rubik's Cube is the classic gift.
+- [Which speed cube should I buy to get faster?](https://whewbiks.com/best-speed-cube/): If you still use a stiff or toy-store cube, get a budget magnetic cube like the MoYu RS3 M V5, which costs about $9 to $16 at US cube shops. If you already have one and practice often, the MoYu WeiLong WR M or GAN 356 M at about $30 is the next real step up.
 
 ## Buying guides
 - [The best Rubik's cube for beginners](https://whewbiks.com/best-rubiks-cube-for-beginners/): The best Rubik's cube for beginners, kids and gifts: 5 easy-turning picks with typical prices, who each one suits, and what to skip. Picked by Whewbiks.
+- [The best speed cube for getting faster](https://whewbiks.com/best-speed-cube/): The best speed cube for getting faster at the Rubik's cube: 5 magnetic 3×3 picks from budget to step-up, with typical prices and who each one suits.
 
 ## Blog
 - [Whewbiks blog](https://whewbiks.com/blog/): guides for beginners, parents and intermediate solvers
