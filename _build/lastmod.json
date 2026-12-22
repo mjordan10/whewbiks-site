@@ -56,12 +56,12 @@
   "date": "2026-12-15"
  },
  "/blog/": {
-  "hash": "f0954fd1d0c32c6f5ec1c08151d61594e4729f1f",
-  "date": "2026-12-21"
+  "hash": "5df750e4508f3501f1803eef21f1b2ec3189da82",
+  "date": "2026-12-22"
  },
  "/blog/intermediate/": {
-  "hash": "9368a3411fdbd86611ee2f7f181d22f74a26e02b",
-  "date": "2026-12-19"
+  "hash": "125a7730ccfa900f75fd35e2dfdfd5ea244a0d8a",
+  "date": "2026-12-22"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "fb3f58daf3b1436fca7c1fc32a1ffc753f4ad4c6",
@@ -110,6 +110,10 @@
  "/blog/rubiks-cube-terms-glossary/": {
   "hash": "3592f2ea6b14b23762cac3f5ed839215e37f6336",
   "date": "2026-12-20"
+ },
+ "/blog/solve-rubiks-cube-under-a-minute/": {
+  "hash": "d3c1d2e03afa690f008513db0c3a30781cf6d8cb",
+  "date": "2026-12-22"
  },
  "/blog/stickered-vs-stickerless-rubiks-cube-for-kids/": {
   "hash": "f6eca43a09f11252b6f22a8b5b99261fc2644bc9",
