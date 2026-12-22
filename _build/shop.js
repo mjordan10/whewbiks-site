@@ -13,6 +13,8 @@
 //   allowed through Amazon's API. Say "compare current prices on Amazon" instead.
 // - Links only on the web pages: not in the RSS feed, emails or anything printed.
 // - Only suggest things that solve the reader's problem. No links in the solver, on the home page or in every post.
+// - Intermediate posts: one <!--shop:magnetic3,lube--> box, right after a sentence on why a freely turning cube helps
+//   that skill. Its note links to /best-speed-cube/.
 // Links open an Amazon search, not one product page: a product page can sell out or change, a search can't break,
 // and Amazon credits purchases made after the click either way.
 const TAG = 'whewbiks-20';
@@ -24,6 +26,7 @@ const PICKS = {
   mini2: ['Stickerless 2×2 mini cube', 'Only 8 pieces and easy to hold. A great first cube for kids under about 7.', '2x2 speed cube stickerless'],
   lube: ['Silicone cube lube', 'Made for cube plastic. One or two drops fix a scratchy cube, and a small bottle lasts years.', 'speed cube lube silicone'],
   classic: ["Classic stickered Rubik's Cube", 'The original look, if the cube is a gift and that matters.', "Rubik's Cube 3x3 original"],
+  magnetic3: ['Magnetic 3×3 speed cube', 'If you still solve on a stiff or toy-store cube, a budget magnetic speed cube stops cleanly at each quarter turn, so fewer turns catch or overshoot.', 'magnetic 3x3 speed cube'],
   giftset: ['Speed cube gift set', 'A 2×2, 3×3 and a few fun shapes in one box. Good for siblings or a classroom.', 'speed cube set 2x2 3x3 4x4'],
 };
 
@@ -36,7 +39,7 @@ function box(keys) {
   return `<aside class="shop-box" aria-label="Shopping suggestions">
   <p class="shop-h"><b>If you're shopping</b></p>
   <ul>${keys.map(k => `<li><a ${ATTRS(k, 'shop_box')}>${PICKS[k][0]}</a>${MARK}<br><span>${PICKS[k][1]}</span></li>`).join('')}</ul>
-  <p class="shop-note">Each link opens an Amazon search, so you can compare current prices and reviews. For specific models, see <a href="/best-rubiks-cube-for-beginners/">our beginner cube picks</a>.</p>
+  <p class="shop-note">Each link opens an Amazon search, so you can compare current prices and reviews. For specific models, see ${keys.includes('magnetic3') ? '<a href="/best-speed-cube/">our speed cube picks for getting faster</a>' : '<a href="/best-rubiks-cube-for-beginners/">our beginner cube picks</a>'}.</p>
 </aside>`;
 }
 

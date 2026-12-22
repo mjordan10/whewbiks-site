@@ -34,7 +34,8 @@ const faqLd = (list, lang) => ({ '@type': 'FAQPage', ...(lang ? { inLanguage: la
 const faqHtml = (list, h = 'h2') => `<div class="faq">${list.map(([q, a]) => `<details><summary><${h}>${esc(strip(q))}</${h}></summary><p>${/<a\s/.test(a) ? a : esc(a)}</p></details>`).join('')}</div>`;
 const speakable = { '@type': 'SpeakableSpecification', cssSelector: ['#quick-answer'] };
 
-// Topic pages (order = nav order). Keep in sync with content.js PAGES paths.
+// Topic pages (order = nav order). Keep in sync with content.js PAGES paths. '/best-rubiks-cube-for-beginners/' is the
+// gear page from gear.js, listed here so every page links to it.
 const TOPICS = [
   ['/solve-scrambled-rubiks-cube/', 'Solve it now'],
   ['/how-to-solve-a-rubiks-cube/', 'How to solve'],
@@ -44,6 +45,7 @@ const TOPICS = [
   ['/rubiks-cube-for-kids/', 'For kids'],
   ['/rubiks-cube-for-parents/', 'For parents'],
   ['/beginners/', 'Beginners'],
+  ['/best-rubiks-cube-for-beginners/', 'Best cubes'],
   ['/faq/', 'FAQ'],
 ];
 const NAV = [['/', 'Solver'], ...TOPICS, ['/blog/', 'Blog']];
