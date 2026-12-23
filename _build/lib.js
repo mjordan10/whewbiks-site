@@ -172,7 +172,9 @@ function writeSitemap() {
       else if (e.name === 'index.html') {
         const rel = '/' + path.relative(ROOT, dir).split(path.sep).filter(Boolean).join('/');
         const u = rel === '/' ? '/' : rel + '/';
-        const body = fs.readFileSync(p, 'utf8').replace(/© \d{4} Whewbiks/g, '').replace(/"dateModified":"[^"]*"/g, '');
+        const raw = fs.readFileSync(p, 'utf8');
+        if (/<meta http-equiv="refresh"/.test(raw)) continue; // forwarding pages (old addresses) stay out of the sitemap
+        const body = raw.replace(/© \d{4} Whewbiks/g, '').replace(/"dateModified":"[^"]*"/g, '');
         const h = crypto.createHash('sha1').update(body).digest('hex');
         next[u] = prev[u] && prev[u].hash === h ? prev[u] : { hash: h, date: today() };
         urls.push(u);

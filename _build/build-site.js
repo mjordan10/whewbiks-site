@@ -159,6 +159,11 @@ function buildHome(html, lang = 'en') {
   // this.Cube is always set, but Googlebot reads './cube' as a link and reports /cube as a 404.
   html = html.replace(/this\.Cube \|\| require\('\.\/cube'\)/g, 'this.Cube');
   if (/require\(\s*['"]\.{1,2}\//.test(html)) throw new Error(`home (${lang}): a relative require('./...') is left in the solver; Google crawls it as a link`);
+  // The solve counter calls its service with call('/get/') and call('/hit/'). Googlebot reads those strings as
+  // links and reported /get/ and /hit/ as 404s, so the slashes are added at run time instead. Same request as before.
+  must(/fetch\(API \+ path \+ KEY/, 'solve counter fetch');
+  html = html.replace('fetch(API + path + KEY', "fetch(API + '/' + path + '/' + KEY").replace("call('/get/')", "call('get')").replace("call('/hit/')", "call('hit')");
+  if (/['"]\/(get|hit)\/['"]/.test(html)) throw new Error(`home (${lang}): a '/get/' or '/hit/' string is left in the solver; Google crawls it as a link`);
   must(/<title>[^<]*<\/title>/, 'title'); html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(H.title)}</title>`);
   html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
   must(/<meta name="description"[^>]*>/, 'description');
@@ -204,6 +209,26 @@ const page404 = layout({ title: 'Page not found | Whewbiks', desc: "We couldn't 
 <p style="margin-top:28px">Or try: ${PAGES.map(p => `<a href="${p.path}">${p.nav}</a>`).join(' · ')} · <a href="/blog/">Blog</a></p></div>` })
   .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>\n/, '');
 
+// ---------- old addresses Google found ----------
+// Search Console listed these as 404s (Dec 2026): /cube came from the solver's old require('./cube') (fixed above),
+// /get/ and /hit/ from the solve counter's strings (fixed above). Each now forwards to the matching solver page.
+// No Tag Manager here on purpose: the visitor lands on a tracked page straight away, so tagging these too
+// would count one visit twice. noindex + canonical tell Google where the page lives; the sitemap skips them.
+const REDIRECTS = [['cube.html', '/'], ['ru/cube.html', '/ru/'], ['zh/cube.html', '/zh/'], ['get/index.html', '/'], ['hit/index.html', '/']];
+const redirectHtml = to => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Whewbiks</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${ORIGIN}${to}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+</head>
+<body><p>This page moved. <a href="${to}">Go to the Whewbiks solver</a>.</p></body>
+</html>
+`;
+
 // ---------- write ----------
 const w = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
 w('index.html', buildHome(fs.readFileSync(path.join(__dirname, 'solver.html'), 'utf8')));
@@ -211,6 +236,7 @@ for (const l of I18N.LANGS) if (l.code !== 'en') w(l.code + '/index.html', build
 for (const p of PAGES) w(p.path.replace(/^\//, '') + 'index.html', pageHtml(p));
 for (const [rel, html] of GEAR.buildGear()) w(rel, html);
 w('404.html', page404);
+for (const [rel, to] of REDIRECTS) w(rel, redirectHtml(to));
 w('llms.txt', `# Whewbiks
 
 > Whewbiks (whewbiks.com) is a free, browser-based Rubik's cube solver for 3x3 and 2x2 puzzle cubes, made for beginners, kids and parents. Users scan each side with a phone or webcam camera (processed on-device, never uploaded) or tap their cube's colors onto squares that start gray, in a guided order with a 3D preview of how to hold the cube. Whewbiks checks for mistakes (color counts, impossible pieces, twisted corners, flipped edges), then shows each move as a plain-English instruction, an arrow icon and an animated 3D cube. A 3x3 takes about 20 moves (Kociemba two-phase), a 2x2 takes 11 or fewer (optimal). No app, account or algorithms are needed. It works offline, and nothing is uploaded. Not affiliated with Rubik's Brand Ltd.

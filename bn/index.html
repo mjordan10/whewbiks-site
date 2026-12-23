@@ -4279,9 +4279,9 @@ const SolvedCounter = (() => {
   }
   function call(path){
     if(!live || !window.fetch) return;
-    fetch(API + path + KEY, {credentials:'omit', referrerPolicy:'no-referrer'}).then(r => r.ok ? r.json() : null).then(d => d && render(d.value)).catch(() => {});
+    fetch(API + '/' + path + '/' + KEY, {credentials:'omit', referrerPolicy:'no-referrer'}).then(r => r.ok ? r.json() : null).then(d => d && render(d.value)).catch(() => {});
   }
-  return { load: () => call('/get/'), hit: () => call('/hit/') };
+  return { load: () => call('get'), hit: () => call('hit') };
 })();
 SolvedCounter.load();
 
