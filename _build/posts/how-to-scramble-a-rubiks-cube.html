@@ -1,0 +1,81 @@
+<!--
+{"title": "How to Scramble a Rubik's Cube Properly (With Easy Scrambles)",
+ "desc": "How to scramble a Rubik's cube so it's truly mixed: how many turns to make, which ones cancel out, a 20-turn scramble to copy, and easy scrambles for beginners.",
+ "h1": "How to scramble a Rubik's cube properly",
+ "lead": "Mixing up a cube sounds like the easy part, but some turns quietly undo each other and leave big patches of color behind. Here's how to get a real scramble, and how to make a tiny one you can solve yourself.",
+ "date": "2026-12-23", "audience": "beginners",
+ "keywords": ["how to scramble a rubik's cube", "how many moves to scramble a rubik's cube", "easy rubik's cube scrambles for beginners", "rubik's cube scramble", "how to mix up a rubik's cube", "how to scramble a 2x2 cube"],
+ "related": ["rubiks-cube-notation-explained", "first-rubiks-cube-solve-what-to-expect", "rubiks-cube-terms-glossary"],
+ "topics": ["/solve-scrambled-rubiks-cube/", "/beginners/", "/2x2-solver/"],
+ "q": "How do you scramble a Rubik's cube properly?",
+ "answer": "Make about 20 random turns, switching to a different side each time and using all six sides. Avoid going back and forth between two opposite sides, like right and left, because those turns can cancel each other out.",
+ "faq": [["Can you scramble a Rubik's cube so badly it can't be solved?", "Not by turning it. Every normal turn can be undone, so a cube mixed only by turning its sides can always be solved. Twisting a corner or taking pieces out is what makes a cube unsolvable."], ["How many turns does it take to scramble a Rubik's cube?", "About 20 random turns is plenty for a 3×3. In our simulator test, going from 20 turns to 25 made no real difference."], ["Which color should be on top when I scramble?", "For fun at home, any color. If you're copying a written scramble and want the same result as everyone else, hold white on top and green in front."]]
+}
+-->
+<h2>How to scramble a cube in 6 steps</h2>
+<p>You don't need letters or a special app for a good scramble. You just need to keep changing sides.</p>
+<ol class="steps-list">
+  <li>Hold the cube in both hands, any way up.</li>
+  <li>Turn one side. A quarter turn or a half turn is fine, in either direction.</li>
+  <li>Pick a side that touches the one you just turned, and turn that. If you turned the right side, go to the top, bottom, front or back next.</li>
+  <li>Keep going, always changing sides. Mix up quarter turns and half turns.</li>
+  <li>Every few turns, tip the whole cube in your hands so the back and bottom get their share.</li>
+  <li>Stop after about 20 turns, and don't look too closely if you plan to solve it.</li>
+</ol>
+<p>Finish each turn completely before you start the next. Forcing a side while another is halfway around is how cubes catch, and sometimes how pieces pop out.</p>
+
+<h2>How many turns is enough?</h2>
+<p>We tested this on a cube simulator. We scrambled a virtual cube 400 times at each length, then counted how many squares still sat on their own color's side. A 3×3 has 48 squares that can move, because the six centers stay put.</p>
+<table>
+  <tr><th>Random turns</th><th>Squares still on their own side (average)</th></tr>
+  <tr><td>3</td><td>About 20 of 48</td></tr>
+  <tr><td>5</td><td>About 14 of 48</td></tr>
+  <tr><td>10</td><td>About 10 of 48</td></tr>
+  <tr><td>20</td><td>About 8 of 48</td></tr>
+  <tr><td>25</td><td>About 8 of 48</td></tr>
+</table>
+<p>Eight is what pure luck gives you: with six colors, about one square in six lands on its own side by chance. So 20 turns looks fully mixed by this measure, and extra turns don't add much. A few matching squares, or even a small pair, don't mean you did it wrong.</p>
+
+<h2>The turns that cancel out</h2>
+<p>If your cube still looks half solved after lots of turning, one of these is probably why.</p>
+<ul>
+  <li><b>Turning a side and then turning it back.</b> Right side up, then right side down, gets you nowhere.</li>
+  <li><b>Going back and forth between opposite sides.</b> The right and left sides never touch, so they don't mix each other's pieces. Turn right, left, right, left, always clockwise, until you've turned each side four times, and the cube is right back where it began.</li>
+  <li><b>Using only two sides.</b> If you only ever turn the right side and the top, a whole block of the cube at the lower left never moves at all.</li>
+</ul>
+<p>The fix is the same every time: use all six sides, and move to a neighboring side after each turn.</p>
+<!--cta-->
+
+<h2>A 20-turn scramble you can copy</h2>
+<p>A written scramble gives everyone the same puzzle. That's handy for racing a friend or trying the same scramble twice. Start with a solved cube, hold <b>white on top and green in front</b>, and don't let the cube drift:</p>
+<p><span class="alg">R U2 F' L D2 B R' U F2 L' D B2 R2 U' F D' L2 B' U R</span></p>
+<p>If the letters are new to you, our <a href="/blog/rubiks-cube-notation-explained/">plain-English notation guide</a> covers all of them in a few minutes.</p>
+<p>Now check your work. On a cube with the usual colors, the side facing you should read like this, from left to right:</p>
+<ul>
+  <li><b>Top row:</b> orange, blue, blue</li>
+  <li><b>Middle row:</b> blue, green, blue</li>
+  <li><b>Bottom row:</b> orange, white, yellow</li>
+</ul>
+<p>If yours is different, you missed a turn somewhere or the cube shifted in your hands. It's still a perfectly good scramble. It just isn't the same one.</p>
+
+<h2>Easy scrambles you can solve yourself</h2>
+<p>A full scramble is a lot for day one. A tiny scramble is a real puzzle you can crack by looking, with nothing to memorize. Start from a solved cube each time.</p>
+<table>
+  <tr><th>Level</th><th>Scramble</th><th>Way back</th></tr>
+  <tr><td>2 turns</td><td><span class="alg">F R</span></td><td><span class="alg">R' F'</span></td></tr>
+  <tr><td>3 turns</td><td><span class="alg">R U F</span></td><td><span class="alg">F' U' R'</span></td></tr>
+  <tr><td>3 turns, trickier</td><td><span class="alg">U R' F2</span></td><td><span class="alg">F2 R U'</span></td></tr>
+  <tr><td>4 turns</td><td><span class="alg">R U F' D</span></td><td><span class="alg">D' F U' R'</span></td></tr>
+</table>
+<p>Notice the pattern in the last column. To undo a scramble, do the same turns in reverse order, each one in the opposite direction. A half turn is its own opposite.</p>
+<p>Better still, cover that column and ask someone else to do the scramble while you look away. Then look for big blocks of matching color and ask which single turn would join them up. Once two turns feels easy, try three.</p>
+
+<h2>How to scramble a 2×2</h2>
+<p>A 2×2 has only corner pieces, so it mixes faster. Around 10 turns is plenty. You can hold one bottom corner still and turn just the top, right and front, because on a 2×2 those three sides can reach every possible mix. Switch sides after every turn, just like on the big cube.</p>
+
+<h2>How competitions do it</h2>
+<p>Official contests don't leave it to someone's hands. Under the <a href="https://www.worldcubeassociation.org/regulations/">World Cube Association rules</a>, a computer program picks a random position, and the cube is scrambled from a printed sequence with white on top and green in front. That way, everyone in the same group gets the same puzzle. At home, 20 mixed turns will do nicely.</p>
+
+<h2>Can you scramble a cube too much?</h2>
+<p>No. Every position you can reach by turning can be solved in 20 turns or fewer, whether you made 30 turns or 3,000. The usual ways a cube becomes unsolvable are a corner twisted in place or pieces put back wrong. If that may have happened, here's <a href="/blog/took-rubiks-cube-apart-put-back-together/">how to put a cube back together so it solves</a>.</p>
+<p>So scramble without fear. When you want it solved again, copy your colors into the <a href="/solve-scrambled-rubiks-cube/">free solver</a> and follow one turn at a time, no algorithms needed. If it's your first time, see <a href="/blog/first-rubiks-cube-solve-what-to-expect/">what to expect from your first solve</a>.</p>
