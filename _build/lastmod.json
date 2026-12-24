@@ -4,7 +4,7 @@
   "date": "2026-12-22"
  },
  "/ar/": {
-  "hash": "34f1e8355ef19deba72add20b0be9c76cf3e53f0",
+  "hash": "e9abc378834a9d8c34e9200fc757f37097349b99",
   "date": "2026-12-24"
  },
  "/beginners/": {
@@ -132,11 +132,11 @@
   "date": "2026-12-22"
  },
  "/bn/": {
-  "hash": "39c7979f2e4797394f3e7d7a562ca700e48c2e10",
+  "hash": "09aa1da3d972a67ce2bfdf416cec0ce0f92689a8",
   "date": "2026-12-24"
  },
  "/es/": {
-  "hash": "42a069991718684a714ab436b6240071f4936c84",
+  "hash": "e537cb10ddf8c325e77fb8a6cd9dc9166740e4d5",
   "date": "2026-12-24"
  },
  "/faq/": {
@@ -144,11 +144,11 @@
   "date": "2026-12-22"
  },
  "/fr/": {
-  "hash": "ca899a51fc34c845cfccff4264c4ab706dff22f8",
+  "hash": "8460c7e86b19d7ae41e6525a8243afe897c0c843",
   "date": "2026-12-24"
  },
  "/hi/": {
-  "hash": "a67a8a995a5fba5c48ccc3d25e8a8e90987d7e3f",
+  "hash": "fa5856908e788adf528302c11d554f8a366cc08d",
   "date": "2026-12-24"
  },
  "/how-to-solve-a-rubiks-cube/": {
@@ -156,15 +156,15 @@
   "date": "2026-12-22"
  },
  "/id/": {
-  "hash": "6666f7a688fd2bdf6006917c9d9ad9f452ba8dbb",
+  "hash": "d4448190eae29f45e6f1aeb7374f004f6576475a",
   "date": "2026-12-24"
  },
  "/": {
-  "hash": "0c766a5ab4e982b0ffc2fea6f36b137904677af5",
+  "hash": "3039e970cfa581543ffd712cd82fade9c4a58c37",
   "date": "2026-12-24"
  },
  "/pt/": {
-  "hash": "04dca6f585ddf36ba688216eb282dc79624671f7",
+  "hash": "1c8046397cdbb6f7a690c2b0fdd4627d0d6ee034",
   "date": "2026-12-24"
  },
  "/reset-rubiks-cube/": {
@@ -172,7 +172,7 @@
   "date": "2026-12-22"
  },
  "/ru/": {
-  "hash": "8db8b2a1cbfcaa608d02f0111c0034cd4f9f323a",
+  "hash": "790a2f38fabd9f5dabfed91e81ce6411cd91a7e9",
   "date": "2026-12-24"
  },
  "/rubiks-cube-for-kids/": {
@@ -192,7 +192,7 @@
   "date": "2026-12-22"
  },
  "/zh/": {
-  "hash": "9dc552eb1f1bf70e4d8d86d09b37d6e140869e37",
+  "hash": "d4c506aaa15e534a7e6d308294bfc0cebb1223a9",
   "date": "2026-12-24"
  }
 }

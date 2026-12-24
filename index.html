@@ -765,7 +765,7 @@ body.turning .scan-net, body.turning #scan-tip, body.turning .scan-actions, body
           <div class="turn-card" id="turn-card" hidden aria-live="polite">
             <div class="turn-saved" id="turn-saved"></div>
             <ol class="turn-steps" id="turn-steps"></ol>
-            <div class="turn-stage"><div class="scene" id="cube-turn" aria-hidden="true"></div><svg class="turn-arrow" id="turn-arrow" viewBox="0 0 200 200" aria-hidden="true"><g data-a="left"><path d="M152 166 Q100 192 56 170"/><path class="head" d="M40 160 L62 156 L54 178 Z"/></g><g data-a="tip"><path d="M168 46 Q198 96 172 140"/><path class="head" d="M164 158 L162 134 L182 144 Z"/></g><g data-a="tip2"><path d="M168 46 Q198 96 172 140"/><path class="head" d="M164 158 L162 134 L182 144 Z"/><text x="186" y="100">×2</text></g></svg></div>
+            <div class="turn-stage"><div class="scene" id="cube-turn" aria-hidden="true"></div><svg class="turn-arrow" id="turn-arrow" viewBox="0 0 200 200" aria-hidden="true"><g data-a="left"><path d="M152 166 Q100 192 56 170"/><path class="head" d="M40 160 L62 156 L54 178 Z"/></g><g data-a="tip"><path d="M168 46 Q198 96 172 140"/><path class="head" d="M164 158 L162 134 L182 144 Z"/></g><g data-a="tip2"><path d="M168 46 Q198 96 172 140"/><path class="head" d="M164 158 L162 134 L182 144 Z"/><text x="192" y="104">×2</text></g></svg></div>
             <div class="turn-next" id="turn-next"></div>
             <button class="btn primary" id="turn-done"></button>
           </div>
@@ -4283,6 +4283,7 @@ const Scan = (() => {
     video.srcObject = null;
     document.body.classList.remove('scanning');
     $('#scan').hidden = true;
+    if(screen === 'paint') fitGrid();
   }
   function reset(){ for(const k in data) delete data[k]; for(const k in anchors) delete anchors[k]; pinned.clear(); gain = lg = null; }
 
