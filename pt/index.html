@@ -531,6 +531,8 @@ body.turning .scan-net, body.turning #scan-tip, body.turning .scan-actions, body
 @media (max-width: 860px) and (max-height: 600px){
   .instr #instr-sub{display:none}
   .instr .scene{height:84px}
+  .chip .nm{display:none}
+  .chip{padding:6px 1px 4px}
   .grid{width:clamp(170px, calc(100svh - 400px), 300px);height:clamp(170px, calc(100svh - 400px), 300px)}
 }
 @media (max-width: 330px){
@@ -4497,7 +4499,7 @@ function fitGrid(){
   const g = $('#grid');
   if(!mqPhone.matches || screen !== 'paint' || !g.offsetParent || getComputedStyle(palette).position !== 'fixed' || getComputedStyle(palette).display === 'none'){ g.style.width = g.style.height = ''; return; }
   const room = palette.getBoundingClientRect().top - (g.getBoundingClientRect().top + scrollY) - 12;
-  const s = Math.round(Math.max(170, Math.min(room, innerWidth * 0.86, 340)));
+  const s = Math.round(Math.max(innerHeight < 600 ? 140 : 170, Math.min(room, innerWidth * 0.86, 340)));
   g.style.width = g.style.height = s + 'px';
 }
 addEventListener('resize', () => { if(screen === 'paint') fitGrid(); });
