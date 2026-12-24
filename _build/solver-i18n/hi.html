@@ -396,7 +396,7 @@ body.turning .scan-net, body.turning #scan-tip, body.turning .scan-actions, body
   .instr #instr-sub{font-size:13.5px;line-height:1.4}
   .scan-btn{padding:7px 12px;font-size:14.5px}
   body.scanning::after{height:calc(76px + env(safe-area-inset-bottom))!important}
-  .scan-net{--v:clamp(200px, calc(100svh - 340px), min(calc(100vw - 80px), 420px));--e:30px;grid-template-rows:40px var(--v)}
+  .scan-net{--v:clamp(200px, calc(100svh - 340px), min(calc(100vw - 96px), 420px));--e:30px;grid-template-rows:40px var(--v)}
   .scan-edge{font-size:12.5px}
   .scan-edge.right .edge-lab{left:18px}
   .scan-net.mirror .scan-edge.right .edge-lab{right:18px}
@@ -3417,6 +3417,7 @@ function renderPaint(){
   $('#left-note').classList.toggle('ok', !left);
   $('#prev-side').style.visibility = sideIdx ? 'visible' : 'hidden';
   paintCube.state = colors.slice(); paintCube.paint();
+  fitGrid();
 }
 function goSide(i){
   if(typeof Turn !== 'undefined') Turn.end();
@@ -4086,6 +4087,7 @@ const Scan = (() => {
   // Back to reading the camera: after a turn, "Scan again", or a new side.
   function relive(){
     mode = 'live'; review = null; sel = -1; fix.hidden = true; view.classList.remove('review');
+    $$('i', sgrid).forEach(el => { el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); el.classList.remove('sel', 'fixed'); });
     hist = []; live = null; votes = []; shown = []; steady = 0; lastKey = ''; offCenter = 0; tipKey = '';
     holdBar.style.width = '0';
     snapBtn.hidden = false; snapBtn.disabled = true; goBtn.hidden = true; againBtn.hidden = true;
@@ -4217,6 +4219,7 @@ const Scan = (() => {
       el.classList.remove('glare');
       el.classList.toggle('sel', k === sel);
       el.classList.toggle('fixed', s.fixed);
+      if(k !== CK()){ el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', t('paint.ariaSquare', {n: k + 1, c: COLORS[s.c].name})); }
     });
   }
   function pickCell(k){
@@ -4229,6 +4232,7 @@ const Scan = (() => {
     drawReview();
   }
   sgrid.addEventListener('click', e => { const el = e.target.closest('i'); if(el) pickCell(flipK(+el.dataset.d)); });
+  sgrid.addEventListener('keydown', e => { const el = e.target.closest('i'); if(el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); pickCell(flipK(+el.dataset.d)); } });
   fix.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b || sel < 0 || !review) return;
     if(review[sel].c !== b.dataset.c){ review[sel].c = b.dataset.c; review[sel].fixed = true; }
@@ -4348,6 +4352,16 @@ window.addEventListener('hashchange', () => { const n = hashType(); clearHash();
 const mqPhone = matchMedia('(max-width: 860px)');
 function placeThumbs(){ const t = $('#thumbs'); (mqPhone.matches ? $('.workbench') : $('.instr')).appendChild(t); }
 (mqPhone.addEventListener ? mqPhone.addEventListener('change', placeThumbs) : mqPhone.addListener(placeThumbs)); placeThumbs();
+// Phones: the colors and Next are pinned at the bottom of the screen. Size the squares so all of them fit above that,
+// seen from the top of the page, whatever the phone and however long the side's instructions are.
+function fitGrid(){
+  const g = $('#grid');
+  if(!mqPhone.matches || screen !== 'paint' || !g.offsetParent || getComputedStyle(palette).position !== 'fixed' || getComputedStyle(palette).display === 'none'){ g.style.width = g.style.height = ''; return; }
+  const room = palette.getBoundingClientRect().top - (g.getBoundingClientRect().top + scrollY) - 12;
+  const s = Math.round(Math.max(170, Math.min(room, innerWidth * 0.86, 340)));
+  g.style.width = g.style.height = s + 'px';
+}
+addEventListener('resize', () => { if(screen === 'paint') fitGrid(); });
 
 // Phones: the Start button sits below the fold, so pin it at the bottom of the screen until the visitor scrolls to
 // where it lives (then it drops back into place). Only the CSS for phones acts on pin-go.
