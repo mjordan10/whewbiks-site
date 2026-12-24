@@ -154,6 +154,10 @@
       send('solver_side_complete', base({ side_number: n, input_method: 'camera' }));
     },
     'scan-stop': function () { send('scan_cancel', base({ side_number: sideNumber() })); },
+    // A frozen camera reading thrown away to read the side again.
+    'scan-again': function () { send('scan_retake', base({ side_number: sideNumber() })); },
+    // "I turned it" on the guide between two sides (side_number: the side that comes next).
+    'turn-done': function () { send('solver_side_turned', base({ side_number: sideNumber(), input_method: document.body.classList.contains('scanning') ? 'camera' : 'tap' })); },
     'scan-flip': function () { send('scan_switch_camera', base()); },
     'prev-side': function () { send('solver_previous_side', base({ side_number: sideNumber() })); },
     'undo': function () { send('solver_undo', base({ side_number: sideNumber() })); },
@@ -186,6 +190,8 @@
     var t = e.target.closest && e.target.closest('button, a');
     if (!t) return;
     if (t.id && CLICK[t.id]) { if (!t.disabled) CLICK[t.id](); return; }
+    // A color picked for a square while checking a camera reading (the color itself is not sent).
+    if (t.closest('#scan-fix')) { send('scan_square_fixed', base({ side_number: sideNumber() })); return; }
     var pick = t.getAttribute('data-pick') || t.getAttribute('data-n');
     if (pick) send('solver_cube_select', { cube_type: pick + 'x' + pick, select_location: t.hasAttribute('data-pick') ? 'picker' : 'switch' });
   }, true);

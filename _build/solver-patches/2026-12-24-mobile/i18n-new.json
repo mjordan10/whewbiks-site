@@ -1,0 +1,102 @@
+{
+ "en": {
+  "turnp.turnedBtnTap": "I turned it. Copy side {n}",
+  "turnp.thenYou": "Then {f} faces you, with {t} on top and {r} on the right.",
+  "scan.steadyTip": "Hold the cube still for a second and we'll freeze the colors so you can check them.",
+  "scan.check": "Check each square against your cube. Tap a square to change it.",
+  "scan.pick": "Tap the right color for that square.",
+  "scan.ok": "Looks right →",
+  "scan.again": "Scan again",
+  "side2.now.t": "Now copy the side facing you"
+ },
+ "zh": {
+  "turnp.turnedBtnTap": "我转好了，填写第 {n} 面",
+  "turnp.thenYou": "然后{f}朝向你，{t}在上面，{r}在右边。",
+  "scan.steadyTip": "让魔方保持不动一秒钟，我们会定格颜色，方便你检查。",
+  "scan.check": "对照你的魔方检查每个方格。点方格可以修改。",
+  "scan.pick": "点这个方格正确的颜色。",
+  "scan.ok": "没问题 →",
+  "scan.again": "重新扫描",
+  "side2.now.t": "现在填写朝向你的那一面"
+ },
+ "hi": {
+  "turnp.turnedBtnTap": "मैंने घुमा दिया। साइड {n} भरें",
+  "turnp.thenYou": "फिर {f} आपकी ओर, {t} ऊपर और {r} दाईं ओर।",
+  "scan.steadyTip": "क्यूब को एक सेकंड स्थिर रखें। हम रंग रोक देंगे ताकि आप उन्हें जाँच सकें।",
+  "scan.check": "हर खाने को अपने क्यूब से मिलाएँ। बदलने के लिए खाने पर टैप करें।",
+  "scan.pick": "उस खाने का सही रंग टैप करें।",
+  "scan.ok": "सही है →",
+  "scan.again": "फिर से स्कैन करें",
+  "side2.now.t": "अब अपनी ओर वाली साइड भरें"
+ },
+ "es": {
+  "turnp.turnedBtnTap": "Ya lo giré. Copiar la cara {n}",
+  "turnp.thenYou": "Luego {f} queda hacia ti, con {t} arriba y {r} a la derecha.",
+  "scan.steadyTip": "Mantén el cubo quieto un segundo y congelaremos los colores para que los revises.",
+  "scan.check": "Compara cada cuadro con tu cubo. Toca un cuadro para cambiarlo.",
+  "scan.pick": "Toca el color correcto para ese cuadro.",
+  "scan.ok": "Está bien →",
+  "scan.again": "Escanear de nuevo",
+  "side2.now.t": "Ahora copia la cara que te mira"
+ },
+ "ar": {
+  "turnp.turnedBtnTap": "أدرته. انسخ الوجه {n}",
+  "turnp.thenYou": "ثم يواجهك {f}، والعلوي {t}، والأيمن {r}.",
+  "scan.steadyTip": "ثبّت المكعب لثانية، وسنجمّد الألوان لتتحقق منها.",
+  "scan.check": "قارن كل مربع بمكعبك. اضغط على مربع لتغييره.",
+  "scan.pick": "اضغط اللون الصحيح لهذا المربع.",
+  "scan.ok": "يبدو صحيحًا ←",
+  "scan.again": "امسح مرة أخرى",
+  "side2.now.t": "الآن انسخ الوجه المواجه لك"
+ },
+ "fr": {
+  "turnp.turnedBtnTap": "Je l’ai tourné. Copier la face {n}",
+  "turnp.thenYou": "Ensuite {f} face à vous, avec {t} en haut et {r} à droite.",
+  "scan.steadyTip": "Gardez le cube immobile une seconde : nous figerons les couleurs pour que vous les vérifiiez.",
+  "scan.check": "Comparez chaque case avec votre cube. Touchez une case pour la changer.",
+  "scan.pick": "Touchez la bonne couleur pour cette case.",
+  "scan.ok": "C’est bon →",
+  "scan.again": "Scanner à nouveau",
+  "side2.now.t": "Maintenant, copiez la face tournée vers vous"
+ },
+ "bn": {
+  "turnp.turnedBtnTap": "ঘুরিয়েছি। দিক {n} লিখুন",
+  "turnp.thenYou": "তারপর {f} আপনার দিকে, {t} ওপরে আর {r} ডানে।",
+  "scan.steadyTip": "কিউবটি এক সেকেন্ড স্থির রাখুন, আমরা রংগুলো থামিয়ে রাখব যাতে আপনি মিলিয়ে দেখতে পারেন।",
+  "scan.check": "প্রতিটি ঘর আপনার কিউবের সাথে মিলিয়ে দেখুন। বদলাতে ঘরে ট্যাপ করুন।",
+  "scan.pick": "ওই ঘরের সঠিক রংটি ট্যাপ করুন।",
+  "scan.ok": "ঠিক আছে →",
+  "scan.again": "আবার স্ক্যান করুন",
+  "side2.now.t": "এবার আপনার দিকের দিকটি লিখুন"
+ },
+ "pt": {
+  "turnp.turnedBtnTap": "Já virei. Copiar a face {n}",
+  "turnp.thenYou": "Depois {f} fica virado para você, com {t} em cima e {r} à direita.",
+  "scan.steadyTip": "Segure o cubo parado por um segundo e vamos congelar as cores para você conferir.",
+  "scan.check": "Compare cada quadrado com o seu cubo. Toque em um quadrado para mudá-lo.",
+  "scan.pick": "Toque na cor certa para esse quadrado.",
+  "scan.ok": "Está certo →",
+  "scan.again": "Escanear de novo",
+  "side2.now.t": "Agora copie a face virada para você"
+ },
+ "ru": {
+  "turnp.turnedBtnTap": "Повернул(а). Ввести сторону {n}",
+  "turnp.thenYou": "Тогда к вам {f}, сверху {t}, справа {r}.",
+  "scan.steadyTip": "Подержите кубик неподвижно секунду, и мы зафиксируем цвета, чтобы вы их проверили.",
+  "scan.check": "Сравните каждый квадрат с кубиком. Нажмите на квадрат, чтобы изменить его.",
+  "scan.pick": "Нажмите правильный цвет для этого квадрата.",
+  "scan.ok": "Всё верно →",
+  "scan.again": "Сканировать заново",
+  "side2.now.t": "Теперь введите сторону, которая смотрит на вас"
+ },
+ "id": {
+  "turnp.turnedBtnTap": "Sudah saya putar. Isi sisi {n}",
+  "turnp.thenYou": "Lalu {f} menghadap kamu, dengan {t} di atas dan {r} di kanan.",
+  "scan.steadyTip": "Tahan kubus diam sebentar, nanti warnanya kami bekukan supaya bisa kamu periksa.",
+  "scan.check": "Cocokkan setiap kotak dengan kubusmu. Ketuk kotak untuk mengubahnya.",
+  "scan.pick": "Ketuk warna yang benar untuk kotak itu.",
+  "scan.ok": "Sudah benar →",
+  "scan.again": "Pindai lagi",
+  "side2.now.t": "Sekarang salin sisi yang menghadap kamu"
+ }
+}
