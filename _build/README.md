@@ -10,7 +10,7 @@ The repo root is the live site (GitHub Pages, branch `main`, custom domain from 
 
 The solver itself is developed elsewhere (project files `whewbiks/src`, built with `build.js`). To ship a new solver, copy its built `dist/index.html` to `_build/solver.html` and `dist/i18n/*.html` to `_build/solver-i18n/`, then run both builds.
 
-**Mobile fixes of Dec 24, 2026 live only here, not in `whewbiks/src` yet.** They were applied to the built pages by `_build/solver-patches/2026-12-24-mobile/patch.js` (instant scroll to the top of each step, the grid sized to fit above the pinned colors on phones, the turn guide between sides for tapped and scanned sides alike, and the camera flow that holds a steady reading, freezes it for checking and lets each square be fixed before "Looks right" saves the side). Before shipping a new solver build from `whewbiks/src`, port these changes into `src` (the new camera and turn module is `turn-scan.js`, new texts are in `i18n-new.json`), or run the patch on the new build: `node _build/solver-patches/2026-12-24-mobile/patch.js _build/solver.html en`, and the same for each `_build/solver-i18n/<code>.html` with its code. Otherwise the fixes are lost.
+The mobile fixes of Dec 24, 2026 (turn guide, camera check-and-fix) are now in `whewbiks/src`, so a normal build has them. `_build/solver-patches/2026-12-24-mobile/` is kept only as history: don't run it on a new build.
 
 ## Languages
 The solver page exists in the 10 most spoken languages (Ethnologue 2025): English at `/`, and `/zh/ /hi/ /es/ /ar/ /fr/ /bn/ /pt/ /ru/ /id/`. Guides and the blog stay English.
