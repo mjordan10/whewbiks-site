@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>phone preview</title>
+<style>body{margin:0;background:#333;font:12px system-ui;color:#fff}#bar{display:flex;gap:6px;padding:4px;flex-wrap:wrap}button{font:inherit}iframe{border:0;background:#fff;display:block}</style></head>
+<body>
+<div id="bar"><span id="info"></span><button id="b-face">new face</button><button id="b-noise">noise</button><button id="b-glare">glare</button></div>
+<iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 390), H = +(q.get('h') || 664);
+const f = document.getElementById('f'); f.width = W; f.height = H;
+f.src = (q.get('page') || 'index.html') + (q.get('hash') || '');
+// A pretend camera: a cube side drawn on a canvas, with a little shake and noise like a real phone camera.
+const cv = document.createElement('canvas'); cv.width = 640; cv.height = 480; const g = cv.getContext('2d');
+const HEX = {W:'#e8e8e0',Y:'#e8d020',R:'#b81828',O:'#f06818',B:'#1048a8',G:'#109048'};
+let face = null, noise = 6, glare = false, lastSide = -1;
+function newFace(){
+  const w = f.contentWindow.__whew; const n = w ? w.type() : 3; const st = w ? w.state() : {side:0};
+  const order = w ? w.order() : []; const front = order[st.side] && order[st.side].front;
+  const cols = Object.keys(HEX);
+  face = Array.from({length:n*n}, (_, k) => (n === 3 && k === 4 && front) ? front : cols[Math.floor(Math.random()*6)]);
+}
+function draw(t){
+  const w = f.contentWindow && f.contentWindow.__whew;
+  if(w){ const st = w.state(); if(st.side !== lastSide || !face || face.length !== w.type()**2){ lastSide = st.side; newFace(); } }
+  g.fillStyle = '#6b5f52'; g.fillRect(0,0,640,480);
+  const n = Math.round(Math.sqrt(face ? face.length : 9)), S = 330, x0 = 320 - S/2 + Math.sin(t/300)*3, y0 = 240 - S/2 + Math.cos(t/370)*3;
+  g.fillStyle = '#111'; g.fillRect(x0-8, y0-8, S+16, S+16);
+  const c = S / n;
+  (face||[]).forEach((col, k) => { const r = Math.floor(k/n), cc = k%n; g.fillStyle = HEX[col]; g.fillRect(x0 + cc*c + 5, y0 + r*c + 5, c - 10, c - 10); });
+  if(glare){ g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(x0 + c*0.5, y0 + c*0.5, c*0.3, 0, 7); g.fill(); }
+  const img = g.getImageData(0,0,640,480), d = img.data;
+  for(let i = 0; i < d.length; i += 4){ const e = (Math.random()-.5)*noise; d[i]+=e; d[i+1]+=e; d[i+2]+=e; }
+  g.putImageData(img,0,0);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+f.onload = () => {
+  const w = f.contentWindow;
+  const fake = async () => { const s = cv.captureStream(30); const tr = s.getVideoTracks()[0]; tr.getSettings = () => ({facingMode:'environment', width:640, height:480}); return s; };
+  if(!w.navigator.mediaDevices) Object.defineProperty(w.navigator, 'mediaDevices', {value: {}});
+  w.navigator.mediaDevices.getUserMedia = fake;
+  w.navigator.mediaDevices.enumerateDevices = async () => [{kind:'videoinput'}];
+  setInterval(() => { document.getElementById('info').textContent = `${W}x${H} scrollY=${Math.round(w.scrollY)} screen=${w.document.body.dataset.screen} side=${w.__whew ? w.__whew.state().side : '-'}`; }, 300);
+};
+document.getElementById('b-face').onclick = newFace;
+document.getElementById('b-noise').onclick = () => { noise = noise > 20 ? 6 : 60; };
+document.getElementById('b-glare').onclick = () => { glare = !glare; };
+</script></body></html>
