@@ -415,7 +415,7 @@ body.turning .scan-net, body.turning #scan-tip, body.turning .scan-actions, body
   .solve-actions .lg{display:none}.solve-actions .sm{display:inline}
 
   /* Hold: "Before we start" first, the cube beside the instructions, all three color rows in view */
-  .holdpick{display:grid;grid-template-columns:1fr 120px;column-gap:10px;align-items:start;margin-top:8px;padding:14px 14px 12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .holdpick{display:grid;grid-template-columns:1fr 120px;gap:0 10px;align-items:start;margin-top:8px;padding:14px 14px 12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
   .holdpick>.card{display:contents}
   .holdpick>.card>*{grid-column:1/-1}
   .holdpick .side-count{grid-row:1}
@@ -429,6 +429,9 @@ body.turning .scan-net, body.turning #scan-tip, body.turning .scan-actions, body
   .holdpick .swatch{flex:1 1 0;width:auto;min-width:0;max-width:56px;height:44px}
   .holdpick .fixed-row .swatch{flex:none;width:44px;height:44px}
   .hold-actions{margin-top:14px}
+  /* While it's still gray, the button waits below the color rows instead of being pinned over them */
+  #hold-go:disabled{position:static;flex:1 1 100%}
+  body[data-screen=hold]:has(#hold-go:disabled)::after{display:none}
 
   /* Paint: compact instructions with the cube beside them, grid right after */
   .paint{gap:12px;padding-top:8px}
