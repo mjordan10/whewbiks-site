@@ -71,6 +71,6 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
-- intermediate: look-ahead for F2L, full PLL vs 2-look
+- intermediate: look-ahead for F2L
 - beginners: how to hold a cube
 - parents: what to do with a popped piece

@@ -1,0 +1,84 @@
+<!--
+{"title": "Full PLL vs 2-Look PLL: Is It Worth Learning All 21 Cases?",
+ "desc": "Full PLL vs 2-look PLL, with real odds: how often you already finish in one step, the four algorithms to add first, and when learning all 21 is worth it.",
+ "h1": "Full PLL vs 2-look PLL: is it worth learning all 21 cases?",
+ "lead": "You know 2-look PLL, and everyone says full PLL comes next. That's 21 cases, which sounds like a lot of homework. The good news is that you already know six of them, and just four more take you to the halfway point.",
+ "date": "2026-12-25", "audience": "intermediate",
+ "keywords": ["full pll vs 2 look pll", "is full pll worth it", "how many pll algorithms are there", "what order to learn pll", "full pll for beginners", "j perm", "a perm", "pll probability"],
+ "related": ["2-look-pll-last-layer-faster", "solve-rubiks-cube-under-a-minute", "rubiks-cube-finger-tricks-r-u-r-u"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/rubiks-cube-solver-no-algorithms/"],
+ "q": "Is full PLL worth learning if you already know 2-look PLL?",
+ "answer": "Yes, once your first two layers flow without long pauses, because full PLL finishes the cube in one step and saves about 8 turns per solve on average. You don't need all 21 cases at once: 2-look PLL already gives you six, and adding the two J-perms and two A-perms covers half of all solves in one step.",
+ "faq": [["How many PLL algorithms are there?", "There are 21 cases. If you know 2-look PLL you already have six of them: Ua, Ub, H, Z, T and Y."], ["What order should I learn full PLL in?", "Start with the two J-perms and two A-perms, then the two R-perms and the F-perm, then the four G-perms. Leave V, E and the two N-perms for last, because together they come up in only 8 solves out of 72."], ["How often do you skip PLL completely?", "Once in every 72 solves on average, if you do nothing to influence it."]]
+}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms. This guide is for people who already solve on their own and are deciding what to learn next.</div>
+
+<h2>What's the difference?</h2>
+<p>Both methods start in the same place. The first two layers are done, the top is all yellow, and the top pieces need to move to their correct spots.</p>
+<p>With <a href="/blog/2-look-pll-last-layer-faster/">2-look PLL</a>, you fix the corners, stop to look, and then fix the edges. With full PLL, you recognize the whole pattern at once and finish with a single algorithm.</p>
+<table>
+  <tr><th></th><th>2-look PLL</th><th>Full PLL</th></tr>
+  <tr><td>Algorithms to know</td><td>6</td><td>21</td></tr>
+  <tr><td>Looks</td><td>Up to 2</td><td>1</td></tr>
+  <tr><td>Average turns</td><td>About 22</td><td>About 13 or 14</td></tr>
+</table>
+<p>We got those averages by running every possible PLL position through a cube simulator, using the 2-look algorithms on this site and a common algorithm for each full case. They don't count the small top turns you make to line things up.</p>
+<p>So full PLL saves about 8 turns and one pause. If you turn three times a second, that's a little under three seconds, plus whatever time you spend on the second look.</p>
+
+<h2>You already know more than you think</h2>
+<p>The six algorithms in 2-look PLL are all full PLL cases too. Sometimes the T-perm fixes the corners and the edges fall into place with them. That wasn't just luck. You had a real T-perm.</p>
+<p>The cases don't come up equally often. If you count each case by its chances, there are 72 equal slices. Here's how they add up as you learn more.</p>
+<table>
+  <tr><th>What you know</th><th>Algorithms</th><th>Solves finished in one step</th></tr>
+  <tr><td>The 2-look set: Ua, Ub, H, Z, T, Y</td><td>6</td><td>20 in 72 (28%)</td></tr>
+  <tr><td>Add the J-perms and A-perms</td><td>10</td><td>36 in 72 (50%)</td></tr>
+  <tr><td>Add the R-perms and F-perm</td><td>13</td><td>48 in 72 (67%)</td></tr>
+  <tr><td>Add the four G-perms</td><td>17</td><td>64 in 72 (89%)</td></tr>
+  <tr><td>Add V, E and the two N-perms</td><td>21</td><td>All of them</td></tr>
+</table>
+<p>The first row includes the 1 in 72 chance that there's nothing left to do. It also assumes you spot a true Y-perm and hold it the right way: a matching pair on the left of the front side, and a matching pair at the back of the right side.</p>
+<!--cta-->
+
+<h2>The four to learn first</h2>
+<p>The J-perms and A-perms are a good first step because they're short and easy to spot. Look at the top row of stickers around the sides. You're looking for three things:</p>
+<ul>
+  <li><b>A bar:</b> all three stickers on one side match.</li>
+  <li><b>A pair:</b> a corner sticker matches the edge sticker next to it.</li>
+  <li><b>Headlights:</b> the two corner stickers match, but the edge between them doesn't.</li>
+</ul>
+
+<h3>J-perms: one bar and three pairs</h3>
+<p>If one side is a bar and each of the other three sides has a pair, it's a J-perm. Turn the top so the bar is on the left, then look at the front.</p>
+<table>
+  <tr><th>What the front shows</th><th>Case</th><th>Algorithm</th></tr>
+  <tr><td>Single sticker, then a pair</td><td>Jb</td><td>Keep the bar on the left: <span class="alg">R U R' F' R U R' U' R' F R2 U' R'</span></td></tr>
+  <tr><td>A pair, then a single sticker</td><td>Ja</td><td>Turn the top so the bar is on the right: <span class="alg">L' U' L F L' U' L U L F' L2 U L</span></td></tr>
+</table>
+<p>These two are mirror images. Jb should also feel familiar, because it's built from the same short pieces as the T-perm.</p>
+
+<h3>A-perms: headlights and one matching corner</h3>
+<p>In an A-perm, one corner matches the edges on both sides of it. Turn the top so that corner is at the front left. Then find the headlights.</p>
+<table>
+  <tr><th>Where the headlights are</th><th>Case</th><th>Algorithm</th></tr>
+  <tr><td>At the back</td><td>Aa</td><td><span class="alg">R' F R' B2 R F' R' B2 R2</span></td></tr>
+  <tr><td>On the right</td><td>Ab</td><td><span class="alg">R2 B2 R F R' B2 R F' R</span></td></tr>
+</table>
+<p>Aa and Ab are the same moves run backwards, so one undoes the other. Don't mix them up with the T-perm, which also has headlights and two pairs. In a T-perm, the side opposite the headlights has no pair. In an A-perm, it does.</p>
+<p>After any of these, you may need one last top turn to line everything up. We checked all four algorithms, and the tips for spotting them, against every PLL position on the simulator.</p>
+
+<h2>How to add them without losing the old ones</h2>
+<ol class="steps-list">
+  <li><b>Learn one at a time.</b> Do it slowly on a solved cube. Each of these four brings a solved cube back to solved after three rounds, so you'll know if you slipped.</li>
+  <li><b>Learn the look, too.</b> Stop after two of those three rounds. The cube now shows the exact case this algorithm solves, held the right way. Find the bar, pairs or headlights, then do the third round.</li>
+  <li><b>Use it in real solves right away.</b> When you see your new case, stop and do it, even if 2-look would be quicker today.</li>
+  <li><b>Fall back without guilt.</b> If you don't know the case, use your two looks. You never have a gap in your method while you learn.</li>
+  <li><b>Move on when it's boring.</b> Once you can do a case without thinking, add the next one.</li>
+</ol>
+<p>A-perms use half turns of the back, and those catch easily on a stiff cube. If yours locks up halfway through, a cube that turns freely makes them much nicer to practice.</p>
+<!--shop:magnetic3,lube-->
+
+<h2>When full PLL can wait</h2>
+<p>Leave it for later if you pause for a long time between pairs in the first two layers. Saving three seconds at the end won't help much if you lose fifteen in the middle. Our <a href="/blog/solve-rubiks-cube-under-a-minute/">one-minute time budget</a> shows how to find your slowest stage, and 2-look PLL is enough to reach that goal.</p>
+<p>It's a good time to start if your 2-look algorithms are automatic and the pause between the two looks is starting to annoy you. You can also stop after the first four. Half of your solves will finish in one step, and nobody is checking whether you know the N-perms.</p>
+<p>Not in the mood to memorize anything? The <a href="/rubiks-cube-solver-no-algorithms/">no-algorithm solver</a> will finish your cube from any point, one plain-English turn at a time.</p>

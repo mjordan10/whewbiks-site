@@ -47,6 +47,10 @@
   "hash": "49583bd78a2b206b57b4d724fc1d26cda96479b2",
   "date": "2026-12-22"
  },
+ "/blog/full-pll-vs-2-look-pll/": {
+  "hash": "fdf57d1f441589fbd965d1eba70cc43e4375d981",
+  "date": "2026-12-25"
+ },
  "/blog/got-a-rubiks-cube-for-christmas/": {
   "hash": "a71b2b81e5470ec0918e5aae8f56d338e2e083f0",
   "date": "2026-12-24"
@@ -68,12 +72,12 @@
   "date": "2026-12-22"
  },
  "/blog/": {
-  "hash": "322178f85925d4739e166fa7910d5666beceb40a",
-  "date": "2026-12-24"
+  "hash": "4c518b7d0d2e959f679645808c00acb6d7bcf219",
+  "date": "2026-12-25"
  },
  "/blog/intermediate/": {
-  "hash": "c0b733591def659675e9068448342d5ba271cf3b",
-  "date": "2026-12-22"
+  "hash": "015bdf84a6933d5cbcc708fb3dd168344ef3993c",
+  "date": "2026-12-25"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "8faea9e3f0ce155251c92caa20340399172b1fc1",
