@@ -177,6 +177,9 @@
     'recheck': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'check_again', side_number: sideNumber() })); },
     // "Fix it for me" on a side that was copied with the cube held another way: turns it and checks again
     'turn-fix': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'turned_side_fix', side_number: sideNumber() })); },
+    // One corner of the real cube is twisted: the steps for twisting it back by hand, and "I twisted it"
+    'twist-go': function () { lastMsg = ''; send('solver_help_open', base({ help_topic: 'twist_corner' })); },
+    'twist-done': function () { lastMsg = ''; send('solver_check_cube', base({ check_source: 'twisted_corner_fix', side_number: sideNumber() })); },
     'r-go': function () { run.solveT0 = Date.now(); send('solve_turns_start', base({ total_turns: run.total })); },
     'm-back': function () { send('solve_turn_back', base()); },
     'm-again': function () { send('solve_turn_replay', base()); },
