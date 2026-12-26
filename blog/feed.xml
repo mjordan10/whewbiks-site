@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 25 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Easy Rubik's cube patterns for beginners: 6 to try</title>
+    <link>https://whewbiks.com/blog/easy-rubiks-cube-patterns/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/easy-rubiks-cube-patterns/</guid>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>Six easy Rubik's cube patterns with pictures and exact turns: stripes, checkerboard, zigzag, six spots, plus signs and a cube in a cube, plus how to undo each.</description>
+  </item>
   <item>
     <title>Full PLL vs 2-look PLL: is it worth learning all 21 cases?</title>
     <link>https://whewbiks.com/blog/full-pll-vs-2-look-pll/</link>
