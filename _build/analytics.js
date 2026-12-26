@@ -36,7 +36,6 @@
 
   // ---------- Site-wide: links and buttons ----------
   function linkArea(a) {
-    if (a.closest('.done-gear')) return 'solver_done';
     if (a.closest('.site-head')) return a.closest('.topnav') ? 'top_nav' : 'header';
     if (a.closest('.foot-links')) return 'footer_nav';
     if (a.closest('.site-foot, footer')) return 'footer';
