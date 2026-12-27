@@ -76,8 +76,8 @@
   "date": "2026-12-22"
  },
  "/blog/": {
-  "hash": "407f89198bda3b7563cc3cb7a26f757d86c01599",
-  "date": "2026-12-26"
+  "hash": "0646b26db923c4a74a351c10ec3e1662fe8be56b",
+  "date": "2026-12-27"
  },
  "/blog/intermediate/": {
   "hash": "015bdf84a6933d5cbcc708fb3dd168344ef3993c",
@@ -92,12 +92,16 @@
   "date": "2026-12-22"
  },
  "/blog/parents/": {
-  "hash": "9d74091788c6ff2945ef5076733db525eb58bdab",
-  "date": "2026-12-24"
+  "hash": "9cb0056adde6371430c0517366a917cda3f7ec9d",
+  "date": "2026-12-27"
  },
  "/blog/rubiks-cube-activities-for-kids-classroom-party/": {
   "hash": "c7a2baa5e2e7d04af534f6307f6779fc9d0f3885",
   "date": "2026-12-22"
+ },
+ "/blog/rubiks-cube-almost-solved-two-pieces-wrong/": {
+  "hash": "09b9c472f89b90896437b7955c020c96176d700a",
+  "date": "2026-12-27"
  },
  "/blog/rubiks-cube-cross-on-the-bottom/": {
   "hash": "c570b96dadddd95e67bd7f9d56dcfaf2843979ed",
