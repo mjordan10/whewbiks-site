@@ -85,7 +85,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .preview-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center;margin-top:10px}
 .paint .scene{height:260px}
 .preview-hint{font-size:13px;color:var(--muted);text-align:center;margin:4px 6px 0}
-.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
 .thumb{border:0;background:transparent;padding:4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:700}
 .thumb.on{background:var(--accent-soft);color:var(--accent)}
 .thumb .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;width:100%;aspect-ratio:1;background:#15171c;padding:2px;border-radius:5px}
@@ -261,7 +261,7 @@ footer a{color:inherit}
   .hero{grid-template-columns:1fr;padding-top:20px;gap:10px}
   .hero-scene{height:260px;order:-1}
   .how{grid-template-columns:1fr}
-  .paint{grid-template-columns:1fr}
+  .paint{grid-template-columns:minmax(0,1fr)} /* never wider than the phone, however long a translated word is */
   .paint .scene{height:200px}
   .solve{grid-template-columns:1fr}
   .solve .scene{height:300px}
@@ -271,6 +271,8 @@ footer a{color:inherit}
   .chip{min-width:0;flex:1;padding:6px 1px 4px}
   .chip .sw{width:30px;height:30px}
   .chip .nm{font-size:10px}
+  :lang(ru) .chip .nm{font-size:9px;letter-spacing:-.04em} /* Оранжевый has to fit in a seventh of the screen */
+  .thumb{font-size:10.5px;line-height:1.15;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
   .paint-actions .btn.primary{flex:1}
   .paint .scene{height:170px}
   .move-text{font-size:20px}
