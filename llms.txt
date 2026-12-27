@@ -38,7 +38,7 @@
 - [Whewbiks blog](https://whewbiks.com/blog/): guides for beginners, parents and intermediate solvers
 
 ## Languages
-The solver is available in 10 languages (guides and blog are in English):
+The solver is available in 11 languages (guides and blog are in English):
 - [English (English)](https://whewbiks.com/)
 - [Chinese (中文)](https://whewbiks.com/zh/)
 - [Hindi (हिन्दी)](https://whewbiks.com/hi/)
@@ -49,3 +49,4 @@ The solver is available in 10 languages (guides and blog are in English):
 - [Portuguese (Português)](https://whewbiks.com/pt/)
 - [Russian (Русский)](https://whewbiks.com/ru/)
 - [Indonesian (Bahasa Indonesia)](https://whewbiks.com/id/)
+- [German (Deutsch)](https://whewbiks.com/de/)

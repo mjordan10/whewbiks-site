@@ -3044,7 +3044,9 @@ const GRAY = '#A7ADB7';
 const CENTER = {U:'W', R:'R', F:'G', D:'Y', L:'O', B:'B'};
 const COLOR_TO_FACE = {W:'U', R:'R', G:'F', Y:'D', O:'L', B:'B'};
 const OFFSET = {U:0, R:9, F:18, D:27, L:36, B:45};
-const chip = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toLocaleLowerCase(LANG)}</span>`;
+// German color names are nouns and keep their capital letter mid-sentence.
+const low = s => LANG === 'de' ? s : s.toLocaleLowerCase(LANG);
+const chip = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${low(COLORS[c].name)}</span>`;
 const CHIP = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name.toLocaleUpperCase(LANG)}</span>`;
 
 let PAINT_ORDER = [];
@@ -3079,7 +3081,7 @@ const holdMatrix = (f,t) => { const nf = NORMAL[COLOR_TO_FACE[f]], nt = NORMAL[C
 const opposite = (a,b) => { const x = NORMAL[COLOR_TO_FACE[a]], y = NORMAL[COLOR_TO_FACE[b]]; return x.every((v,i) => v === -y[i]); };
 const rightOf = (f,t) => CENTER[letterOf(cross(NORMAL[COLOR_TO_FACE[t]], NORMAL[COLOR_TO_FACE[f]]))];
 const colorAt = (P,v) => CENTER[letterOf(mulv(tr(P), v))];
-const lc = c => COLORS[c].name.toLocaleLowerCase(LANG);
+const lc = c => low(COLORS[c].name);
 const chipCap = c => `<span class="dot" style="background:${COLORS[c].hex}"></span><span class="cname">${COLORS[c].name}</span>`;
 const cap = x => x[0].toLocaleUpperCase(LANG) + x.slice(1);
 function buildOrder(){
