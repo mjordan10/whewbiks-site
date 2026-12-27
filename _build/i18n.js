@@ -2,7 +2,7 @@
 // does without reading the page), the "view this in your language?" bar, and hreflang links.
 // English is the site's main language at /. Every other language has its own solver page at /<code>/, built from
 // _build/solver-i18n/<code>.html (the solver build in project files makes those). Topic pages and the blog are English.
-// Top 10 languages by total speakers (Ethnologue 2025), in that order.
+// Top 10 languages by total speakers (Ethnologue 2025), in that order, then German (Michael, 2026-12-27).
 const LANGS = [
   { code: 'en', tag: 'en', path: '/', name: 'English', en: 'English', locale: 'en_US', flag: 'us' },
   { code: 'zh', tag: 'zh-Hans', path: '/zh/', name: '中文', en: 'Chinese', locale: 'zh_CN', flag: 'cn' },
@@ -14,6 +14,7 @@ const LANGS = [
   { code: 'pt', tag: 'pt', path: '/pt/', name: 'Português', en: 'Portuguese', locale: 'pt_BR', flag: 'br' },
   { code: 'ru', tag: 'ru', path: '/ru/', name: 'Русский', en: 'Russian', locale: 'ru_RU', flag: 'ru' },
   { code: 'id', tag: 'id', path: '/id/', name: 'Bahasa Indonesia', en: 'Indonesian', locale: 'id_ID', flag: 'id' },
+  { code: 'de', tag: 'de', path: '/de/', name: 'Deutsch', en: 'German', locale: 'de_DE', flag: 'de' },
 ];
 const byCode = Object.fromEntries(LANGS.map(l => [l.code, l]));
 
@@ -30,6 +31,7 @@ const UI = {
   pt: { label: 'Idioma', suggest: 'Ver o Whewbiks em português?', yes: 'Sim' },
   ru: { label: 'Язык', suggest: 'Открыть Whewbiks на русском?', yes: 'Да' },
   id: { label: 'Bahasa', suggest: 'Lihat Whewbiks dalam Bahasa Indonesia?', yes: 'Ya' },
+  de: { label: 'Sprache', suggest: 'Whewbiks auf Deutsch ansehen?', yes: 'Ja' },
 };
 
 // Simple flags (3:2), drawn small. A flag stands for the language here, so: the US for English, Spain for Spanish,
@@ -53,6 +55,7 @@ const FLAGS = {
   br: '<rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.8 9.2c2.8-.6 5.8-.2 8.3 1.2" fill="none" stroke="#fff" stroke-width=".7"/>',
   ru: '<rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/>',
   id: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#CE1126"/>',
+  de: '<rect width="30" height="20" fill="#FFCC00"/><rect width="30" height="13.33" fill="#DD0000"/><rect width="30" height="6.67" fill="#000"/>',
 };
 const flagSvg = code => `<svg class="flag" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false">${FLAGS[byCode[code].flag]}</svg>`;
 // The universal "language" icon (a globe), so the control reads as "language" in any language.
