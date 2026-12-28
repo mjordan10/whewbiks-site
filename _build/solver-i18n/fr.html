@@ -3318,7 +3318,9 @@ function show(name){
 let gridShort = 0; // how much too tall the squares are for the room above the pinned colors (see fitGrid)
 function toTop(){
   const k = ++toTop.k, go = () => {
-    const y = screen === 'paint' ? Math.min(gridShort, 60) : 0; // on a small phone, past the logo, so the last row shows
+    // On a small phone, past the logo (and the "view in your language?" bar above it) so the last row shows,
+    // but never past the side's title.
+    const y = screen === 'paint' ? Math.min(gridShort, Math.max(60, Math.floor($('.instr h2').getBoundingClientRect().top + scrollY) - 8)) : 0;
     if(k === toTop.k && (scrollX || Math.abs(scrollY - y) > 1)) window.scrollTo(0, y);
   };
   go(); let f = 0;
@@ -3996,10 +3998,10 @@ $('#screen-hold').addEventListener('click', e => {
 });
 // On phones the pinned "That's how I'm holding it" button covers the last color row, so after each pick bring
 // what's still needed (the next empty row, or a warning) into view above it. Without this, half of the people on
-// the hold screen never saw row 3 and left with the button still gray.
+// the hold screen never saw row 3 and left with the button still gray. Once everything is picked, the button gets
+// pinned, so row 3 is moved above it: people can see what they picked, and change it.
 function revealHoldNext(){
-  const el = $$('#screen-hold .pick').find(p => !pick[p.dataset.slot]) || (!$('#hold-msg').hidden && $('#hold-msg'));
-  if(!el) return;
+  const el = $$('#screen-hold .pick').find(p => !pick[p.dataset.slot]) || (!$('#hold-msg').hidden && $('#hold-msg')) || $('#screen-hold .pick[data-slot="r"]');
   const go = $('#hold-go'), pinned = getComputedStyle(go).position === 'fixed';
   const limit = (pinned ? go.getBoundingClientRect().top : innerHeight) - 12;
   const r = el.getBoundingClientRect(), d = r.bottom - limit;
@@ -4012,7 +4014,7 @@ function startHold(){
 }
 function goPaintFromHold(){ hold = {f:pick.f, t:pick.t}; buildOrder(); startPaint(true); }
 $('#hold-go').onclick = goPaintFromHold;
-$('#hold-std').onclick = () => { pick = {f:'W', t:'B', r:'R'}; renderHold(); };
+$('#hold-std').onclick = () => { pick = {f:'W', t:'B', r:'R'}; renderHold(); revealHoldNext(); };
 
 // ---------- Between sides: which way to turn the whole cube ----------
 // Shown after each side, tapped in or scanned: a cube that turns the way your hands should, an arrow, the
