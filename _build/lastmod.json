@@ -76,12 +76,12 @@
   "date": "2026-12-27"
  },
  "/blog/": {
-  "hash": "cfd4fda6ff0565186c88c3678a78a53d35c71194",
-  "date": "2026-12-27"
+  "hash": "c4fb7ff691bd1ba09da1be92c174b3e654c88c5e",
+  "date": "2026-12-28"
  },
  "/blog/intermediate/": {
-  "hash": "75f797d78234286de655e8de4edbd959ccc6b22a",
-  "date": "2026-12-27"
+  "hash": "47d1c98c1b8a7d7b8067795b5b2850d1b1a4d541",
+  "date": "2026-12-28"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "7617364c782b54da960788a52c199bc1c9372138",
@@ -106,6 +106,10 @@
  "/blog/rubiks-cube-cross-on-the-bottom/": {
   "hash": "e5b45338c683c62cba858af887c6ad688fa45991",
   "date": "2026-12-27"
+ },
+ "/blog/rubiks-cube-f2l-look-ahead/": {
+  "hash": "18e6839e4c299d6168aee0aa30f936bdb9267426",
+  "date": "2026-12-28"
  },
  "/blog/rubiks-cube-finger-tricks-r-u-r-u/": {
   "hash": "d3c83be2772ac451c71a17ed33f4d0a276c7f3c0",

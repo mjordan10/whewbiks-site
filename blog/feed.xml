@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 27 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>F2L look-ahead: how to stop pausing between pairs</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-f2l-look-ahead/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-f2l-look-ahead/</guid>
+    <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Intermediate</category>
+    <description>F2L look-ahead means finding your next pair while your hands finish this one. Learn which pieces stay put during each insert, plus drills to cut the pauses.</description>
+  </item>
   <item>
     <title>Rubik's cube almost solved, but one or two pieces are wrong? What to do</title>
     <link>https://whewbiks.com/blog/rubiks-cube-almost-solved-two-pieces-wrong/</link>
