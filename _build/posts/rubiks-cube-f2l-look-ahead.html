@@ -1,0 +1,69 @@
+<!--
+{"title": "Rubik's Cube F2L Look-Ahead: Stop Pausing Between Pairs",
+ "desc": "F2L look-ahead means finding your next pair while your hands finish this one. Learn which pieces stay put during each insert, plus drills to cut the pauses.",
+ "h1": "F2L look-ahead: how to stop pausing between pairs",
+ "lead": "You finish a pair, stop, and hunt around the cube for the next one. Look-ahead closes that gap. It's easier once you know which pieces your hands are about to move, and which ones will sit still.",
+ "date": "2026-12-28", "audience": "intermediate",
+ "keywords": ["f2l look ahead", "rubik's cube look ahead", "how to look ahead in f2l", "f2l pauses between pairs", "how to find f2l pairs faster", "f2l look ahead drills", "f2l which slot first"],
+ "related": ["intuitive-f2l-for-beginners", "solve-rubiks-cube-under-a-minute", "rubiks-cube-finger-tricks-r-u-r-u"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/rubiks-cube-solver-no-algorithms/"],
+ "q": "What is look-ahead in F2L and how do you get better at it?",
+ "answer": "Look-ahead means finding your next corner and edge while your hands are still inserting the current pair. You get better at it by turning slowly enough never to stop, and by watching the top-layer pieces that the current insert doesn't move.",
+ "faq": [["Which F2L slot should I solve first?", "When you have a choice, fill a back slot first. The slots left open are then at the front, where you can see into them without turning the cube."], ["How do I know if a top edge belongs in the first two layers?", "It has no yellow on either sticker. If the sticker on top is yellow, you can skip that edge straight away."], ["Should I turn slower to practice look-ahead?", "Yes. Pick a speed at which your hands never stop, even if it feels too slow, and only speed up once the pauses are gone."]]
+}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any cube for you with no algorithms and no look-ahead. This guide is for people who already solve the first two layers in pairs and want them to flow. If pairs are new to you, start with <a href="/blog/intuitive-f2l-for-beginners/">intuitive F2L</a>.</div>
+
+<h2>Why you pause</h2>
+<p>Most pauses happen because you watch the pair you're inserting. By then the decision is made, and your fingers know the rest. Your eyes are free, but they stay put, so the search for the next pair only starts when your hands stop.</p>
+<p>Look-ahead moves that search earlier. You don't need to plan the whole next pair. Finding just one of its two pieces is enough to begin.</p>
+<p>Throughout this guide, white is on the bottom, yellow is on top, and the slot you're filling is at the front right.</p>
+
+<h2>Learn what stays still</h2>
+<p>Pieces seem to fly everywhere during an insert, but fewer move than you'd think. The other three slots don't change at all. In the top layer, some pieces end up exactly where they started. We traced the five basic inserts on a cube simulator:</p>
+<table>
+  <tr><th>Insert</th><th>Top pieces that end where they began</th><th>Top edges that move</th></tr>
+  <tr><td><span class="alg">R U R'</span></td><td>Right edge, back right corner</td><td>Left goes to the back, front goes to the left</td></tr>
+  <tr><td><span class="alg">R U' R'</span></td><td>Right edge, back right corner</td><td>Back goes to the left, left goes to the front</td></tr>
+  <tr><td><span class="alg">F' U' F</span></td><td>Front edge, front left corner</td><td>Back goes to the left, right goes to the back</td></tr>
+  <tr><td><span class="alg">U R U' R'</span></td><td>Front and left edges, front left corner</td><td>Back goes to the right</td></tr>
+  <tr><td><span class="alg">U' F' U F</span></td><td>Back and right edges, back right corner</td><td>Left goes to the front</td></tr>
+</table>
+<p>The table leaves out the pair you're inserting, because that ends up in the slot. Don't memorize all of it. Start with the insert you use most, and learn its middle column. Those are the pieces to look at first, because you'll find them right where you left them.</p>
+
+<h2>See it work once</h2>
+<p>Take a solved cube with yellow on top and green facing you. Do <span class="alg">L' U L U R U' R'</span>. That empties the two front slots. (L is the left side: <span class="alg">L'</span> turns it up, away from you, and <span class="alg">L</span> brings it back down.)</p>
+<p>The green and orange pair is ready for <span class="alg">R U R'</span>. Before you turn, find the next pair, green and red. Here's the top seen from above, with green at the bottom of the picture:</p>
+<svg style="display:block;margin:12px 0;max-width:100%" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Top view before the first pair goes in: the green and red edge is on the right and the white, green and red corner is at the front left."><rect x="22" y="40" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="22" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="40" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="22" y="80" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="80" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="22" y="120" width="16" height="38" rx="4" fill="#ffffff" stroke="#222" stroke-width="2.5"/><rect x="40" y="162" width="38" height="16" rx="4" fill="#009b48" stroke="#222" stroke-width="2.5"/><rect x="40" y="120" width="38" height="38" rx="4" fill="#b71234" stroke="#222" stroke-width="2.5"/><rect x="80" y="22" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="40" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="80" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="162" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="120" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="22" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="40" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="162" y="40" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="80" width="38" height="38" rx="4" fill="#009b48" stroke="#222" stroke-width="2.5"/><rect x="162" y="80" width="16" height="38" rx="4" fill="#b71234" stroke="#222" stroke-width="2.5"/><rect x="120" y="162" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="120" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="162" y="120" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/></svg>
+<p>The edge is on the right and the corner is at the front left. The table says the right edge stays still during <span class="alg">R U R'</span>, so you only have one piece to follow. Now do the insert:</p>
+<svg style="display:block;margin:12px 0;max-width:100%" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Top view after R U R': the edge is still on the right and the corner has moved to the back left."><rect x="22" y="40" width="16" height="38" rx="4" fill="#009b48" stroke="#222" stroke-width="2.5"/><rect x="40" y="22" width="38" height="16" rx="4" fill="#ffffff" stroke="#222" stroke-width="2.5"/><rect x="40" y="40" width="38" height="38" rx="4" fill="#b71234" stroke="#222" stroke-width="2.5"/><rect x="22" y="80" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="80" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="22" y="120" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="162" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="40" y="120" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="22" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="40" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="80" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="162" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="80" y="120" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="22" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="40" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="162" y="40" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="80" width="38" height="38" rx="4" fill="#009b48" stroke="#222" stroke-width="2.5"/><rect x="162" y="80" width="16" height="38" rx="4" fill="#b71234" stroke="#222" stroke-width="2.5"/><rect x="120" y="162" width="38" height="16" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="120" y="120" width="38" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/><rect x="162" y="120" width="16" height="38" rx="4" fill="#d9d6cf" stroke="#222" stroke-width="1"/></svg>
+<p>The edge is back where it began. The corner went to the back left, with its white sticker now facing the back. Because you already know where both are, you can go straight on: <span class="alg">U'</span> lines them up, and <span class="alg">L' U' L</span> drops them into the front left slot. The cube is solved, with no hunting and no turning the whole cube around.</p>
+<!--cta-->
+
+<h2>Know which pieces to ignore</h2>
+<p>You find pairs faster when you throw out the wrong pieces quickly.</p>
+<ul>
+  <li><b>Yellow on top of an edge:</b> skip it. It belongs to the last layer.</li>
+  <li><b>No yellow on top of an edge:</b> worth a look. When you start your first pair, about two out of three of these edges belong in a slot. The rest hide their yellow on the side.</li>
+  <li><b>A corner with white on it:</b> always useful, because every white corner belongs in a slot.</li>
+  <li><b>A corner with yellow on it:</b> skip it.</li>
+</ul>
+<p>Edges are often the harder piece to spot, so many solvers look for an edge first and then its corner. Try both ways and keep the one that feels calmer.</p>
+
+<h2>Fill the back slots first</h2>
+<p>You can't see into the back slots without tipping the cube. So when two pairs look equally easy, choose the one that goes in the back. The empty slots that remain will be at the front, and any piece hiding in them is in plain view.</p>
+<p>It's a tie-breaker, not a law. A ready-made pair for a front slot still beats a messy one for the back.</p>
+
+<h2>Three drills that build look-ahead</h2>
+<ol class="steps-list">
+  <li><b>Call the next edge.</b> Before each insert, find one useful edge and say where it will be afterwards: "stays right" or "goes to the back." Do the insert and check. Don't time these solves.</li>
+  <li><b>Insert without looking.</b> Set up a pair, then close your eyes and put it in. Once your hands can do that, your eyes don't need to watch.</li>
+  <li><b>Follow a metronome.</b> Set a free metronome app to 60 beats a minute and make one turn per beat through all four pairs. If you miss beats, go down to 50. When you can do five solves without missing one, go up by 5.</li>
+</ol>
+<p>Ten minutes a day is plenty. Your times may get worse for a few days while you hold back your hands. That's expected.</p>
+<p>Your cube matters a little here too. If a layer catches halfway through an insert, your eyes jump back to your hands and you lose the piece you were following. A cube that turns freely lets you keep looking ahead.</p>
+<!--shop:magnetic3,lube-->
+
+<h2>When you lose track</h2>
+<p>It'll happen a lot at first. Don't freeze and stare at the whole cube. Check in the same order every time: the top edges, then the top corners, then the open front slots. If you still can't find a useful piece, it's in a back slot, so turn the cube and look there.</p>
+<p>Once the pauses shrink, use the <a href="/blog/solve-rubiks-cube-under-a-minute/">one-minute time budget</a> to see how much you've gained and what to work on next. And if a practice solve falls apart, the <a href="/rubiks-cube-solver-no-algorithms/">no-algorithm solver</a> will take the cube back to solved from wherever it is.</p>
