@@ -12,7 +12,12 @@
 // - Never type Amazon prices, star ratings or review counts into the site. They change, and showing them is only
 //   allowed through Amazon's API. Say "compare current prices on Amazon" instead.
 // - Links only on the web pages: not in the RSS feed, emails or anything printed.
-// - Only suggest things that solve the reader's problem. No links in the solver, on the home page or in every post.
+// - Only suggest things that solve the reader's problem, in a sentence that is useful without the link.
+//   Never in the solver, on the home page, on the translated solver pages or on the kids pages.
+// - Most posts have 1 to 3 inline links where the text already talks about that item, plus at most one box.
+//   A post where nothing for sale helps the reader (how a solver works, notation, piece types) gets none.
+// - Google sets no limit on affiliate links, but it demotes pages that exist mainly to carry them (spam policy, "thin
+//   affiliation") and wants paid links marked rel="sponsored", which the build does. Checked 2026-12-29.
 // - Intermediate posts: one <!--shop:magnetic3,lube--> box, right after a sentence on why a freely turning cube helps
 //   that skill. Its note links to /best-speed-cube/.
 // Links open an Amazon search, not one product page: a product page can sell out or change, a search can't break,
@@ -27,6 +32,9 @@ const PICKS = {
   lube: ['Silicone cube lube', 'Made for cube plastic. One or two drops fix a scratchy cube, and a small bottle lasts years.', 'speed cube lube silicone'],
   classic: ["Classic stickered Rubik's Cube", 'The original look, if the cube is a gift and that matters.', "Rubik's Cube 3x3 original"],
   magnetic3: ['Magnetic 3×3 speed cube', 'If you still solve on a stiff or toy-store cube, a budget magnetic speed cube stops cleanly at each quarter turn, so fewer turns catch or overshoot.', 'magnetic 3x3 speed cube'],
+  timer: ['Touch-pad cube timer', 'Starts when your hands lift and stops when they come back down, much like the ones used at competitions.', 'speed cube timer stackmat'],
+  stickers: ['Replacement cube stickers', 'For a stickered cube whose colors have faded, torn or been moved. Check your cube\'s size first.', '3x3 speed cube replacement stickers'],
+  bag: ['Cube pouch', 'Keeps lunchbox crumbs and sandbox grit out of the gaps.', 'speed cube bag pouch'],
   giftset: ['Speed cube gift set', 'A 2×2, 3×3 and a few fun shapes in one box. Good for siblings or a classroom.', 'speed cube set 2x2 3x3 4x4'],
 };
 
@@ -61,7 +69,9 @@ function render(body) {
   });
   if (/href="[^"]*(amazon\.|amzn\.)/i.test(html.replace(/<a [^>]*data-amz="[^"]*"[^>]*>/g, '')))
     errors.push('raw Amazon link: use <a amz="key"> or <!--shop:key--> so it gets the tag, rel and disclosure');
-  if (/\$\s?\d|★|stars? rating/i.test(html) && used) errors.push('looks like a price or star rating next to Amazon links; Amazon only allows those through its API');
+  // Competition entry fees aren't product prices: wrap those in <span data-event-fee>. Never use it for anything on sale.
+  const priced = html.replace(/<span data-event-fee>[^<]*<\/span>/g, '');
+  if (/\$\s?\d|★|stars? rating/i.test(priced) && used) errors.push('looks like a price or star rating next to Amazon links; Amazon only allows those through its API');
   return { html, used, errors };
 }
 
