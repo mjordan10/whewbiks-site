@@ -66,10 +66,20 @@ One file per post: `_build/posts/<slug>.html`. The format and rules are at the t
 - Dates: `date` is the publish day (YYYY-MM-DD, America/Los_Angeles).
 
 ## Amazon affiliate links
-Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens a tagged Amazon search), the box and inline link markup, and the rules. In a post, write `<a amz="lube">text</a>` for an inline link or `<!--shop:speed3,mini2-->` for a small box; the build adds the tag, `rel="sponsored nofollow"`, an "(Amazon)" mark and the required disclosure under the byline. The build fails on raw Amazon links, unknown picks, or prices and star ratings next to them. Use links only where buying something actually solves the reader's problem (a stiff cube, a first cube, a gift), at most one box per post, never in the solver or on the home page.
+Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens a tagged Amazon search), the box and inline link markup, and the rules. In a post, write `<a amz="lube">text</a>` for an inline link or `<!--shop:speed3,mini2-->` for a small box; the build adds the tag, `rel="sponsored nofollow"`, an "(Amazon)" mark and the required disclosure under the byline. The build fails on raw Amazon links, unknown picks, or prices and star ratings next to them. Never in the solver, on the home page, on the translated solver pages or on the kids pages.
+- How many (raised Dec 29, 2026 at Michael's request): most posts should carry 1 to 3 inline links where the text already talks about something a reader could buy (a smoother cube, a 2×2, lube, a timer, stickers, a pouch), plus at most one box when shopping is part of the topic. The sentence has to be useful without the link. Look for a natural spot in every new post.
+- Skip links when nothing for sale helps the reader. Today that's how a solver works, the almost-solved post, notation and piece types. Don't write a post just to carry links: Google sets no limit on affiliate links, but its spam policy targets thin affiliate pages with no original value.
+- Competition entry fees go in `<span data-event-fee>`, because the build otherwise stops on any dollar amount near Amazon links.
 - Intermediate posts get one `<!--shop:magnetic3,lube-->` box, placed right after a sentence on why a freely turning cube helps the skill in that post (for example, algorithms catching on a stiff cube). Its note links to the speed cube page, /best-speed-cube/. Parents posts keep using the kid picks where a purchase solves the problem.
 
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
-- beginners: how to hold a cube
-- parents: what to do with a popped piece
+(Dec 29, 2026: refilled. Compare each with the existing posts again before writing.)
+- beginners: how to hold a cube (partly covered by the first-solve post, so it needs its own angle)
+- beginners: can you solve a cube by turning it at random? (the odds, and what to do instead)
+- beginners: 2×2, 3×3, 4×4 and up: how the sizes differ and which to try next
+- parents: a cube with a lost or missing piece (popped pieces are already in the took-it-apart post)
+- parents: how long it takes a kid to learn to solve a cube from memory
+- intermediate: one-handed solving, where to start
+- intermediate: color neutrality, is it worth learning?
+- intermediate: moving from a 3×3 to a 4×4 (centers, pairing edges, parity)
