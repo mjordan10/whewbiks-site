@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>How to solve one side of a Rubik's cube</title>
+    <link>https://whewbiks.com/blog/how-to-solve-one-side-of-a-rubiks-cube/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/how-to-solve-one-side-of-a-rubiks-cube/</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>Learn how to solve one side of a Rubik's cube in four plain-English steps, with pictures, one easy move to repeat, and how to tell if your side is really done.</description>
+  </item>
   <item>
     <title>F2L look-ahead: how to stop pausing between pairs</title>
     <link>https://whewbiks.com/blog/rubiks-cube-f2l-look-ahead/</link>

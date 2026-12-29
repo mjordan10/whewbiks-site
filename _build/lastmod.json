@@ -32,8 +32,8 @@
   "date": "2026-12-27"
  },
  "/blog/beginners/": {
-  "hash": "6a24239c1a5012278e72ef72fc97389cca60ad95",
-  "date": "2026-12-27"
+  "hash": "d6c9eece5aec8320ba0ca827101e10c9fff2d42a",
+  "date": "2026-12-29"
  },
  "/blog/best-first-rubiks-cube-for-kids-by-age/": {
   "hash": "efc8a0b3ca743e056002b06a57cba9d1237cd307",
@@ -75,9 +75,13 @@
   "hash": "caaaf32731c5e2da383f4eb058a3f5cc02cb2fd5",
   "date": "2026-12-27"
  },
+ "/blog/how-to-solve-one-side-of-a-rubiks-cube/": {
+  "hash": "8d1d01e253cb532c13a8cef1a4a69a63bcc14b02",
+  "date": "2026-12-29"
+ },
  "/blog/": {
-  "hash": "c4fb7ff691bd1ba09da1be92c174b3e654c88c5e",
-  "date": "2026-12-28"
+  "hash": "d062d26b10dc30c0a5c6b9e0ce9b9905dafaeed6",
+  "date": "2026-12-29"
  },
  "/blog/intermediate/": {
   "hash": "47d1c98c1b8a7d7b8067795b5b2850d1b1a4d541",
