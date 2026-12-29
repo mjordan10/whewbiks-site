@@ -47,6 +47,10 @@
   "hash": "4fb421a500907dfad47e5c4bb4e2ae66eafe9f7e",
   "date": "2026-12-27"
  },
+ "/blog/first-rubiks-cube-competition-for-kids/": {
+  "hash": "c190cec0437236be8f8908c7e7f52b7d63404938",
+  "date": "2026-12-29"
+ },
  "/blog/first-rubiks-cube-solve-what-to-expect/": {
   "hash": "6be37b8f093926fb1629ed08058645ddf6d0e636",
   "date": "2026-12-27"
@@ -80,7 +84,7 @@
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "d062d26b10dc30c0a5c6b9e0ce9b9905dafaeed6",
+  "hash": "003b2386fa81f60142d55d45813f7ce23007f0ea",
   "date": "2026-12-29"
  },
  "/blog/intermediate/": {
@@ -96,8 +100,8 @@
   "date": "2026-12-27"
  },
  "/blog/parents/": {
-  "hash": "28d74184c1d299f0e7c809b80dfa8bdc931f893e",
-  "date": "2026-12-27"
+  "hash": "02a840a766f39a2dc0e879dfd75b6aa280b5420c",
+  "date": "2026-12-29"
  },
  "/blog/rubiks-cube-activities-for-kids-classroom-party/": {
   "hash": "26bb47db1057f571906ca658569fc0a16ce30de8",
