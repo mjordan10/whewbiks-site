@@ -152,6 +152,8 @@
       run.sidesScanned++; run.scannedSide = n;
       send('solver_side_complete', base({ side_number: n, input_method: 'camera' }));
     },
+    // "Try the camera again" on the message shown when the camera didn't open.
+    'scan-retry': function () { send('scan_start', base({ side_number: sideNumber() })); },
     'scan-stop': function () { send('scan_cancel', base({ side_number: sideNumber() })); },
     // A frozen camera reading thrown away to read the side again.
     'scan-again': function () { send('scan_retake', base({ side_number: sideNumber() })); },
@@ -211,7 +213,7 @@
   // Messages under the color grid: what stopped someone, and camera problems.
   var KEYED = { missing_squares: ['solver_check_issue', 'missing_squares'], color_count: ['solver_check_issue', 'color_count'],
     impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'], side_turned: ['solver_check_issue', 'side_turned'],
-    camera_blocked: ['scan_error', 'camera_blocked'], no_camera: ['scan_error', 'no_camera'], scan_all_sides: ['scan_all_sides', null] };
+    camera_blocked: ['scan_error', 'camera_blocked'], no_camera: ['scan_error', 'no_camera'], camera_busy: ['scan_error', 'camera_busy'], scan_all_sides: ['scan_all_sides', null] };
   var MSG = [
     [/still gray/i, 'solver_check_issue', 'missing_squares'],
     [/color counts/i, 'solver_check_issue', 'color_count'],
@@ -242,6 +244,13 @@
       return;
     }
   }).observe(pm, { attributes: true, childList: true, subtree: true, characterData: true });
+
+  // Camera problems have their own message, above the squares. Each showing counts (a retry can fail again).
+  var cam = $('#cam-msg');
+  if (cam) new MutationObserver(function () {
+    var k = !cam.hidden && KEYED[cam.getAttribute('data-key')];
+    if (k) send(k[0], base({ error_type: k[1] }));
+  }).observe(cam, { attributes: true, attributeFilter: ['hidden'] });
 
   // The move card: solution ready, progress through the turns, solved.
   var mc = $('#move-card');
