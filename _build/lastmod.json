@@ -32,12 +32,16 @@
   "date": "2026-12-29"
  },
  "/blog/beginners/": {
-  "hash": "d6c9eece5aec8320ba0ca827101e10c9fff2d42a",
-  "date": "2026-12-29"
+  "hash": "9c618db43ecff40cadacf66fdb3916204b1aa230",
+  "date": "2026-12-30"
  },
  "/blog/best-first-rubiks-cube-for-kids-by-age/": {
   "hash": "deaee455c51ff2af8d8660c28773af21639d4d1f",
   "date": "2026-12-29"
+ },
+ "/blog/can-you-solve-a-rubiks-cube-by-random-turns/": {
+  "hash": "c54e2edf5fa842a27a404bbb737a907264c42613",
+  "date": "2026-12-30"
  },
  "/blog/easiest-way-to-solve-a-rubiks-cube-for-kids/": {
   "hash": "920800059f98a299e97ba396d9ffecf4e2cfea9a",
@@ -84,12 +88,12 @@
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "003b2386fa81f60142d55d45813f7ce23007f0ea",
-  "date": "2026-12-29"
+  "hash": "fed41e8bc5661f511ea6b4e95a72c6f8ebfe4265",
+  "date": "2026-12-30"
  },
  "/blog/intermediate/": {
-  "hash": "47d1c98c1b8a7d7b8067795b5b2850d1b1a4d541",
-  "date": "2026-12-28"
+  "hash": "af4e334e8f3addba7af199c0abef18294101cbbf",
+  "date": "2026-12-30"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "7617364c782b54da960788a52c199bc1c9372138",
@@ -110,6 +114,10 @@
  "/blog/rubiks-cube-almost-solved-two-pieces-wrong/": {
   "hash": "d69077a9cffb9816174f629cc8eb618f8b070d58",
   "date": "2026-12-27"
+ },
+ "/blog/rubiks-cube-color-neutrality/": {
+  "hash": "cd4299d9d83a5c57b94cea279a8ff77f7a16bae0",
+  "date": "2026-12-30"
  },
  "/blog/rubiks-cube-cross-on-the-bottom/": {
   "hash": "e5b45338c683c62cba858af887c6ad688fa45991",

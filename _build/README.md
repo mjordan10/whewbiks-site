@@ -76,10 +76,8 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 (Remove an idea once its post exists.)
 (Dec 29, 2026: refilled. Compare each with the existing posts again before writing.)
 - beginners: how to hold a cube (partly covered by the first-solve post, so it needs its own angle)
-- beginners: can you solve a cube by turning it at random? (the odds, and what to do instead)
 - beginners: 2×2, 3×3, 4×4 and up: how the sizes differ and which to try next
 - parents: a cube with a lost or missing piece (popped pieces are already in the took-it-apart post)
 - parents: how long it takes a kid to learn to solve a cube from memory
 - intermediate: one-handed solving, where to start
-- intermediate: color neutrality, is it worth learning?
 - intermediate: moving from a 3×3 to a 4×4 (centers, pairing edges, parity)
