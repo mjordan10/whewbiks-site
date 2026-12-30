@@ -212,7 +212,7 @@
 
   // Messages under the color grid: what stopped someone, and camera problems.
   var KEYED = { missing_squares: ['solver_check_issue', 'missing_squares'], color_count: ['solver_check_issue', 'color_count'],
-    impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'], side_turned: ['solver_check_issue', 'side_turned'],
+    impossible_piece: ['solver_check_issue', 'impossible_piece'], unsolvable_arrangement: ['solver_check_issue', 'unsolvable_arrangement'], side_turned: ['solver_check_issue', 'side_turned'], sides_swapped: ['solver_check_issue', 'sides_swapped'],
     camera_blocked: ['scan_error', 'camera_blocked'], no_camera: ['scan_error', 'no_camera'], camera_busy: ['scan_error', 'camera_busy'], scan_all_sides: ['scan_all_sides', null] };
   var MSG = [
     [/still gray/i, 'solver_check_issue', 'missing_squares'],
