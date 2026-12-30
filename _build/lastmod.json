@@ -84,12 +84,12 @@
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "003b2386fa81f60142d55d45813f7ce23007f0ea",
-  "date": "2026-12-29"
+  "hash": "0c5b287d3b7ceae64b6a1459e7701eb5ae930814",
+  "date": "2026-12-30"
  },
  "/blog/intermediate/": {
-  "hash": "47d1c98c1b8a7d7b8067795b5b2850d1b1a4d541",
-  "date": "2026-12-28"
+  "hash": "af4e334e8f3addba7af199c0abef18294101cbbf",
+  "date": "2026-12-30"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "7617364c782b54da960788a52c199bc1c9372138",
@@ -110,6 +110,10 @@
  "/blog/rubiks-cube-almost-solved-two-pieces-wrong/": {
   "hash": "d69077a9cffb9816174f629cc8eb618f8b070d58",
   "date": "2026-12-27"
+ },
+ "/blog/rubiks-cube-color-neutrality/": {
+  "hash": "cd4299d9d83a5c57b94cea279a8ff77f7a16bae0",
+  "date": "2026-12-30"
  },
  "/blog/rubiks-cube-cross-on-the-bottom/": {
   "hash": "e5b45338c683c62cba858af887c6ad688fa45991",

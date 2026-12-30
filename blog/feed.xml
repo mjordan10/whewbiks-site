@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 29 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Color neutrality: is it worth learning?</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-color-neutrality/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-color-neutrality/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Intermediate</category>
+    <description>Color neutral solvers start on any color. We measured how many cross moves that saves, what it costs you later in the solve, and an easier halfway option to try.</description>
+  </item>
   <item>
     <title>How to solve one side of a Rubik's cube</title>
     <link>https://whewbiks.com/blog/how-to-solve-one-side-of-a-rubiks-cube/</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <category>Beginners</category>
     <description>Never solved a Rubik's cube? Here's what your first solve really looks like, minute by minute, and how to finish it with no algorithms to memorize.</description>
-  </item>
-  <item>
-    <title>Stickered vs. stickerless cubes: which is better for kids?</title>
-    <link>https://whewbiks.com/blog/stickered-vs-stickerless-rubiks-cube-for-kids/</link>
-    <guid isPermaLink="true">https://whewbiks.com/blog/stickered-vs-stickerless-rubiks-cube-for-kids/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Parents</category>
-    <description>Stickered or stickerless cube for your kid? Compare durability, color mix-ups, smoothness and price, and learn what to look for in a first cube.</description>
   </item>
 </channel>
 </rss>

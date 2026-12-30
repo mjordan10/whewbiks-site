@@ -81,5 +81,4 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 - parents: a cube with a lost or missing piece (popped pieces are already in the took-it-apart post)
 - parents: how long it takes a kid to learn to solve a cube from memory
 - intermediate: one-handed solving, where to start
-- intermediate: color neutrality, is it worth learning?
 - intermediate: moving from a 3×3 to a 4×4 (centers, pairing edges, parity)
