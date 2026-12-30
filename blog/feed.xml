@@ -8,6 +8,14 @@
   <language>en-us</language>
   <lastBuildDate>Wed, 30 Dec 2026 15:00:00 GMT</lastBuildDate>
   <item>
+    <title>Can you solve a Rubik's cube by turning it randomly?</title>
+    <link>https://whewbiks.com/blog/can-you-solve-a-rubiks-cube-by-random-turns/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/can-you-solve-a-rubiks-cube-by-random-turns/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Beginners</category>
+    <description>Could random turns ever solve a Rubik's cube? We made a computer try a billion. See how close it got, the real odds, and what to do instead as a beginner.</description>
+  </item>
+  <item>
     <title>Color neutrality: is it worth learning?</title>
     <link>https://whewbiks.com/blog/rubiks-cube-color-neutrality/</link>
     <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-color-neutrality/</guid>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <category>Beginners</category>
     <description>Red and orange (or white and yellow) look the same on your Rubik's cube? Simple tricks to read the colors right so your solver works the first time.</description>
-  </item>
-  <item>
-    <title>Solving a Rubik's cube for the first time: what to expect</title>
-    <link>https://whewbiks.com/blog/first-rubiks-cube-solve-what-to-expect/</link>
-    <guid isPermaLink="true">https://whewbiks.com/blog/first-rubiks-cube-solve-what-to-expect/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Beginners</category>
-    <description>Never solved a Rubik's cube? Here's what your first solve really looks like, minute by minute, and how to finish it with no algorithms to memorize.</description>
   </item>
 </channel>
 </rss>
