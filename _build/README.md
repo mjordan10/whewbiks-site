@@ -79,7 +79,6 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 - beginners: 2×2, 3×3, 4×4 and up: how the sizes differ and which to try next
 - parents: how long it takes a kid to learn to solve a cube from memory
 - intermediate: one-handed solving, where to start
-- intermediate: moving from a 3×3 to a 4×4 (centers, pairing edges, parity)
 - beginners: mirror cubes and other odd shapes that solve like a 3×3 (what maps to what)
 - beginners: picture and logo cubes, and why a center can end up turned after the colors are solved
 - parents: a cube for a child who is color blind (telling squares apart; not the red and orange lighting mix-up post)

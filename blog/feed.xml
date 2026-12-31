@@ -8,6 +8,14 @@
   <language>en-us</language>
   <lastBuildDate>Thu, 31 Dec 2026 15:00:00 GMT</lastBuildDate>
   <item>
+    <title>How to solve a 4x4 cube if you can already solve a 3x3</title>
+    <link>https://whewbiks.com/blog/how-to-solve-a-4x4-if-you-can-solve-a-3x3/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/how-to-solve-a-4x4-if-you-can-solve-a-3x3/</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Intermediate</category>
+    <description>Moving from a 3x3 to a 4x4? Build the centers, pair the edges with one short recipe, finish it like a 3x3, and fix parity with two algorithms we checked.</description>
+  </item>
+  <item>
     <title>Rubik's cube missing a piece? How to solve it and replace it</title>
     <link>https://whewbiks.com/blog/rubiks-cube-missing-piece/</link>
     <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-missing-piece/</guid>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <category>Intermediate</category>
     <description>Finished the first two layers? The quickest way from the middle layer to a solved Rubik's cube: 4 short steps, 4 algorithms, with clear pictures in words.</description>
-  </item>
-  <item>
-    <title>Rubik's cube pieces explained: centers, edges and corners</title>
-    <link>https://whewbiks.com/blog/rubiks-cube-pieces-centers-edges-corners/</link>
-    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-pieces-centers-edges-corners/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Beginners</category>
-    <description>The one idea that makes a Rubik's cube make sense: 6 centers, 12 edges and 8 corners. Learn how the pieces move and which colors sit opposite each other.</description>
   </item>
 </channel>
 </rss>

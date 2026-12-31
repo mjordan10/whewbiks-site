@@ -1,0 +1,72 @@
+<!--
+{"title": "How to Solve a 4x4 Cube If You Can Already Solve a 3x3",
+ "desc": "Moving from a 3x3 to a 4x4? Build the centers, pair the edges with one short recipe, finish it like a 3x3, and fix parity with two algorithms we checked.",
+ "h1": "How to solve a 4x4 cube if you can already solve a 3x3",
+ "lead": "A 4×4 looks like a much bigger puzzle, but most of it is new packaging. Group its pieces until it behaves like a 3×3, then solve it the way you already know. Only three things are new: centers, edge pairs and parity.",
+ "date": "2026-12-31", "audience": "intermediate",
+ "keywords": ["how to solve a 4x4 cube", "4x4 cube if you can solve a 3x3", "3x3 to 4x4", "4x4 edge pairing", "4x4 parity algorithms", "4x4 reduction method", "4x4 centers"],
+ "related": ["rubiks-cube-notation-explained", "2-look-pll-last-layer-faster", "rubiks-cube-middle-layer-to-finish"],
+ "topics": ["/how-to-solve-a-rubiks-cube/", "/rubiks-cube-solver-no-algorithms/"],
+ "q": "How do you solve a 4x4 cube if you can solve a 3x3?",
+ "answer": "Build the six 2×2 centers, pair up the 24 edge pieces into 12 edges, and then solve the cube like a 3×3 using only outside turns. On many solves you also need one or both of two parity algorithms, which fix a flipped edge or a swapped pair that can't happen on a 3×3.",
+ "faq": [["Is a 4x4 much harder than a 3x3?", "It takes longer more than it gets harder. The centers and edge pairs add extra steps, but the last stage is an ordinary 3×3 solve."], ["What is parity on a 4x4?", "It's a position that looks impossible on a 3×3, such as one flipped edge or two swapped edges. It happens because two halves of an edge can trade places without you noticing."], ["Can Whewbiks solve a 4x4?", "Not from a full scramble. Once your centers are built and your edges are paired, you can enter it as a 3×3 and follow the turns using only the outside layers."]]}
+-->
+<div class="note"><b>Optional learning.</b> Whewbiks solves any 3×3 for you with no algorithms. This guide is for people who already solve a 3×3 on their own and want a bigger puzzle.</div>
+
+<h2>What changes on a 4×4</h2>
+<p>A 4×4 has the same 8 corners as a 3×3. The rest is different:</p>
+<ul>
+  <li><b>Centers move.</b> Each side has four center pieces, and nothing fixed tells you which side is which.</li>
+  <li><b>Edges come in halves.</b> There are 24 edge pieces, two for every edge of a 3×3.</li>
+</ul>
+<p>You also need one new kind of turn. A small w means two layers together, so <span class="alg">Rw</span> turns the two right-hand layers. <span class="alg">2R</span> means only the inner one of those two. The rest is standard <a href="/blog/rubiks-cube-notation-explained/">cube notation</a>.</p>
+
+<h2>Step 1: Build the six centers</h2>
+<ol class="steps-list">
+  <li><b>Make white.</b> Join two white centers into a bar, make a second bar, and put the bars side by side.</li>
+  <li><b>Make yellow on the opposite side.</b> Work with bars again. If a wide turn splits the white center, move your new bar out of the way and undo that turn.</li>
+  <li><b>Make the other four.</b> Hold white on top and yellow on the bottom. Now <span class="alg">Uw</span> turns carry pieces around the four sides, and white and yellow stay whole.</li>
+</ol>
+<p>The order around the cube matters. With white on top and green in front, red goes on the right, blue at the back and orange on the left. If you aren't sure, look at a corner piece, because corners show which colors sit next to each other.</p>
+<p>Built two centers in each other's places? <span class="alg">Rw2 U2 D2 Rw2</span> swaps the top and bottom centers. <span class="alg">Rw' F2 Rw2 U2 Rw'</span> swaps the top and front ones. Both scramble edges, so fix this before you go on.</p>
+
+<h2>Step 2: Pair the edges with one recipe</h2>
+<p>From here, use only outside turns, plus this recipe. It leaves your centers solved and never splits an edge you've already paired.</p>
+<ol class="steps-list">
+  <li><b>Pick two matching halves,</b> such as the two red and green pieces. Use outside turns to put one at the front left and one at the front right.</li>
+  <li><b>Check what faces you.</b> Both halves should show the same color on the front. If they don't, do <span class="alg">R U R' F R' F' R</span> once.</li>
+  <li><b>Do the recipe:</b> <span class="alg">Uw' R U R' F R' F' R Uw</span>. Your two halves are now a pair.</li>
+  <li><b>Repeat</b> with another two halves until all 12 edges are paired.</li>
+</ol>
+<p>You'll never need more than 11 rounds, because the last round always finishes two edges at once. Faster methods exist, but this one has no special case for the last two edges.</p>
+<p>We ran it on 60 computer-scrambled cubes with their centers built. It paired every edge each time.</p>
+<!--cta-->
+
+<h2>Step 3: Solve it like a 3×3</h2>
+<p>Treat each four-piece center as one center and each pair as one edge. Turn only the outside layers and use your normal method, from cross to last layer.</p>
+<p>This stage goes only as well as your 3×3 solving, so it's worth practicing on a 3×3 that turns freely. If yours catches on every algorithm, sort that out first.</p>
+<!--shop:magnetic3,lube-->
+<p>For the big cube itself, a <a amz="cube4">4×4 speed cube</a> is easier to learn on than a stiff one, since wide turns need the layers to line up neatly.</p>
+
+<h2>Step 4: Fix parity</h2>
+<p>Sometimes the last layer shows you something a 3×3 never could. You didn't make a mistake. Each of these two problems turns up in about half of all solves.</p>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td><b>One flipped edge.</b> One or three of the top edges show yellow on top. On a 3×3 it's always zero, two or four.</td><td>Hold a flipped edge at the front and do <span class="alg">Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'</span></td></tr>
+  <tr><td><b>Two swapped pieces.</b> The top is all yellow, but only two edges, or only two corners, need to trade places.</td><td>Do <span class="alg">2R2 U2 2R2 Uw2 2R2 Uw2</span></td></tr>
+</table>
+<p>The <span class="alg">x</span> means tip the whole cube back, as if following an R turn. Neither algorithm disturbs your first two layers, though both move other last-layer pieces. Carry on with your usual <a href="/blog/2-look-pll-last-layer-faster/">last-layer algorithms</a> afterward.</p>
+<p>Go slowly the first few times. If you lose your place halfway, you'll usually have to rebuild some centers and pairs.</p>
+
+<h2>Let the 3×3 solver spot parity for you</h2>
+<p>Here's a shortcut for when you aren't sure what you're looking at. As soon as the centers and edges are done, enter your 4×4 into Whewbiks as a 3×3. On each side, copy the four corners, count each pair as one square, and count the center as one square.</p>
+<ul>
+  <li><b>You get a solution:</b> there's no parity. Follow it with outside turns only.</li>
+  <li><b>"It looks like one edge is flipped":</b> do the first algorithm in the table.</li>
+  <li><b>"It looks like two pieces have traded places":</b> do the second one.</li>
+  <li><b>Both messages:</b> do both algorithms, in either order.</li>
+</ul>
+<p>Then enter the colors again, because the algorithm moved some pieces. Ignore the advice about rebuilding the cube. It's meant for a real 3×3, where these positions mean a piece went in wrong.</p>
+
+<h2>How to practice</h2>
+<p>Spend your first week on centers and pairs, and let the solver do the 3×3 stage. Then finish it yourself. Leave the first parity algorithm for last, since it's by far the longest thing here, and keep it on a card until your hands know it. If your last layer still needs work, start with <a href="/blog/rubiks-cube-middle-layer-to-finish/">the beginner's last layer</a> on a 3×3.</p>

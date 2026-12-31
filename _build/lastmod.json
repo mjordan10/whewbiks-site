@@ -83,17 +83,21 @@
   "hash": "4e5c90f2a5554a9106cd2638957b4a24d2fc4aa6",
   "date": "2026-12-29"
  },
+ "/blog/how-to-solve-a-4x4-if-you-can-solve-a-3x3/": {
+  "hash": "750d19e1c1c4fb66753c34fb792e87296a9dc809",
+  "date": "2026-12-31"
+ },
  "/blog/how-to-solve-one-side-of-a-rubiks-cube/": {
   "hash": "43442bc0e80dbb8eb230f00493c8cfc54025bec7",
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "629d30f37e22622424d4c89ec291e2dd37eb30a5",
+  "hash": "173174c5653a9c2b543b7d3457bfdc55630342f6",
   "date": "2026-12-31"
  },
  "/blog/intermediate/": {
-  "hash": "af4e334e8f3addba7af199c0abef18294101cbbf",
-  "date": "2026-12-30"
+  "hash": "e96c12110c3b6744cc9c5353e506d8795edff2f8",
+  "date": "2026-12-31"
  },
  "/blog/intuitive-f2l-for-beginners/": {
   "hash": "7617364c782b54da960788a52c199bc1c9372138",
