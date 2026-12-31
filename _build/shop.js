@@ -32,6 +32,7 @@ const PICKS = {
   lube: ['Silicone cube lube', 'Made for cube plastic. One or two drops fix a scratchy cube, and a small bottle lasts years.', 'speed cube lube silicone'],
   classic: ["Classic stickered Rubik's Cube", 'The original look, if the cube is a gift and that matters.', "Rubik's Cube 3x3 original"],
   magnetic3: ['Magnetic 3×3 speed cube', 'If you still solve on a stiff or toy-store cube, a budget magnetic speed cube stops cleanly at each quarter turn, so fewer turns catch or overshoot.', 'magnetic 3x3 speed cube'],
+  cube4: ['4×4 speed cube', 'The next size up from a 3×3. One that turns smoothly makes wide turns much easier to line up.', '4x4 speed cube magnetic'],
   timer: ['Touch-pad cube timer', 'Starts when your hands lift and stops when they come back down, much like the ones used at competitions.', 'speed cube timer stackmat'],
   stickers: ['Replacement cube stickers', 'For a stickered cube whose colors have faded, torn or been moved. Check your cube\'s size first.', '3x3 speed cube replacement stickers'],
   bag: ['Cube pouch', 'Keeps lunchbox crumbs and sandbox grit out of the gaps.', 'speed cube bag pouch'],
