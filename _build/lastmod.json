@@ -88,8 +88,8 @@
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "fed41e8bc5661f511ea6b4e95a72c6f8ebfe4265",
-  "date": "2026-12-30"
+  "hash": "629d30f37e22622424d4c89ec291e2dd37eb30a5",
+  "date": "2026-12-31"
  },
  "/blog/intermediate/": {
   "hash": "af4e334e8f3addba7af199c0abef18294101cbbf",
@@ -104,8 +104,8 @@
   "date": "2026-12-29"
  },
  "/blog/parents/": {
-  "hash": "02a840a766f39a2dc0e879dfd75b6aa280b5420c",
-  "date": "2026-12-29"
+  "hash": "d7cb50946dc23f18d4a1f1ba5ed3a3cf7c83799d",
+  "date": "2026-12-31"
  },
  "/blog/rubiks-cube-activities-for-kids-classroom-party/": {
   "hash": "d3ce7f85683c6ca8abf3739f9e32e085e426a8a0",
@@ -134,6 +134,10 @@
  "/blog/rubiks-cube-middle-layer-to-finish/": {
   "hash": "fa4b6c67ffb227ebca30f769bcccf248ef33a007",
   "date": "2026-12-27"
+ },
+ "/blog/rubiks-cube-missing-piece/": {
+  "hash": "8fbf46304cd29720a9dbcbcb4f16c48e28ecf813",
+  "date": "2026-12-31"
  },
  "/blog/rubiks-cube-notation-explained/": {
   "hash": "b7dcac522e908398de3fb41d4a1c827669ac8039",

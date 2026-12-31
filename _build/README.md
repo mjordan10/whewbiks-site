@@ -74,10 +74,15 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 
 ## Topic ideas not yet covered
 (Remove an idea once its post exists.)
-(Dec 29, 2026: refilled. Compare each with the existing posts again before writing.)
+(Dec 31, 2026: refilled. Compare each with the existing posts again before writing.)
 - beginners: how to hold a cube (partly covered by the first-solve post, so it needs its own angle)
 - beginners: 2×2, 3×3, 4×4 and up: how the sizes differ and which to try next
-- parents: a cube with a lost or missing piece (popped pieces are already in the took-it-apart post)
 - parents: how long it takes a kid to learn to solve a cube from memory
 - intermediate: one-handed solving, where to start
 - intermediate: moving from a 3×3 to a 4×4 (centers, pairing edges, parity)
+- beginners: mirror cubes and other odd shapes that solve like a 3×3 (what maps to what)
+- beginners: picture and logo cubes, and why a center can end up turned after the colors are solved
+- parents: a cube for a child who is color blind (telling squares apart; not the red and orange lighting mix-up post)
+- parents: cubes for car trips, flights and waiting rooms (what to pack, quiet cubes, losing no pieces)
+- intermediate: fewer cube rotations in the first two layers (inserting into back slots)
+- intermediate: keyhole, the step between layer by layer and F2L

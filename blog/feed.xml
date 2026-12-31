@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 30 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Rubik's cube missing a piece? How to solve it and replace it</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-missing-piece/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-missing-piece/</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Parents</category>
+    <description>Lost a piece of a Rubik's cube? How to work out which piece is gone, solve the cube with a hole in it, and find a replacement that fits. Steps for parents.</description>
+  </item>
   <item>
     <title>Can you solve a Rubik's cube by turning it randomly?</title>
     <link>https://whewbiks.com/blog/can-you-solve-a-rubiks-cube-by-random-turns/</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <category>Beginners</category>
     <description>The one idea that makes a Rubik's cube make sense: 6 centers, 12 edges and 8 corners. Learn how the pieces move and which colors sit opposite each other.</description>
-  </item>
-  <item>
-    <title>Red or orange? How to read your Rubik's cube colors without mistakes</title>
-    <link>https://whewbiks.com/blog/rubiks-cube-red-orange-white-yellow-mix-ups/</link>
-    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-red-orange-white-yellow-mix-ups/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Beginners</category>
-    <description>Red and orange (or white and yellow) look the same on your Rubik's cube? Simple tricks to read the colors right so your solver works the first time.</description>
   </item>
 </channel>
 </rss>
