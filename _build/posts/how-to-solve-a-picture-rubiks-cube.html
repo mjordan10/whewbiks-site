@@ -1,0 +1,81 @@
+<!--
+{"title": "How to Solve a Picture Rubik's Cube (and Fix a Turned Center)",
+ "desc": "Picture or logo cube solved, but a middle square is sideways or upside down? Here's why it happens, how to solve one by color, and the turns that fix it.",
+ "h1": "How to solve a picture Rubik's cube and fix a turned center",
+ "lead": "Every piece is home, yet the cat's nose is sideways. Nothing is broken. Picture cubes have one extra puzzle that plain cubes hide, and you can fix it with a few short patterns.",
+ "date": "2027-01-01", "audience": "beginners",
+ "keywords": ["how to solve a picture rubik's cube", "picture cube center wrong way", "rubik's cube center piece rotated", "photo rubik's cube how to solve", "rubik's cube logo upside down", "rubik's cube middle square turned", "fix center orientation rubik's cube"],
+ "related": ["rubiks-cube-pieces-centers-edges-corners", "rubiks-cube-almost-solved-two-pieces-wrong", "easy-rubiks-cube-patterns"],
+ "topics": ["/rubiks-cube-solver-no-algorithms/", "/solve-scrambled-rubiks-cube/"],
+ "q": "How do you solve a picture Rubik's cube?",
+ "answer": "Treat each picture as one color and solve it like an ordinary cube, then turn any middle squares that ended up sideways or upside down. Sideways middle squares are fixed two at a time with 18 turns, and an upside-down one is fixed by itself with 20.",
+ "faq": [["Why is the middle square of my solved cube turned?", "Turning a side also spins its middle square in place. On a plain color you can't see it, but on a picture or logo you can."], ["Is my cube broken if the logo is upside down?", "No. It's a normal result of solving, and a single logo only lands the right way up about one time in four."], ["Can just one picture be sideways?", "Not on its own. If all the other pieces are home, sideways middle squares always come in an even number, though one of them may be on a side where you can't see it."], ["Can Whewbiks fix the middle squares for me?", "No. It solves by color, so it gets every piece home but can't see which way a middle square points."]]}
+-->
+<h2>Why a solved picture can still look wrong</h2>
+<svg role="img" aria-label="Three copies of a cat picture on a cube side: finished, with the middle square sideways, and with the middle square upside down" viewBox="0 0 306 96" width="440" style="display:block;max-width:100%;height:auto;margin:12px 0"><defs><g id="pc-cat"><rect width="90" height="90" fill="#BFE3FF"/><path d="M14 8 36 24H54L76 8V58a31 27 0 0 1-62 0z" fill="#F7A440"/><path d="M36 42v8M54 42v8M45 64v3M45 67q-7 7-13 2M45 67q7 7 13 2" fill="none" stroke="#1D2230" stroke-width="4" stroke-linecap="round"/><path d="M38 54h14l-7 9z" fill="#D9486E"/></g><clipPath id="pc-mid"><path d="M30 30H60V60H30z"/></clipPath></defs><g transform="translate(3 3)"><use href="#pc-cat"/><path d="M0 0H90V90H0zM30 0V90M60 0V90M0 30H90M0 60H90" fill="none" stroke="#1D2230" stroke-width="2.5"/></g><g transform="translate(108 3)"><use href="#pc-cat"/><g transform="rotate(90 45 45)"><use href="#pc-cat" clip-path="url(#pc-mid)"/></g><path d="M0 0H90V90H0zM30 0V90M60 0V90M0 30H90M0 60H90" fill="none" stroke="#1D2230" stroke-width="2.5"/></g><g transform="translate(213 3)"><use href="#pc-cat"/><g transform="rotate(180 45 45)"><use href="#pc-cat" clip-path="url(#pc-mid)"/></g><path d="M0 0H90V90H0zM30 0V90M60 0V90M0 30H90M0 60H90" fill="none" stroke="#1D2230" stroke-width="2.5"/></g></svg>
+<p>On the left, a finished side. In the other two, all nine pieces are in the right place, but the middle square is sideways or upside down.</p>
+<p>Middle squares never leave their side, but they do <b>spin</b>. Each time you turn a side, its middle turns too. A plain red square looks the same whichever way it points, so nobody notices. Put a photo on it, or the logo that many cubes have on the white middle, and you can see it.</p>
+<p>The other 20 pieces don't have this problem. Once a corner or an edge is home with its colors matching, its bit of the picture is the right way round too.</p>
+
+<h2>Step 1: Solve it as if the pictures were colors</h2>
+<p>A solver needs six colors, so give each picture a color name. First check that you can tell the six pictures apart, even from one small square. Then hold the cube any way you like and write this down:</p>
+<table>
+  <tr><th>Where the middle square is</th><th>Call that picture</th></tr>
+  <tr><td>Facing you</td><td>White</td></tr>
+  <tr><td>On top</td><td>Blue</td></tr>
+  <tr><td>On the right</td><td>Red</td></tr>
+  <tr><td>On the left</td><td>Orange</td></tr>
+  <tr><td>Underneath</td><td>Green</td></tr>
+  <tr><td>At the back</td><td>Yellow</td></tr>
+</table>
+<ol class="steps-list">
+  <li><b>Open the solver</b> and choose white facing you, blue on top and red on the right.</li>
+  <li><b>Enter each side by tapping,</b> not with the camera, which looks for plain colors. For every square, ask only "which picture is this from?" It doesn't matter which part of the picture it is or which way up it is.</li>
+  <li><b>Follow the turns.</b> Every piece goes home, and each picture comes back together.</li>
+</ol>
+<p>Small strips of paper with the color names, taped to your table in the same layout, save a lot of looking back and forth.</p>
+<p>If two sides have the same picture, or one photo wraps around the whole cube, this is much harder, because you can't be sure which side a square belongs to.</p>
+<!--cta-->
+
+<h2>Step 2: Count the sideways middles</h2>
+<p>Now look at the six middle squares. Each one is right, sideways or upside down. Expect a few to be off. There are 2,048 ways the middles can point on a solved cube, and only one has all six right.</p>
+<p>Here's a handy fact: <b>the number of sideways middles is always even.</b> You'll have none, two, four or all six. So fix those first, in pairs. Upside-down ones can wait.</p>
+
+<h2>Step 3: Fix two sideways middles together</h2>
+<p>Hold the cube with one sideways picture <b>on top</b> and another <b>on the right</b>. Look straight down at the top one and decide which way it has to turn to be right.</p>
+<p><b>If it needs a quarter turn clockwise,</b> do these six steps, three times in a row:</p>
+<ol class="steps-list">
+  <li>Right side down, toward you</li>
+  <li>Top layer halfway round</li>
+  <li>Right side halfway round</li>
+  <li>Top layer to the right</li>
+  <li>Right side halfway round</li>
+  <li>Top layer halfway round</li>
+</ol>
+<p>In cube letters, that's <span class="alg">R' U2 R2 U' R2 U2</span>, three times.</p>
+<p><b>If it needs a quarter turn counterclockwise,</b> change just two steps. In step 1, turn the right side <b>up</b>, away from you. In step 4, turn the top layer to the <b>left</b>. That's <span class="alg">R U2 R2 U R2 U2</span>, three times.</p>
+<p>The cube will look scrambled along the way. That's normal, and it comes back together on the last turn. The top picture is now right, and the one on the right is either right or upside down. Repeat if you have another sideways pair.</p>
+<div class="note"><b>Are the two sideways ones opposite each other?</b> Use a side between them as a helper. Fix the first one with the helper on the right, which leaves the helper sideways. Then put the second one on top with the helper on the right, and do it again. The helper ends up either right or upside down.</div>
+
+<h2>Step 4: Flip the upside-down ones</h2>
+<p>Hold an upside-down picture on top. Do these four turns, <b>five times in a row</b>:</p>
+<ol class="steps-list">
+  <li>Right side up, away from you</li>
+  <li>Top layer to the left</li>
+  <li>Right side down, toward you</li>
+  <li>Top layer to the left again</li>
+</ol>
+<p>In letters it's <span class="alg">R U R' U</span>, five times. Only the top middle changes. Every other piece, and every other middle, ends up exactly where it was. Do the same for each upside-down picture and you're finished.</p>
+
+<h2>Only one logo? It's easier</h2>
+<p>If your cube has plain colors and a single logo, you only have one middle to care about:</p>
+<ul>
+  <li><b>Logo upside down:</b> put it on top and do step 4 once.</li>
+  <li><b>Logo sideways:</b> put it on top, with any plain side on the right, and do step 3 once. The plain side's middle turns too, but nobody can tell.</li>
+  <li><b>Don't want to follow a pattern?</b> Mix the cube up well and solve it again. The logo comes out right about one time in four.</li>
+</ul>
+
+<h2>If it goes wrong halfway</h2>
+<p>Losing count is the usual reason. Say the round number out loud as you go. If the cube is still a mess after the last round, don't try to undo it. Enter it in the solver again with the same picture names, then come back to step 2.</p>
+<p>These patterns are also hard on a stiff cube, and picture cubes are often stiff. A drop of <a amz="lube">silicone cube lube</a> helps a scratchy one turn freely. For learning to solve, a <a amz="speed3">plain stickerless cube</a> is a kinder place to start, because its middles can point any way they like.</p>
+<p>We checked all three patterns on a computer cube that tracks which way each middle points. If you'd like to know more about how the parts move, see <a href="/blog/rubiks-cube-pieces-centers-edges-corners/">centers, edges and corners explained</a>. If a piece other than a middle is wrong, that's a different problem, and <a href="/blog/rubiks-cube-almost-solved-two-pieces-wrong/">this guide to the last two pieces</a> will help.</p>
