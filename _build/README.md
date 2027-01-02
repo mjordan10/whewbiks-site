@@ -80,7 +80,6 @@ Associate tag `whewbiks-20`. All of it lives in `shop.js`: the picks (each opens
 - parents: how long it takes a kid to learn to solve a cube from memory
 - intermediate: one-handed solving, where to start
 - beginners: mirror cubes and other odd shapes that solve like a 3×3 (what maps to what)
-- parents: a cube for a child who is color blind (telling squares apart; not the red and orange lighting mix-up post)
 - parents: cubes for car trips, flights and waiting rooms (what to pack, quiet cubes, losing no pieces)
 - intermediate: fewer cube rotations in the first two layers (inserting into back slots)
 - intermediate: keyhole, the step between layer by layer and F2L

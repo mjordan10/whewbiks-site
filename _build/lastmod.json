@@ -96,8 +96,8 @@
   "date": "2026-12-29"
  },
  "/blog/": {
-  "hash": "4c7a55cda7a2aa4c1c30df4ca54499a5b6819a63",
-  "date": "2027-01-01"
+  "hash": "54942d7946a70d5242f3498c54634a219aabda8d",
+  "date": "2027-01-02"
  },
  "/blog/intermediate/": {
   "hash": "e96c12110c3b6744cc9c5353e506d8795edff2f8",
@@ -112,8 +112,8 @@
   "date": "2026-12-29"
  },
  "/blog/parents/": {
-  "hash": "d7cb50946dc23f18d4a1f1ba5ed3a3cf7c83799d",
-  "date": "2026-12-31"
+  "hash": "d3e021b7c5c7f165af92dce75dc13b642a6ef42b",
+  "date": "2027-01-02"
  },
  "/blog/rubiks-cube-activities-for-kids-classroom-party/": {
   "hash": "d3ce7f85683c6ca8abf3739f9e32e085e426a8a0",
@@ -138,6 +138,10 @@
  "/blog/rubiks-cube-finger-tricks-r-u-r-u/": {
   "hash": "d3c83be2772ac451c71a17ed33f4d0a276c7f3c0",
   "date": "2026-12-27"
+ },
+ "/blog/rubiks-cube-for-color-blind-child/": {
+  "hash": "47be3aeb8fa931af96e742d026d19d338cabe420",
+  "date": "2027-01-02"
  },
  "/blog/rubiks-cube-middle-layer-to-finish/": {
   "hash": "fa4b6c67ffb227ebca30f769bcccf248ef33a007",

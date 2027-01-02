@@ -6,7 +6,15 @@
   <atom:link href="https://whewbiks.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Easy Rubik's cube help for beginners, parents and improving solvers.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 01 Jan 2027 15:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 15:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Rubik's cube for a color blind child: how to make the colors easy to read</title>
+    <link>https://whewbiks.com/blog/rubiks-cube-for-color-blind-child/</link>
+    <guid isPermaLink="true">https://whewbiks.com/blog/rubiks-cube-for-color-blind-child/</guid>
+    <pubDate>Sat, 02 Jan 2027 15:00:00 GMT</pubDate>
+    <category>Parents</category>
+    <description>Is your child color blind? See which Rubik's cube colors blend together, how marking just two of them fixes it, and which cubes can be read by touch.</description>
+  </item>
   <item>
     <title>How to solve a picture Rubik's cube and fix a turned center</title>
     <link>https://whewbiks.com/blog/how-to-solve-a-picture-rubiks-cube/</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
     <category>Parents</category>
     <description>The easiest way for kids to solve a Rubik's cube: start with a solver, build confidence, then learn step by step. Tips by age, from parents who've been there.</description>
-  </item>
-  <item>
-    <title>My kid scrambled their Rubik's cube. Now what?</title>
-    <link>https://whewbiks.com/blog/my-kid-scrambled-their-rubiks-cube/</link>
-    <guid isPermaLink="true">https://whewbiks.com/blog/my-kid-scrambled-their-rubiks-cube/</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
-    <category>Parents</category>
-    <description>Your kid scrambled their Rubik's cube and wants it fixed now? A calm, 10-minute parent's guide to resetting it, with no cube skills or algorithms needed.</description>
   </item>
 </channel>
 </rss>

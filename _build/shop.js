@@ -36,6 +36,7 @@ const PICKS = {
   timer: ['Touch-pad cube timer', 'Starts when your hands lift and stops when they come back down, much like the ones used at competitions.', 'speed cube timer stackmat'],
   stickers: ['Replacement cube stickers', 'For a stickered cube whose colors have faded, torn or been moved. Check your cube\'s size first.', '3x3 speed cube replacement stickers'],
   bag: ['Cube pouch', 'Keeps lunchbox crumbs and sandbox grit out of the gaps.', 'speed cube bag pouch'],
+  sensory: ["Rubik's Sensory Cube", 'A 3×3 with a different raised shape for each color, so it can be read by touch as well as by sight.', "Rubik's Sensory Cube 3x3"],
   giftset: ['Speed cube gift set', 'A 2×2, 3×3 and a few fun shapes in one box. Good for siblings or a classroom.', 'speed cube set 2x2 3x3 4x4'],
 };
 
