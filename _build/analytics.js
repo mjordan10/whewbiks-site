@@ -307,6 +307,9 @@
       seconds_total: run.t0 ? Math.round((Date.now() - run.t0) / 1000) : undefined, start_mode: run.mode || undefined });
   });
 
+  // The cube has its colors in another layout than usual (white opposite blue, say) and the solver adapted to it.
+  document.addEventListener('whewbiks:layout', function () { send('solver_color_layout', base()); });
+
   // Back on the same turn after the phone reloaded the page mid-solve (since 2026-12-17 the solver remembers the turn).
   document.addEventListener('whewbiks:resumed', function (e) {
     var d = e.detail || {};
